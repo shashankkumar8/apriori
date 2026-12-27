@@ -176,7 +176,7 @@ def _effective_candidate_signals(
         "support_badge": support_badge,
         "n_format_posts_prior": int(cand.get("n_format_posts_prior", 0)),
         "eb_weight": float(cand.get("eb_weight", 0.5)),
-        "lift_vs_usual_pct": float(cand.get("lift_vs_usual_pct", 0.0)),
+        "lift_vs_usual_pct": round(float(cand.get("lift_vs_usual_pct", 0.0)), 1),
         "likes_per_comment_mad_z": float(cand.get("likes_per_comment_mad_z", 0.0)),
         "sponsor_density_60d": float(cand.get("sponsor_density_60d", 0.0)),
         "organic_niche_mentions_180d": int(cand.get("organic_niche_mentions_180d", 0)),
@@ -567,8 +567,10 @@ def build_allocation_bundle(
             f"based on {r['n_format_posts_prior']} prior {r['format_type']} posts ({r['support_badge'].replace('_', ' ')})",
         ]
         if r["organic_niche_mentions_180d"] > 0:
+            m_count = r["organic_niche_mentions_180d"]
+            m_word = "mention" if m_count == 1 else "mentions"
             rationale_parts.append(
-                f"{r['organic_niche_mentions_180d']} unprompted organic niche mentions in 180d"
+                f"{m_count} unprompted organic niche {m_word} in 180d"
             )
         if r["is_pilot_capped"]:
             rationale_parts.append(

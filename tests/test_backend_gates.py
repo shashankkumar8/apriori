@@ -429,7 +429,12 @@ def test_live_db_n_plus_one_concurrency_and_saga_dlq() -> None:
             ev_row = cur.fetchone()
             assert ev_row is not None, "Transactional outbox event was not written on approval."
             ev_payload = ev_row[1]
-            # Ensure status is reset to APPROVED_PENDING_DISPATCH if the live worker already drained it
+            # Claim this test's outbox row (published_at = now()) and reset revision status so
+            # the live `apriori-worker` container never races our deterministic DLQ injection test.
+            cur.execute(
+                "UPDATE public.outbox_events SET published_at = now() WHERE event_id = %s;",
+                (ev_row[0],),
+            )
             cur.execute(
                 "UPDATE public.plan_revisions SET status = 'APPROVED_PENDING_DISPATCH' WHERE id = %s;",
                 (plan["plan_id"],),
