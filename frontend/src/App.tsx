@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { TopBar } from "./components/TopBar";
+import { LandingPage } from "./pages/LandingPage";
 import { LegalPage } from "./pages/LegalPages";
 import { TrustPage } from "./pages/TrustPage";
 import { WorkspacePage } from "./pages/WorkspacePage";
 
 function getCurrentPath(): string {
   const p = window.location.pathname;
-  if (p === "/trust" || p === "/privacy" || p === "/terms") return p;
+  if (p === "/plan" || p === "/trust" || p === "/privacy" || p === "/terms") return p;
   return "/";
 }
 
@@ -42,7 +43,7 @@ export const App: React.FC = () => {
 
   return (
     <>
-      <TopBar
+      {route !== "/" && <TopBar
         route={route}
         onNavigate={navigate}
         budgetInr={meta.budgetInr}
@@ -53,9 +54,11 @@ export const App: React.FC = () => {
         drawerOpen={drawerOpen}
         onToggleDrawer={() => setDrawerOpen((v) => !v)}
         conflictCount={meta.conflictCount}
-      />
+      />}
 
-      {route === "/trust" ? (
+      {route === "/" ? (
+        <LandingPage onNavigate={navigate} />
+      ) : route === "/trust" ? (
         <TrustPage onNavigate={navigate} />
       ) : route === "/privacy" ? (
         <LegalPage kind="privacy" onNavigate={navigate} />

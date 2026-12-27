@@ -195,10 +195,23 @@ export interface PlanDiff {
   }>;
 }
 
+export interface BriefUnderstanding {
+  source: string;
+  assumptions: string[];
+  avoid: string[];
+  risk_stated?: boolean;
+  question: null | {
+    text: string;
+    why: string;
+    options: Array<{ label: string; patch: Partial<PlanConstraints> }>;
+  };
+}
+
 export interface PlanArtifact {
   plan_id: string;
   parent_revision_id: string | null;
   version: number;
+  understanding?: BriefUnderstanding | null;
   status: string;
   request_id: string;
   mode: "LIVE" | "REPLAY" | "DEGRADED_MODE";

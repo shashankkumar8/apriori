@@ -51,7 +51,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
 
       <div className="topbar-right">
-        {route === "/" && (
+        {(route === "/" || route === "/plan") && (
           <>
             <div className="segmented" role="group" aria-label="Audience Lens">
               <button
@@ -79,7 +79,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
         <button
           className={`btn btn-ghost ${route === "/trust" ? "mono" : ""}`}
-          onClick={() => onNavigate(route === "/trust" ? "/" : "/trust")}
+          onClick={() => onNavigate(route === "/trust" ? "/plan" : "/trust")}
         >
           {route === "/trust" ? "Back to Memo" : "Trust Center"}
         </button>

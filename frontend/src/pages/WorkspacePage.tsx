@@ -2,8 +2,10 @@ import React, { useEffect, useRef, useState } from "react";
 import { AllocationLedger } from "../components/AllocationLedger";
 import { BoardroomBriefModal } from "../components/BoardroomBriefModal";
 import { BriefIntake } from "../components/BriefIntake";
+import { DealDesk } from "../components/DealDesk";
 import { OutcomeRevealModal } from "../components/OutcomeRevealModal";
 import { DrawerTab, RightDrawer } from "../components/RightDrawer";
+import { SpendSplit } from "../components/SpendSplit";
 import {
   createPlan,
   DEFAULT_CONSTRAINTS,
@@ -81,7 +83,9 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
       setCacheTag(cacheHeader);
       onPlanStateSync({
         budgetInr: nextPlan.constraints.budget_inr,
-        vertical: nextPlan.constraints.vertical,
+        vertical: nextPlan.constraints.verticals?.length
+          ? nextPlan.constraints.verticals.join(" + ")
+          : nextPlan.constraints.vertical,
         mode: nextPlan.mode,
         conflictCount: nextPlan.tribunal_rulings.length,
       });
@@ -112,7 +116,9 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
         setCacheTag("REOPT");
         onPlanStateSync({
           budgetInr: nextPlan.constraints.budget_inr,
-          vertical: nextPlan.constraints.vertical,
+          vertical: nextPlan.constraints.verticals?.length
+            ? nextPlan.constraints.verticals.join(" + ")
+            : nextPlan.constraints.vertical,
           mode: nextPlan.mode,
           conflictCount: nextPlan.tribunal_rulings.length,
         });
@@ -132,7 +138,9 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
       setPlan(prev);
       onPlanStateSync({
         budgetInr: prev.constraints.budget_inr,
-        vertical: prev.constraints.vertical,
+        vertical: prev.constraints.verticals?.length
+          ? prev.constraints.verticals.join(" + ")
+          : prev.constraints.vertical,
         mode: prev.mode,
         conflictCount: prev.tribunal_rulings.length,
       });
@@ -145,7 +153,18 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
 
   useEffect(() => {
     refreshMemory();
-    runInitialOrNewPlan(DEFAULT_CONSTRAINTS);
+    const typed = sessionStorage.getItem("apriori.brief");
+    if (typed) {
+      sessionStorage.removeItem("apriori.brief");
+      runInitialOrNewPlan({
+        ...DEFAULT_CONSTRAINTS,
+        brief_text: typed,
+        vertical: null,
+        verticals: [],
+      });
+    } else {
+      runInitialOrNewPlan(DEFAULT_CONSTRAINTS);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -266,6 +285,42 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
           brandMemory={brandMemory}
           onSubmitBrief={runInitialOrNewPlan}
         />
+
+        {plan?.understanding && (
+          <section className="card understood" aria-live="polite">
+            <div className="section-label">How I read your brief ({plan.understanding.source})</div>
+            <ul>
+              {plan.understanding.assumptions.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+              {plan.understanding.avoid.map((a) => (
+                <li key={a}>Avoiding: {a}</li>
+              ))}
+            </ul>
+            {plan.understanding.question && (
+              <div className="ask">
+                <p>
+                  <strong>{plan.understanding.question.text}</strong>{" "}
+                  <span style={{ color: "var(--ink-secondary)" }}>{plan.understanding.question.why}</span>
+                </p>
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                  {plan.understanding.question.options.map((o) => (
+                    <button
+                      key={o.label}
+                      className="btn btn-sm"
+                      disabled={loading}
+                      onClick={() =>
+                        applyReoptimization({ constraints_override: { ...plan.constraints, ...o.patch } })
+                      }
+                    >
+                      {o.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
 
         {error && (
           <div className="card status-danger" style={{ padding: "10px 14px", fontSize: 12.5 }}>
@@ -405,7 +460,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                   )}
                 </div>
 
-                {plan.assumption_pills.length > 0 && (
+                {!plan.understanding?.question && plan.assumption_pills.length > 0 && (
                   <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                     {plan.assumption_pills.map((pill) => (
                       <button
@@ -509,6 +564,11 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
               </div>
             )}
 
+            {/* Spend Split Bar right beneath Executive Verdict Card (above AllocationLedger) */}
+            {!plan.infeasible_reason && plan.allocations.length > 0 && (
+              <SpendSplit plan={plan} />
+            )}
+
             {/* Allocation Ledger */}
             <AllocationLedger
               allocations={plan.allocations}
@@ -569,6 +629,8 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                 Approve & Boardroom Sign-Off Brief
               </button>
             </div>
+            {/* Deal Desk (Quote Checker + Saved Campaigns) above page footer */}
+            {plan.allocations.length > 0 && <DealDesk key={plan.plan_id} plan={plan} />}
           </>
         )}
 
