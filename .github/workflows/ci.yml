@@ -1,0 +1,70 @@
+name: Apriori CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-lint-and-unit-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-ml.txt -r requirements-backend.txt reportlab pypdf
+
+      - name: Ruff static lint
+        run: ruff check ml/ backend/ tests/ scripts/
+
+      - name: Run offline unit & remediation CI gates
+        run: |
+          pytest -vv tests/test_unit_day1.py tests/test_ml_core.py tests/test_precision_remediation.py tests/test_backend_gates.py -k "not live_db and not artifact"
+
+  frontend-typecheck-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript strict check
+        run: npm run typecheck
+
+      - name: Production Vite build
+        run: npm run build
+
+  k8s-and-docker-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Kubernetes manifests with kubeconform
+        uses: docker://ghcr.io/yannh/kubeconform:latest
+        with:
+          args: -strict -summary k8s/
+
+      - name: Verify backend Docker image builds cleanly
+        run: docker build -f backend/Dockerfile -t apriori-api:ci .

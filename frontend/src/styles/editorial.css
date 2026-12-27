@@ -671,6 +671,13 @@ html, body {
   color: var(--ink-primary);
 }
 
+.brief-grid {
+  display: grid;
+  grid-template-columns: 1fr 165px 180px auto;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
 @media (max-width: 1024px) {
   .drawer-panel {
     position: fixed;
@@ -684,6 +691,61 @@ html, body {
   }
   .two-col {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    height: auto;
+    min-height: 52px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .topbar-left, .topbar-right {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .topbar-divider {
+    display: none;
+  }
+  .brief-grid {
+    grid-template-columns: 1fr;
+  }
+  .memo-column {
+    padding: 14px 12px 92px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .drawer-panel {
+    width: 100vw;
+    max-width: 100%;
+    top: 0;
+    height: 100vh;
+    z-index: 60;
+  }
+  .pushback-bar {
+    padding: 8px 12px;
+  }
+  .modal-backdrop {
+    padding: 10px;
+  }
+  .modal-card {
+    padding: 16px;
+  }
+  .degraded-strip, .conflict-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .verdict-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .wordmark-sub {
+    display: none;
   }
 }
 

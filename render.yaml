@@ -1,0 +1,51 @@
+# Render Blueprint (IaC) — Single-Service Cloud Parity for Round 1 Live URL
+# Uses EMBEDDED_WORKER=true (guarded by Redis lease lock) so Outbox/Streams run inside the API service.
+# Provide secret values manually in Render Dashboard (sync: false).
+
+services:
+  - type: web
+    name: apriori-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: EMBEDDED_WORKER
+        value: "true"
+      - key: WHATSAPP_SANDBOX_MODE
+        value: "true"
+      - key: LLM_MODEL_ID
+        value: "gemini-2.5-flash"
+      - key: DB_APP_DSN
+        fromDatabase:
+          name: apriori-pg16
+          property: connectionString
+      - key: DB_ADMIN_DSN
+        fromDatabase:
+          name: apriori-pg16
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: apriori-kv
+          property: connectionString
+      - key: HMAC_RECEIPT_SECRET
+        generateValue: true
+      - key: APRIORI_SALT
+        generateValue: true
+      - key: LLM_API_KEY
+        sync: false
+
+  - type: keyvalue
+    name: apriori-kv
+    plan: free
+    maxmemoryPolicy: allkeys-lru
+    ipAllowList: []
+
+databases:
+  - name: apriori-pg16
+    databaseName: apriori
+    user: apriori_app
+    postgresMajorVersion: "16"
+    plan: free

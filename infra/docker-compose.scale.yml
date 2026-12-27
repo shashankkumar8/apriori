@@ -1,0 +1,18 @@
+# Optional Scale Profile Overlay — Postgres Read Replica for Analytical Isolation
+# Run with: docker compose -f infra/docker-compose.yml -f infra/docker-compose.scale.yml --profile app up -d
+# Documented in docs/scale_notes.md; not required for default 13.5k-26.5k Round 1 workload.
+
+services:
+  postgres_replica:
+    image: pgvector/pgvector:pg16
+    container_name: apriori-postgres-replica
+    profiles: ["scale"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_DB: apriori
+      POSTGRES_USER: apriori_admin
+      POSTGRES_PASSWORD: apriori_admin_dev
+    ports:
+      - "5433:5432"

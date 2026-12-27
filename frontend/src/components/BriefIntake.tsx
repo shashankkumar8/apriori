@@ -102,7 +102,7 @@ export const BriefIntake: React.FC<BriefIntakeProps> = ({
             style={{ marginBottom: 10 }}
           />
         ) : (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 165px 180px auto", gap: 8, marginBottom: 10 }}>
+          <div className="brief-grid">
             <input
               id="brief-text-input"
               name="brief_text"

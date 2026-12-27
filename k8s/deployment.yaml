@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apriori-api
+  labels:
+    app: apriori-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: apriori-api
+  template:
+    metadata:
+      labels:
+        app: apriori-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: apriori-api
+          image: ghcr.io/shashankkumar8/apriori-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+              name: http
+          env:
+            - name: EMBEDDED_WORKER
+              value: "false"
+            - name: WHATSAPP_SANDBOX_MODE
+              value: "true"
+            - name: DB_APP_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: apriori-secrets
+                  key: db_app_dsn
+            - name: REDIS_URL
+              valueFrom:
+                secretKeyRef:
+                  name: apriori-secrets
+                  key: redis_url
+            - name: HMAC_RECEIPT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: apriori-secrets
+                  key: hmac_receipt_secret
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 8
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20

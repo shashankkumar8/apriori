@@ -12,3 +12,4 @@ ml/artifacts/*.pkl
 .pytest_cache/
 frontend/node_modules/
 frontend/dist/
+deliverables/*.zip

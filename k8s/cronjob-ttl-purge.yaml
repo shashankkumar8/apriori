@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: apriori-youtube-ttl-purge
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: ttl-purge
+              image: ghcr.io/shashankkumar8/apriori-api:latest
+              command: ["python", "-m", "ml.harvest_youtube", "--purge-expired"]
+              env:
+                - name: DB_ADMIN_DSN
+                  valueFrom:
+                    secretKeyRef:
+                      name: apriori-secrets
+                      key: db_admin_dsn
