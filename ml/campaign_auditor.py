@@ -116,7 +116,7 @@ def audit_creators(feat_df: pd.DataFrame) -> dict[str, Any]:
             triggers.append(
                 f"Unusual comments-per-like ratio shift ({row['max_recent_cpl_z']:.1f} MAD above creator norm) — human review suggested before signing."
             )
-            conflict_codes.append("TREND_VS_AUDIT_SPIKE")
+            conflict_codes.append("ENGAGEMENT_RATIO_SHIFT")
         if ad_saturated:
             triggers.append(
                 f"High recent sponsorship cadence ({row['sponsor_density_60d'] * 100:.0f}% of last 60d posts) — audience ad-fatigue check recommended."

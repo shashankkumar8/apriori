@@ -19,6 +19,7 @@ from typing import Any
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
+import yaml
 
 from ml.conformal import (
     ConformalRiskController,
@@ -27,8 +28,13 @@ from ml.conformal import (
     quantile_crossing_rate,
     rearrange_quantiles,
 )
+from ml.next_post_forecast import (
+    build_hypothetical_campaign_rows,
+    extract_treeshap_reason_codes,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
+TIME_CONFIG_PATH = ROOT / "config" / "time_windows.yaml"
 ARTIFACTS_DIR = ROOT / "ml" / "artifacts"
 FEATURES_PATH = ARTIFACTS_DIR / "feature_snapshots.parquet"
 TREND_PATH = ARTIFACTS_DIR / "trend_signals.json"
@@ -298,13 +304,16 @@ def train_and_persist() -> dict[str, Any]:
     model_sha256 = hashlib.sha256(raw_bytes).hexdigest()
     BUNDLE_PATH.write_bytes(raw_bytes)
 
-    pre_df = df[df["split"].isin(["train", "cal"])].copy()
-    latest_rows = pre_df.sort_values("published_at").groupby(["creator_alias_id", "format_type"]).tail(1).copy()
-    latest_rows["is_sponsored_cue"] = True
-    scored = predict_calibrated_views(models, cqr_by_format, latest_rows, feature_cols, vertical_priors)
+    time_cfg = yaml.safe_load(TIME_CONFIG_PATH.read_text(encoding="utf-8"))
+    cal_end_utc = str(time_cfg["splits"]["cal_end_utc"])
+    trend_map = {v: float(info.get("m_trend", 1.0)) for v, info in trend_data.items()}
+
+    hypo_df = build_hypothetical_campaign_rows(df, cal_end_utc, trend_map, feature_cols)
+    scored = predict_calibrated_views(models, cqr_by_format, hypo_df, feature_cols, vertical_priors)
+    reason_codes_list = extract_treeshap_reason_codes(models["q50"], hypo_df, feature_cols, top_k=3)
 
     creator_scores: list[dict[str, Any]] = []
-    for i, (_, row) in enumerate(latest_rows.iterrows()):
+    for i, (_, row) in enumerate(hypo_df.iterrows()):
         usual_views = float(np.expm1(row["fmt_median_log_views"]))
         pred_mid = float(scored["views_q50"][i])
         lift_pct = ((pred_mid - usual_views) / max(usual_views, 1.0)) * 100.0
@@ -325,6 +334,9 @@ def train_and_persist() -> dict[str, Any]:
             "sponsored_vs_organic_delta": round(float(row["sponsored_vs_organic_delta"]), 4),
             "sponsor_density_60d": round(float(row["sponsor_density_60d"]), 4),
             "organic_niche_mentions_180d": int(row["organic_niche_mentions_180d"]),
+            "is_rising_creator": bool(row["is_rising_creator"]),
+            "reason_codes": reason_codes_list[i],
+            "scored_from": "hypothetical_campaign_post",
         })
 
     CREATOR_SCORES_PATH.write_text(json.dumps(creator_scores, indent=2), encoding="utf-8")

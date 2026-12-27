@@ -12,7 +12,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (6.7 MAD above creator norm) \u2014 human review suggested before signing."
@@ -32,7 +32,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (10.6 MAD above creator norm) \u2014 human review suggested before signing."
@@ -68,7 +68,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (4.2 MAD above creator norm) \u2014 human review suggested before signing."
@@ -88,7 +88,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (8.0 MAD above creator norm) \u2014 human review suggested before signing."
@@ -156,7 +156,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (5.9 MAD above creator norm) \u2014 human review suggested before signing."
@@ -208,7 +208,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (1.3 MAD above creator norm) \u2014 human review suggested before signing."
@@ -228,7 +228,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (4.6 MAD above creator norm) \u2014 human review suggested before signing.",
@@ -249,7 +249,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "entertainment_skit",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE",
+      "ENGAGEMENT_RATIO_SHIFT",
       "AD_SATURATION_CAUTION"
     ],
     "triggers": [
@@ -271,7 +271,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (6.6 MAD above creator norm) \u2014 human review suggested before signing.",
@@ -292,7 +292,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (3.5 MAD above creator norm) \u2014 human review suggested before signing."
@@ -410,7 +410,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "entertainment_skit",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (18.9 MAD above creator norm) \u2014 human review suggested before signing."
@@ -446,7 +446,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (10.8 MAD above creator norm) \u2014 human review suggested before signing."
@@ -482,7 +482,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (6.6 MAD above creator norm) \u2014 human review suggested before signing."
@@ -502,7 +502,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "entertainment_skit",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (6.2 MAD above creator norm) \u2014 human review suggested before signing."
@@ -522,7 +522,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (8.9 MAD above creator norm) \u2014 human review suggested before signing."
@@ -542,7 +542,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE",
+      "ENGAGEMENT_RATIO_SHIFT",
       "AD_SATURATION_CAUTION"
     ],
     "triggers": [
@@ -597,7 +597,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (9.3 MAD above creator norm) \u2014 human review suggested before signing."
@@ -633,7 +633,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (10.6 MAD above creator norm) \u2014 human review suggested before signing."
@@ -653,7 +653,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (4.6 MAD above creator norm) \u2014 human review suggested before signing."
@@ -673,7 +673,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (8.9 MAD above creator norm) \u2014 human review suggested before signing."
@@ -693,7 +693,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (9.8 MAD above creator norm) \u2014 human review suggested before signing."
@@ -779,7 +779,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (5.7 MAD above creator norm) \u2014 human review suggested before signing."
@@ -847,7 +847,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (12.7 MAD above creator norm) \u2014 human review suggested before signing."
@@ -899,7 +899,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (36.0 MAD above creator norm) \u2014 human review suggested before signing."
@@ -951,7 +951,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (4.3 MAD above creator norm) \u2014 human review suggested before signing."
@@ -971,7 +971,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE",
+      "ENGAGEMENT_RATIO_SHIFT",
       "AD_SATURATION_CAUTION"
     ],
     "triggers": [
@@ -1081,7 +1081,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (5.7 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1133,7 +1133,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (3.9 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1169,7 +1169,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "entertainment_skit",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (3.9 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1223,7 +1223,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (6.5 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1243,7 +1243,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "entertainment_skit",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (5.4 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1345,7 +1345,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "entertainment_skit",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (21.9 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1436,7 +1436,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (5.0 MAD above creator norm) \u2014 human review suggested before signing.",
@@ -1475,7 +1475,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (27.7 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1547,7 +1547,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (34.5 MAD above creator norm) \u2014 human review suggested before signing.",
@@ -1568,7 +1568,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (6.8 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1588,7 +1588,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (5.5 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1608,7 +1608,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (7.4 MAD above creator norm) \u2014 human review suggested before signing.",
@@ -1629,7 +1629,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (1.5 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1649,7 +1649,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (5.2 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1701,7 +1701,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (7.6 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1737,7 +1737,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (5.8 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1757,7 +1757,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (7.4 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1866,7 +1866,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "entertainment_skit",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (29.4 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1886,7 +1886,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (5.6 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1922,7 +1922,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (6.6 MAD above creator norm) \u2014 human review suggested before signing."
@@ -1974,7 +1974,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (3.8 MAD above creator norm) \u2014 human review suggested before signing."
@@ -2044,7 +2044,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (7.6 MAD above creator norm) \u2014 human review suggested before signing.",
@@ -2149,7 +2149,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (3.6 MAD above creator norm) \u2014 human review suggested before signing.",
@@ -2188,7 +2188,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (51.8 MAD above creator norm) \u2014 human review suggested before signing."
@@ -2208,7 +2208,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (5.0 MAD above creator norm) \u2014 human review suggested before signing."
@@ -2244,7 +2244,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "entertainment_skit",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (4.1 MAD above creator norm) \u2014 human review suggested before signing."
@@ -2316,7 +2316,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (3.9 MAD above creator norm) \u2014 human review suggested before signing."
@@ -2352,7 +2352,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "entertainment_skit",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (4.1 MAD above creator norm) \u2014 human review suggested before signing."
@@ -2420,7 +2420,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (9.6 MAD above creator norm) \u2014 human review suggested before signing."
@@ -2440,7 +2440,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (0.0 MAD above creator norm) \u2014 human review suggested before signing."
@@ -2510,7 +2510,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (6.7 MAD above creator norm) \u2014 human review suggested before signing."
@@ -2594,7 +2594,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (11.1 MAD above creator norm) \u2014 human review suggested before signing."
@@ -2746,7 +2746,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (8.5 MAD above creator norm) \u2014 human review suggested before signing."
@@ -2766,7 +2766,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (6.8 MAD above creator norm) \u2014 human review suggested before signing."
@@ -2786,7 +2786,7 @@
     "restricted_category_hits": 0,
     "dominant_tone": "educational_review",
     "conflict_codes": [
-      "TREND_VS_AUDIT_SPIKE"
+      "ENGAGEMENT_RATIO_SHIFT"
     ],
     "triggers": [
       "Unusual comments-per-like ratio shift (16.4 MAD above creator norm) \u2014 human review suggested before signing."

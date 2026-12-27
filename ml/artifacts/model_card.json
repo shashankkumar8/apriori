@@ -24,11 +24,30 @@
       "status": "OK"
     },
     "log_mae_vs_rolling_improvement_pct": 1.83,
-    "sublinear_10L_lift_vs_most_followed_pct": 948.94
+    "sublinear_10L_lift_vs_most_followed_pct": 255.17
+  },
+  "configurable_prior_assumptions": {
+    "diminishing_returns": {
+      "1": 1.0,
+      "2": 1.85,
+      "3": 2.55
+    },
+    "posture_lambda": {
+      "protect_floor": 0.25,
+      "balanced": 0.65,
+      "chase_upside": 0.9
+    },
+    "support_multiplier": {
+      "high_support": 1.0,
+      "shrunk_prior": 0.92,
+      "extrapolated_format": 0.7
+    },
+    "note": "Diminishing-returns factors, risk-posture weights, and audit gamma penalties are configurable prior policy assumptions \u2014 not empirically fitted from private revenue data. Decision Regret vs 1-post Oracle compares apples-to-apples 1-post knapsack portfolios."
   },
   "known_limitations": [
     "Algorithmic black swans (15x-50x sudden feed shocks) cannot be predicted from pre-publish history.",
     "Creators with <8 posts in target format are shrunk toward vertical priors with intentionally wider bands.",
-    "Creator prices are simulated across 3 transparent pricing regimes unless overridden inline by the brand manager."
+    "Creator prices are simulated across 3 transparent pricing regimes unless overridden inline by the brand manager.",
+    "Multi-post diminishing-returns factors and audit gamma weights are configurable prior assumptions."
   ]
 }

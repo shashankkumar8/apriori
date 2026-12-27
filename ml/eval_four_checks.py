@@ -33,6 +33,18 @@ from dotenv import load_dotenv
 from scipy.optimize import Bounds, LinearConstraint, milp
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential_jitter
 
+from backend.app.arbiter import (
+    DIMINISHING_RETURNS,
+    POSTURE_LAMBDA,
+    SUPPORT_MULTIPLIER,
+    solve_milp_core,
+)
+from backend.app.schemas import PlanConstraints
+from ml.backtest_rigor import (
+    bootstrap_lift_ci_by_creator,
+    compute_recent_average_baselines,
+    greedy_most_followed_allocation,
+)
 from ml.conformal import (
     evaluate_slice_coverage,
     pinball_loss,
@@ -311,6 +323,26 @@ def run_four_checks(run_llm_baseline: bool = False) -> dict[str, Any]:
     rolling_base_views = np.expm1(test_df["fmt_median_log_views"].to_numpy(dtype=float))
     rolling_base_lift = np.zeros_like(y_true_lift)
 
+    # Strictly causal recent-5-post mean & median baselines clamped at cal_end_utc
+    cal_end_utc = str(cfg["splits"]["cal_end_utc"])
+    recent_df = compute_recent_average_baselines(df, cal_end_utc=cal_end_utc, recent_k=5)
+    test_with_recent = test_df[["creator_alias_id", "format_type", "fmt_median_log_views"]].merge(
+        recent_df, on=["creator_alias_id", "format_type"], how="left"
+    )
+    fallback_v = rolling_base_views
+    r5_mean_v = test_with_recent["recent5_mean_views"].fillna(pd.Series(fallback_v)).to_numpy(dtype=float)
+    r5_med_v = test_with_recent["recent5_median_views"].fillna(pd.Series(fallback_v)).to_numpy(dtype=float)
+    base_lv_arr = test_df["fmt_median_log_views"].to_numpy(dtype=float)
+    r5_mean_lift = np.log1p(np.maximum(0.0, r5_mean_v)) - base_lv_arr
+    r5_med_lift = np.log1p(np.maximum(0.0, r5_med_v)) - base_lv_arr
+
+    r5_mean_log_mae = float(np.mean(np.abs(y_true_lift - r5_mean_lift)))
+    r5_mean_wape = float(np.sum(np.abs(y_true_views - r5_mean_v)) / np.sum(y_true_views))
+    r5_mean_dir = float(np.mean(np.sign(r5_mean_lift) == np.sign(y_true_lift)))
+    r5_med_log_mae = float(np.mean(np.abs(y_true_lift - r5_med_lift)))
+    r5_med_wape = float(np.sum(np.abs(y_true_views - r5_med_v)) / np.sum(y_true_views))
+    r5_med_dir = float(np.mean(np.sign(r5_med_lift) == np.sign(y_true_lift)))
+
     ml_log_mae = float(np.mean(np.abs(y_true_lift - preds["log_lift_q50"])))
     base_log_mae = float(np.mean(np.abs(y_true_lift - rolling_base_lift)))
     ml_wape = float(np.sum(np.abs(y_true_views - preds["views_q50"])) / np.sum(y_true_views))
@@ -338,6 +370,18 @@ def run_four_checks(run_llm_baseline: bool = False) -> dict[str, Any]:
             "pinball_q10": round(pinball_q10, 4),
             "pinball_q50": round(pinball_q50, 4),
             "pinball_q90": round(pinball_q90, 4),
+        },
+        "baseline_recent5_mean": {
+            "log_mae": round(r5_mean_log_mae, 4),
+            "wape": round(r5_mean_wape, 4),
+            "lift_direction_accuracy": round(r5_mean_dir, 4),
+            "mae_improvement_pct": round(((r5_mean_log_mae - ml_log_mae) / max(r5_mean_log_mae, 1e-6)) * 100.0, 2),
+        },
+        "baseline_recent5_median": {
+            "log_mae": round(r5_med_log_mae, 4),
+            "wape": round(r5_med_wape, 4),
+            "lift_direction_accuracy": round(r5_med_dir, 4),
+            "mae_improvement_pct": round(((r5_med_log_mae - ml_log_mae) / max(r5_med_log_mae, 1e-6)) * 100.0, 2),
         },
         "baseline_rolling_median": {
             "log_mae": round(base_log_mae, 4),
@@ -421,6 +465,40 @@ def run_four_checks(run_llm_baseline: bool = False) -> dict[str, Any]:
     spo_score = (0.65 * creator_test["spo_q50"] + 0.35 * creator_test["spo_q10"]) * creator_test["m_trend"] * creator_test["gamma_audit"]
     realized = creator_test["realized_mean_views"].to_numpy(dtype=float)
 
+    # Build candidate pool matching backend arbiter.py schema for real multi-post MILP backtest
+    creator_scores_path = ARTIFACTS_DIR / "creator_intel_scores.json"
+    scores_list = json.loads(creator_scores_path.read_text(encoding="utf-8"))
+    realized_map = dict(
+        zip(
+            creator_test["creator_alias_id"].tolist(),
+            creator_test["realized_mean_views"].tolist(),
+            strict=True,
+        )
+    )
+    leaky_map = {
+        r["creator_alias_id"]: r.to_dict() for _, r in leaky_df.iterrows()
+    }
+    bt_candidates: list[dict[str, Any]] = []
+    for row in scores_list:
+        cid = row["creator_alias_id"]
+        if cid not in realized_map or cid not in leaky_map:
+            continue
+        t_info = trend_data.get(row["vertical"], {})
+        a_info = auditor_data.get(cid, {})
+        bt_candidates.append(
+            {
+                **row,
+                **leaky_map[cid],
+                "trend_state": t_info.get("trend_state", "Steady"),
+                "m_trend": float(t_info.get("m_trend", 1.0)),
+                "audit_state": a_info.get("audit_state", "Consistent Pattern"),
+                "gamma_audit": float(a_info.get("gamma_audit", 1.0)),
+                "conflict_codes": list(a_info.get("conflict_codes", [])),
+                "triggers": list(a_info.get("triggers", [])),
+                "dominant_tone": str(a_info.get("dominant_tone", "educational_review")),
+            }
+        )
+
     regimes = {
         "linear_followers": "simulated_rate_linear_inr",
         "sublinear_f075": "simulated_rate_sublinear_inr",
@@ -430,34 +508,79 @@ def run_four_checks(run_llm_baseline: bool = False) -> dict[str, Any]:
     for regime_name, cost_col in regimes.items():
         costs = creator_test[cost_col].to_numpy(dtype=float)
         oracle_x = solve_backtest_knapsack(realized, costs)
-        apriori_x = solve_backtest_knapsack(apriori_score.to_numpy(dtype=float), costs)
         spo_x = solve_backtest_knapsack(spo_score.to_numpy(dtype=float), costs)
         rolling_x = solve_backtest_knapsack(creator_test["rolling_views"].to_numpy(dtype=float), costs)
-        top_sub_x = solve_backtest_knapsack(creator_test["current_subscribers"].to_numpy(dtype=float), costs)
+        apriori_1p_x = solve_backtest_knapsack(apriori_score.to_numpy(dtype=float), costs)
+
+        # True naive Most-Followed greedy baseline (strictly current_subscribers DESC)
+        greedy_picked = greedy_most_followed_allocation(
+            creator_test, cost_col=cost_col, budget_inr=1_000_000.0, max_creator_share=0.30
+        )
+        top_sub_views_arr = np.array([p["realized_views"] for p in greedy_picked], dtype=float)
+        top_sub_v = float(np.sum(top_sub_views_arr))
+
+        # True product multi-post MILP backtest (k in {1, 2, 3} with DIMINISHING_RETURNS)
+        bt_constraints = PlanConstraints(
+            brief_text="Multi-post backtest policy evaluation",
+            budget_inr=1_000_000,
+            pricing_regime=regime_name,
+        )
+        milp_sol = solve_milp_core(bt_candidates, bt_constraints)
+        milp_selected = milp_sol["selected"] if milp_sol["feasible"] else []
+        milp_views_arr = np.array(
+            [
+                DIMINISHING_RETURNS[s["posts"]] * float(realized_map[s["creator_alias_id"]])
+                for s in milp_selected
+            ],
+            dtype=float,
+        )
+        apriori_v = float(np.sum(milp_views_arr))
+
+        apriori_1p_views_arr = realized[apriori_1p_x == 1]
+        apriori_1p_v = float(np.sum(apriori_1p_views_arr))
 
         oracle_v = float(np.dot(oracle_x, realized))
-        apriori_v = float(np.dot(apriori_x, realized))
         spo_v = float(np.dot(spo_x, realized))
         rolling_v = float(np.dot(rolling_x, realized))
-        top_sub_v = float(np.dot(top_sub_x, realized))
+
+        ci_milp = bootstrap_lift_ci_by_creator(milp_views_arr, top_sub_views_arr, n_boot=1000, seed=42)
+        ci_1p = bootstrap_lift_ci_by_creator(apriori_1p_views_arr, top_sub_views_arr, n_boot=1000, seed=42)
 
         regime_results[regime_name] = {
             "budget_inr": 1_000_000,
             "oracle_hindsight_views": round(oracle_v, 1),
             "apriori_realized_views": round(apriori_v, 1),
+            "apriori_1post_knapsack_views": round(apriori_1p_v, 1),
             "spo_weighted_realized_views": round(spo_v, 1),
             "rolling_baseline_realized_views": round(rolling_v, 1),
             "most_followed_realized_views": round(top_sub_v, 1),
-            "apriori_lift_vs_most_followed_pct": round(((apriori_v - top_sub_v) / max(top_sub_v, 1.0)) * 100.0, 2),
-            "apriori_decision_regret_pct": round(((oracle_v - apriori_v) / max(oracle_v, 1.0)) * 100.0, 2),
+            "most_followed_policy": "greedy_current_subscribers_desc",
+            "apriori_lift_vs_most_followed_pct": ci_milp["lift_pct_point"],
+            "apriori_lift_ci95_low_pct": ci_milp["ci95_low_pct"],
+            "apriori_lift_ci95_high_pct": ci_milp["ci95_high_pct"],
+            "apriori_1post_lift_vs_most_followed_pct": ci_1p["lift_pct_point"],
+            "apriori_1post_ci95_low_pct": ci_1p["ci95_low_pct"],
+            "apriori_1post_ci95_high_pct": ci_1p["ci95_high_pct"],
+            "apriori_decision_regret_pct": round(((oracle_v - apriori_1p_v) / max(oracle_v, 1.0)) * 100.0, 2),
             "spo_decision_regret_pct": round(((oracle_v - spo_v) / max(oracle_v, 1.0)) * 100.0, 2),
             "most_followed_decision_regret_pct": round(((oracle_v - top_sub_v) / max(oracle_v, 1.0)) * 100.0, 2),
-            "apriori_creators_backed": int(np.sum(apriori_x)),
-            "most_followed_creators_backed": int(np.sum(top_sub_x)),
+            "apriori_creators_backed": len(milp_selected),
+            "apriori_total_posts": int(sum(s["posts"] for s in milp_selected)),
+            "most_followed_creators_backed": len(greedy_picked),
         }
 
     check4 = {
         "pricing_provenance": "simulated_price",
+        "prior_assumptions_disclosure": {
+            "diminishing_returns": DIMINISHING_RETURNS,
+            "posture_lambda": POSTURE_LAMBDA,
+            "support_multiplier": SUPPORT_MULTIPLIER,
+            "note": (
+                "Diminishing-returns factors, risk-posture weights, and audit gamma penalties are "
+                "configurable prior policy assumptions — not empirically fitted from private revenue data. "
+                "Decision Regret vs 1-post Oracle compares apples-to-apples 1-post knapsack portfolios."
+            ),
+        },
         "regimes": regime_results,
     }
 
@@ -488,21 +611,27 @@ def run_four_checks(run_llm_baseline: bool = False) -> dict[str, Any]:
             "log_mae_vs_rolling_improvement_pct": check2["baseline_rolling_median"]["mae_improvement_pct"],
             "sublinear_10L_lift_vs_most_followed_pct": regime_results["sublinear_f075"]["apriori_lift_vs_most_followed_pct"],
         },
+        "configurable_prior_assumptions": check4["prior_assumptions_disclosure"],
         "known_limitations": [
             "Algorithmic black swans (15x-50x sudden feed shocks) cannot be predicted from pre-publish history.",
             "Creators with <8 posts in target format are shrunk toward vertical priors with intentionally wider bands.",
             "Creator prices are simulated across 3 transparent pricing regimes unless overridden inline by the brand manager.",
+            "Multi-post diminishing-returns factors and audit gamma weights are configurable prior assumptions.",
         ],
     }
     MODEL_CARD_PATH.write_text(json.dumps(model_card, indent=2), encoding="utf-8")
 
     print(f"[OK] Four-Check Evaluation frozen -> {EVAL_REPORT_PATH}")
-    print(f"  Check 2 Log-MAE: ML={ml_log_mae:.4f} vs Rolling={base_log_mae:.4f} ({check2['baseline_rolling_median']['mae_improvement_pct']:+.2f}%)")
+    print(
+        f"  Check 2 Log-MAE: ML={ml_log_mae:.4f} | Recent5Mean={r5_mean_log_mae:.4f} | "
+        f"Recent5Med={r5_med_log_mae:.4f} | AllHistMed={base_log_mae:.4f} ({check2['baseline_rolling_median']['mae_improvement_pct']:+.2f}%)"
+    )
     print(f"  Check 3 Coverage={emp_cov:.3f} (target 0.80) | Crossing={crossing_rate:.1%} | MWI={mwi_cqr:.4f} | PFVA={pfva:+.4f}")
     for rname, rvals in regime_results.items():
         print(
-            f"  Check 4 [{rname:16s}]: Apriori lift vs Most-Followed = {rvals['apriori_lift_vs_most_followed_pct']:+.2f}% "
-            f"| Regret: Apriori={rvals['apriori_decision_regret_pct']:.1f}% vs TopSub={rvals['most_followed_decision_regret_pct']:.1f}%"
+            f"  Check 4 [{rname:16s}]: MILP lift vs Greedy TopSub = {rvals['apriori_lift_vs_most_followed_pct']:+.2f}% "
+            f"(95% CI [{rvals['apriori_lift_ci95_low_pct']:+.1f}%, {rvals['apriori_lift_ci95_high_pct']:+.1f}%]) | "
+            f"1-post Regret: Apriori={rvals['apriori_decision_regret_pct']:.1f}% vs TopSub={rvals['most_followed_decision_regret_pct']:.1f}%"
         )
     return report
 
