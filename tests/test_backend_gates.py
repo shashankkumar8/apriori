@@ -363,7 +363,6 @@ def test_live_db_n_plus_one_concurrency_and_saga_dlq() -> None:
     from backend.app.db import QueryBudgetCounter, app_connection, load_candidate_pool_batched
     from backend.app.main import _generate_plan_sync
     from backend.app.saga import execute_approval_saga_step1
-    from backend.app.worker import run_worker_cycle
 
     try:
         with app_connection() as conn, conn.cursor() as cur:
@@ -418,8 +417,29 @@ def test_live_db_n_plus_one_concurrency_and_saga_dlq() -> None:
         assert outcomes.count("ERR:409") == 4, f"Expected 4 optimistic CAS 409s, got {outcomes}"
 
         r_client = get_redis_client()
-        relayed, consumed = run_worker_cycle(force_fail_channel="webhook")
-        assert relayed >= 1 or consumed >= 1
+        # Fetch this test's exact outbox payload so the DLQ failure-injection test never
+        # races the live `apriori-worker` container draining the shared outbox table.
+        from backend.app.worker import dispatch_event_channels
+
+        with app_connection() as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT event_id, payload_json FROM public.outbox_events WHERE aggregate_id = %s;",
+                (plan["plan_id"],),
+            )
+            ev_row = cur.fetchone()
+            assert ev_row is not None, "Transactional outbox event was not written on approval."
+            ev_payload = ev_row[1]
+            # Ensure status is reset to APPROVED_PENDING_DISPATCH if the live worker already drained it
+            cur.execute(
+                "UPDATE public.plan_revisions SET status = 'APPROVED_PENDING_DISPATCH' WHERE id = %s;",
+                (plan["plan_id"],),
+            )
+            conn.commit()
+
+        dispatch_res = dispatch_event_channels(
+            ev_payload, r_client, force_fail_channel="webhook"
+        )
+        assert dispatch_res["webhook"] == "DLQ"
 
         with app_connection() as conn, conn.cursor() as cur:
             cur.execute(

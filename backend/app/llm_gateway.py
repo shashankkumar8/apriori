@@ -281,7 +281,7 @@ def _call_gemini_narration(prompt: str, api_key: str, model_id: str) -> str:
 
     @retry(
         retry=retry_if_exception_type((httpx.RequestError, httpx.HTTPStatusError)),
-        wait=wait_exponential_jitter(initial=0.5, max=4.0),
+        wait=wait_exponential_jitter(multiplier=0.5, max=4.0),
         stop=stop_after_attempt(2),
     )
     def _post() -> dict[str, Any]:
