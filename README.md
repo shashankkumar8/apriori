@@ -1,16 +1,96 @@
-# Apriori — Day 1 Verified Foundation Pack
+# Apriori — Pre-Spend Creator Capital Allocation Co-Pilot
 
-> Built for **EnCode 2027 (UDGAM'27, IIT Guwahati x Live2.ai — "Spend It Right")**
+> Built for **EnCode 2027 (UDGAM'27, IIT Guwahati × Live2.ai — "Spend It Right")**
 
-This pack contains the verified **Day 1** infrastructure, database schema, ingestion CLI, automated anti-leakage/anonymization tests, and Antigravity execution + audit prompts for **`Apriori`** (*Pre-Spend Creator Capital Allocation Co-Pilot*).
+**Apriori** turns a messy influencer campaign brief into a calibrated, auditable, budget-optimal **capital allocation slate** before a single rupee is spent. It pairs a zero-leakage causal ML pipeline trained on real public YouTube data with an exact linearized MILP optimizer, Indian GST / Income-tax Act 2025 Sec. 393(1) CFO cashflow scheduling, a zero-trust post-generation numeric firewall, a lock-ordered approval saga, and an editorial React workspace.
 
-## Included Files
-- `GUIDE_WTD_DAY1.md` — Exact step-by-step What-To-Do guide (Windows PowerShell + Docker + Antigravity + YouTube API key setup)
-- `PROMPTS/01_ANTIGRAVITY_DAY1_BUILD.md` — Day-1 build prompt for Antigravity
-- `PROMPTS/02_INSPECT_AND_AUDIT_ANTIGRAVITY.md` — Anti-hallucination inspection & verification prompt
-- `config/time_windows.yaml` — Single temporal source of truth (`simulated_today_utc: 2026-10-01`, 14-day embargo, `min_slice_posts: 30`)
-- `config/seed_channels.txt` — Clean template for real public YouTube channel IDs
-- `infra/` — `docker-compose.yml` (`pgvector/pgvector:pg16`, `edoburu/pgbouncer:latest`, `redis:7-alpine`, `nginx:alpine`), `pgbouncer.ini`, `userlist.txt`, `nginx.conf`, `db/init.sql`
-- `ml/harvest_youtube.py` — Quota-safe YouTube Data API v3 batch harvester, salted-SHA256 anonymizer, 30-day TTL purge, and deterministic `--smoke-seed`
-- `tests/` — 11 automated tests across `test_unit_day1.py`, `test_zero_leakage.py`, `test_anonymization.py`, and `test_future_perturbation.py`
-- `docs/` — `architecture.md` and `sources.md` (strictly verified primary URLs)
+---
+
+## Architecture
+
+- **Data Plane (PostgreSQL 16 + `pgvector` + PgBouncer + Redis 7):**
+  - Declarative quarterly `RANGE` partitioning on `public.posts_ledger` (`posts_2025_h2`, `posts_2026_q1..q4`, `posts_default`) with bounded partition pruning verified via `EXPLAIN (ANALYZE, BUFFERS)` ([docs/query_plans.md](docs/query_plans.md)).
+  - Physical role quarantine: `apriori_ml_ro` has `REVOKE ALL` on `audit_leaky.leaky_audit_only` and zero write privileges on `public.posts_ledger`.
+  - Transaction-pooled PgBouncer (`:6432`) with dedicated role DSNs (`DB_ADMIN_DSN`, `DB_APP_DSN`, `DB_ML_RO_DSN`), zero dynamic `SET ROLE`, and prepared statements disabled (`max_prepared_statements = 0`, `prepare_threshold=None`).
+  - `26,557 / 26,557` persisted `all-MiniLM-L6-v2` `vector(384)` embeddings with HNSW cosine `Index Scan`.
+  - Salted-SHA256 creator pseudonymization (`CR-001..CR-NNN`); YouTube Policy Sec. III.E.4 30-day TTL purge decoupled from `plan_revisions` and `brand_memory`.
+
+- **ML Core & 3 Specialist Agents (`ml/`):**
+  - **Causal Feature Store (`ml/feature_store.py`):** Point-in-time SQL features strictly obeying the 14-day maturation embargo (`config/time_windows.yaml`) and `cal_end_utc` clamping (verified future-perturbation invariant at `atol=1e-7`).
+  - **Trend Scout (`ml/trend_scout.py`):** Damped Holt-Winters velocity & niche momentum.
+  - **Influencer Intel (`ml/influencer_intel.py` + `ml/conformal.py`):** Regularized LightGBM quantile ensemble (`max_depth=5`, `num_leaves=15`, `min_child_samples=60`, early stopping on chronological tail of `train_df`) with Empirical-Bayes cold-start shrinkage applied **pre-CQR**, **format-stratified Split-CQR** (`short` & `long` calibrators) + Chernozhukov rearrangement (`0.0%` crossing), and `ConformalRiskController`.
+  - **Campaign Auditor (`ml/campaign_auditor.py`):** Non-accusatory `comments_per_like` MAD + IsolationForest pattern screening over comment-enabled posts (`likes >= 25`).
+
+- **Backend API, Optimizer & Governance (`backend/`):**
+  - FastAPI (`api_1`, `api_2`) behind Nginx (`:8080`) with SSE live execution trace (`/api/trace/{request_id}`).
+  - Exact linearized `scipy.optimize.milp` (HiGHS) allocator (`backend/app/arbiter.py`), 6-step binary-search Walk-Away Price, Efficiency Knee sweep, and shadow-MILP counterfactuals (`"Why not CR-019?"`).
+  - Indian FY 2026–27 CFO cashflow schedule (`backend/app/tax_india.py`): `+18%` GST, Sec. 393(1) TDS on base fee only, contingency reserve, and CA disclaimer.
+  - Zero-trust LLM narration gateway (`backend/app/llm_gateway.py`): randomized XML untrusted-text wrapping, post-generation numeric firewall verifying every emitted digit against the frozen `PlanArtifact`, and 3-state Redis circuit breaker falling back cleanly to `DEGRADED_MODE`.
+  - ACID Lock-Ordered Approval Saga (`backend/app/saga.py`), HMAC-SHA256 signed receipts, transactional outbox + Redis Streams worker (`backend/app/worker.py`) with `XAUTOCLAIM` & DLQ compensation, and formula-injection-safe CSV export.
+
+- **Editorial Frontend (`frontend/`):**
+  - React 18 + Vite + TypeScript workspace (`warm paper #FAF9F6`, `#FFFFFF` cards, hairline `#E5E4DF` borders, `tabular-nums`, zero raw creator names in DOM).
+  - Living Decision Memo, `log10`-scaled 80% Apriori Band ledger, Dual Lens (`Executive` ↔ `Math Proof`), Pushback Command Bar (`/`), Undo (`Ctrl+Z`), 4-tab Inspector Drawer (`Tribunal`, `What-If`, `CFO Tax`, `Judge Proof`), Fast-Forward 30 Days Reveal modal, Boardroom Sign-Off Brief, Trust Center (`/trust` — live Model Card, DPDP dry-run, HMAC verifier), and Legal routes (`/privacy`, `/terms`).
+
+---
+
+## Verified Real-Corpus Benchmark (`ml/artifacts/eval_report.json`)
+
+Corpus: **`youtube_api_v3`** (`yt_v1_20261227`) · **`178` anonymized creators** · **`26,557` real public posts** · `11,760` strictly unseen future test posts (`2026-10-01 .. 2026-12-15`, 14-day embargo).
+
+| Check | Metric | Verified Result |
+|-------|--------|-----------------|
+| **#1 Zero Leakage** | `lag_only` vs `+static_subscribers` Log-MAE | `1.3041` vs `1.285` (`apriori_ml_ro` physically quarantined from `audit_leaky`) |
+| **#2 Dual Baselines** | Log-MAE / WAPE / Lift-Dir Accuracy | **Influencer Intel:** `1.3041` / `0.9043` / `0.631` · **Rolling Median:** `1.3284` / `0.9401` (`+1.83%` MAE gain) · **Gemini `gemini-2.5-flash` (200/200):** `1.3907` / `1.4191` / `0.565` |
+| **#3 Calibration** | 80% Coverage / Crossing / MWI / PFVA | `0.8454` / **`0.0`** / `8.0986` / `-0.135` (`worst_slice`: `tech_gadgets|long` `0.9609`, `n=3041`) |
+| **#4 ₹10L Policy Backtest** *(simulated rates)* | Lift vs Most-Followed / Regret vs Oracle | `linear_followers`: **`+185.47%`** (Regret `13.12%` vs `69.57%`) · `sublinear_f075`: **`+948.94%`** (Regret `13.34%` vs `91.74%`) · `views_cpm`: **`+38.0%`** (Regret `40.39%` vs `56.8%`) |
+
+> Note: Check #3 honestly reports real vertical distribution shift (`tech_gadgets|long` over-covering at `0.9609` and negative PFVA `-0.135`). Full verbatim Days 1–4 audit log: [docs/DAY1_4_AUDIT_REPORT.md](docs/DAY1_4_AUDIT_REPORT.md).
+
+---
+
+## Quickstart
+
+### 1. Environment & Secrets
+```powershell
+Copy-Item .env.example .env
+# Fill APRIORI_SALT (32-byte hex), HMAC_RECEIPT_SECRET (64-byte hex), YOUTUBE_API_KEY, and optional LLM_API_KEY
+```
+
+### 2. Boot All 7 Backend Containers (`http://localhost:8080`)
+```powershell
+docker compose -f infra/docker-compose.yml --profile app up -d --build
+docker compose -f infra/docker-compose.yml --profile app ps
+```
+
+### 3. Run the Editorial Frontend (`http://localhost:5173`)
+```powershell
+cd frontend
+npm install
+npm run typecheck
+npm run build
+npm run dev
+```
+
+### 4. Verify Quality Gates
+```powershell
+.\.venv\Scripts\ruff.exe check ml/ backend/ tests/
+.\.venv\Scripts\pytest.exe -vv tests/
+.\.venv\Scripts\python.exe -m tests.stress_harness
+```
+Latest verified status: `ruff check` exit `0`, **`29 passed`** (`0` skipped, `0` failed, `0` warnings), adversarial stress harness **`4/4 PASS`**, frontend `npm run typecheck && npm run build` exit `0`, live Chrome E2E **`10/10` workflows** (`0` console errors, `0` warnings, `0` form-field issues).
+
+---
+
+## Repository Structure
+
+```text
+config/            # time_windows.yaml (single temporal source of truth)
+infra/             # Docker Compose (7 services), PgBouncer, Nginx, db/init.sql
+ml/                # YouTube harvester, pgvector backfill, feature store, 3 agents, Split-CQR/CRC, eval_four_checks
+  artifacts/       # Frozen lightweight JSON reports (eval_report, model_card, signals, llm_baseline_200)
+backend/           # FastAPI app, MILP arbiter, tax_india, compliance, llm_gateway, saga, worker, Dockerfile
+frontend/          # React 18 + Vite + TypeScript editorial UI
+tests/             # 29 automated tests (security, leakage, anonymization, ML core, backend gates) + stress harness
+docs/              # architecture.md, query_plans.md, reproducibility.md, sources.md, DAY1_4_AUDIT_REPORT.md
+```
