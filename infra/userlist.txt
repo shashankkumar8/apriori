@@ -1,0 +1,3 @@
+"apriori_admin" "apriori_admin_dev"
+"apriori_app" "apriori_app_dev"
+"apriori_ml_ro" "apriori_ml_ro_dev"
