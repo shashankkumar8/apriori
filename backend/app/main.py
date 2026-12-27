@@ -18,7 +18,11 @@ from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, StreamingResponse
 
-from backend.app.arbiter import build_allocation_bundle, solve_counterfactual
+from backend.app.arbiter import build_allocation_bundle, solve_counterfactual, solve_milp_core
+from backend.app.brief_parser import (
+    generate_shadow_verified_clarifying_pills,
+    parse_brief_with_llm_fallback,
+)
 from backend.app.cache import (
     DistributedLock,
     SingleFlightPlanCache,
@@ -42,8 +46,8 @@ from backend.app.db import (
 from backend.app.llm_gateway import (
     CircuitBreaker,
     narrate_plan_with_firewall,
-    parse_deterministic_command,
 )
+from backend.app.portfolio_sim import simulate_portfolio_reach_band
 from backend.app.saga import (
     check_idempotency,
     execute_approval_saga_step1,
@@ -133,6 +137,8 @@ def _generate_plan_sync(
     prev_allocs: list[dict[str, Any]] | None = None,
     version: int = 1,
     query_counter: QueryBudgetCounter | None = None,
+    stated_assumptions: list[str] | None = None,
+    parser_source: str = "explicit_form",
 ) -> dict[str, Any]:
     timings: dict[str, float] = {}
 
@@ -149,23 +155,40 @@ def _generate_plan_sync(
 
     t1 = time.perf_counter()
     bundle = build_allocation_bundle(candidates, constraints)
+    alloc_dicts = [a.model_dump() for a in bundle["allocations"]]
+    base_selected_ids = {a["creator_alias_id"] for a in alloc_dicts}
+
+    sim = simulate_portfolio_reach_band(alloc_dicts, n_sims=2000, rho_shared=0.25)
+    allocated_inr = sum(a["total_fee_inr"] for a in alloc_dicts)
+    unspent_inr = max(0, constraints.budget_inr - allocated_inr)
+
+    def _shadow_solve_ids(alt_dict: dict[str, Any]) -> set[str]:
+        alt_c = PlanConstraints(**alt_dict)
+        alt_sol = solve_milp_core(candidates, alt_c)
+        if not alt_sol["feasible"]:
+            return set()
+        return {r["creator_alias_id"] for r in alt_sol["selected"]}
+
+    clarifying_pills = (
+        generate_shadow_verified_clarifying_pills(
+            constraints.model_dump(), base_selected_ids, _shadow_solve_ids
+        )
+        if base_selected_ids
+        else []
+    )
     timings["milp_arbiter_ms"] = round((time.perf_counter() - t1) * 1000.0, 2)
     publish_trace_event(
         redis_client, request_id, "Reasoning & MILP Allocation", timings["milp_arbiter_ms"]
     )
 
-    alloc_dicts = [a.model_dump() for a in bundle["allocations"]]
-    allocated_inr = sum(a["total_fee_inr"] for a in alloc_dicts)
-    unspent_inr = max(0, constraints.budget_inr - allocated_inr)
-    q10_sum = round(sum(a["package_views_q10"] for a in alloc_dicts), 1)
-    q50_sum = round(sum(a["package_views_q50"] for a in alloc_dicts), 1)
-    q90_sum = round(sum(a["package_views_q90"] for a in alloc_dicts), 1)
-
     t2 = time.perf_counter()
     cfo_cashflow = compute_portfolio_cfo_cashflow(alloc_dicts)
-    compliance = build_compliance_and_attribution_addendum(
-        alloc_dicts, constraints.vertical or "general"
+    vertical_label = (
+        "+".join(constraints.verticals)
+        if constraints.verticals
+        else (constraints.vertical or "general")
     )
+    compliance = build_compliance_and_attribution_addendum(alloc_dicts, vertical_label)
     timings["governance_tax_ms"] = round((time.perf_counter() - t2) * 1000.0, 2)
     publish_trace_event(
         redis_client,
@@ -186,18 +209,18 @@ def _generate_plan_sync(
         "constraints": constraints.model_dump(),
         "allocated_inr": allocated_inr,
         "unspent_inr": unspent_inr,
-        "total_views_q10": q10_sum,
-        "total_views_q50": q50_sum,
-        "total_views_q90": q90_sum,
-        "crc_safe_floor_views": round(q10_sum * 0.95, 1),
+        "total_views_q10": sim["portfolio_views_q10"],
+        "total_views_q50": sim["portfolio_views_q50"],
+        "total_views_q90": sim["portfolio_views_q90"],
+        "crc_safe_floor_views": round(sim["portfolio_views_q10"] * 0.95, 1),
+        "portfolio_simulation": sim,
         "allocations": alloc_dicts,
         "tribunal_rulings": [r.model_dump() for r in bundle["tribunal_rulings"]],
         "efficiency_knee": [k.model_dump() for k in bundle["efficiency_knee"]],
         "knee_recommendation": bundle["knee_recommendation"],
-        "assumption_pills": [
-            {"label": "Switch to Protect Floor (CFO Safe)", "patch": {"risk_posture": "protect_floor"}},
-            {"label": "Cap single creator at 20%", "patch": {"max_creator_share": 0.20}},
-        ][:2],
+        "stated_assumptions": stated_assumptions or [],
+        "parser_source": parser_source,
+        "assumption_pills": clarifying_pills,
         "opportunity_cost": bundle["opportunity_cost"],
         "falsification_triggers": bundle["falsification_triggers"],
         "cfo_cashflow": cfo_cashflow,
@@ -266,9 +289,19 @@ async def create_plan(
         return cached_idem["response_json"]
 
     constraints = req.constraints
-    if constraints.vertical is None:
-        parsed = parse_deterministic_command(constraints.brief_text, constraints)
-        constraints = parsed["constraints"]
+    stated_assumptions: list[str] = []
+    parser_source = "explicit_form"
+    if constraints.vertical is None and not constraints.verticals:
+        force_off = constraints.sabotage.force_degraded_llm or llm_breaker.state() == "OPEN"
+        parsed = await asyncio.to_thread(
+            parse_brief_with_llm_fallback,
+            constraints.brief_text,
+            constraints.model_dump(),
+            force_off,
+        )
+        constraints = PlanConstraints(**parsed["constraints"])
+        stated_assumptions = list(parsed.get("stated_assumptions", []))
+        parser_source = str(parsed.get("parser_source", "deterministic_negation_aware"))
 
     request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]
     manifest = json.loads((ARTIFACTS_DIR / "model_manifest.json").read_text(encoding="utf-8"))
@@ -280,7 +313,11 @@ async def create_plan(
         cache_key=cache_key,
         bypass=constraints.sabotage.bypass_cache,
         compute_fn=lambda: _generate_plan_sync(
-            constraints, request_id, parent_revision_id=req.parent_revision_id
+            constraints,
+            request_id,
+            parent_revision_id=req.parent_revision_id,
+            stated_assumptions=stated_assumptions,
+            parser_source=parser_source,
         ),
     )
     response.headers["X-Apriori-Mode"] = result["mode"]
@@ -322,16 +359,26 @@ async def reoptimize_plan(
         a["creator_alias_id"] for a in prev_artifact.get("allocations", [])
     ]
 
+    stated_assumptions: list[str] = []
+    parser_source = "explicit_override"
     if req.constraints_override is not None:
         new_constraints = req.constraints_override
         new_constraints.previous_slate = base_constraints.previous_slate
     elif req.command_text:
-        parsed = parse_deterministic_command(req.command_text, base_constraints)
+        force_off = base_constraints.sabotage.force_degraded_llm or llm_breaker.state() == "OPEN"
+        parsed = await asyncio.to_thread(
+            parse_brief_with_llm_fallback,
+            req.command_text,
+            base_constraints.model_dump(),
+            force_off,
+        )
         if parsed["action"] == "counterfactual":
             candidates, _ = load_candidate_pool_batched()
             diff = solve_counterfactual(candidates, base_constraints, parsed["candidate_creator_id"])
             return {"type": "counterfactual", "swap_receipt": diff.model_dump()}
-        new_constraints = parsed["constraints"]
+        new_constraints = PlanConstraints(**parsed["constraints"])
+        stated_assumptions = list(parsed.get("stated_assumptions", []))
+        parser_source = str(parsed.get("parser_source", "deterministic_negation_aware"))
     else:
         new_constraints = base_constraints
 
@@ -343,6 +390,9 @@ async def reoptimize_plan(
         req.plan_id,
         prev_artifact.get("allocations", []),
         cur_ver + 1,
+        None,
+        stated_assumptions,
+        parser_source,
     )
     response.headers["X-Apriori-Mode"] = result["mode"]
     store_idempotency(idempotency_key, req_hash, 200, result)

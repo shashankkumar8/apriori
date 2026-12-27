@@ -97,6 +97,15 @@ def _effective_candidate_signals(
     cid = cand["creator_alias_id"]
 
     unit_fee, fee_prov = _select_unit_price(cand, constraints)
+    base_col_map = {
+        "linear_followers": "simulated_rate_linear_inr",
+        "sublinear_f075": "simulated_rate_sublinear_inr",
+        "views_cpm": "simulated_rate_cpm_inr",
+    }
+    base_simulated_fee = max(
+        1_000,
+        int(cand.get(base_col_map[constraints.pricing_regime], cand.get("simulated_rate_sublinear_inr", 50_000))),
+    )
     if force_unit_price is not None:
         unit_fee = max(1_000, int(force_unit_price))
 
@@ -120,14 +129,27 @@ def _effective_candidate_signals(
         m_trend = 1.0
         trend_state = "Ablated (Off)"
 
+    lift_val = round(float(cand.get("lift_vs_usual_pct", 0.0)), 1)
     if toggles.enable_campaign_auditor:
         gamma_audit = _safe_positive(cand.get("gamma_audit"), 1.0)
         audit_state = str(cand.get("audit_state", "Consistent Pattern"))
-        conflict_codes = list(cand.get("conflict_codes", []))
+        raw_conflict_codes = list(cand.get("conflict_codes", []))
     else:
         gamma_audit = 1.0
         audit_state = "Ablated (Off)"
-        conflict_codes = []
+        raw_conflict_codes = []
+
+    conflict_codes: list[str] = []
+    positive_momentum = (
+        (trend_state == "Accelerating") or (m_trend > 1.03) or (lift_val > 5.0)
+    )
+    for code in raw_conflict_codes:
+        if code in ("ENGAGEMENT_RATIO_SHIFT", "TREND_VS_AUDIT_SPIKE"):
+            mapped = "TREND_VS_AUDIT_SPIKE" if positive_momentum else "AUDIT_RATIO_REVIEW"
+            if mapped not in conflict_codes:
+                conflict_codes.append(mapped)
+        elif code not in conflict_codes:
+            conflict_codes.append(code)
 
     if (
         toggles.enable_campaign_auditor
@@ -144,7 +166,7 @@ def _effective_candidate_signals(
         and cid not in constraints.pilot_approved_creators
     )
     lam = 0.0 if is_pilot_conflict else POSTURE_LAMBDA[constraints.risk_posture]
-    if is_pilot_conflict:
+    if is_pilot_conflict or ("AUDIT_RATIO_REVIEW" in conflict_codes):
         gamma_audit = min(gamma_audit, 0.75)
 
     phi_support = SUPPORT_MULTIPLIER.get(support_badge, 0.92)
@@ -159,6 +181,7 @@ def _effective_candidate_signals(
         "format_type": cand["format_type"],
         "cluster_id": f"{cand['vertical']}:{cand['format_type']}",
         "unit_fee_inr": unit_fee,
+        "base_simulated_fee": base_simulated_fee,
         "fee_provenance": fee_prov,
         "usual_median_views": usual,
         "q10": q10,
@@ -176,10 +199,12 @@ def _effective_candidate_signals(
         "support_badge": support_badge,
         "n_format_posts_prior": int(cand.get("n_format_posts_prior", 0)),
         "eb_weight": float(cand.get("eb_weight", 0.5)),
-        "lift_vs_usual_pct": round(float(cand.get("lift_vs_usual_pct", 0.0)), 1),
+        "lift_vs_usual_pct": lift_val,
         "likes_per_comment_mad_z": float(cand.get("likes_per_comment_mad_z", 0.0)),
         "sponsor_density_60d": float(cand.get("sponsor_density_60d", 0.0)),
         "organic_niche_mentions_180d": int(cand.get("organic_niche_mentions_180d", 0)),
+        "is_rising_creator": bool(cand.get("is_rising_creator", False)),
+        "reason_codes": list(cand.get("reason_codes", [])),
         "triggers": list(cand.get("triggers", [])),
         "verification_step": str(
             cand.get("verification_step", "Standard pre-publish ASCI checklist.")
@@ -206,9 +231,13 @@ def solve_milp_core(
             "selected": [],
         }
 
+    allowed_verticals = set(constraints.verticals) if constraints.verticals else None
     filtered = []
     for raw in candidates:
-        if constraints.vertical and raw["vertical"] != constraints.vertical:
+        if allowed_verticals is not None:
+            if raw["vertical"] not in allowed_verticals:
+                continue
+        elif constraints.vertical and raw["vertical"] != constraints.vertical:
             continue
         if constraints.target_format != "any" and raw["format_type"] != constraints.target_format:
             continue
@@ -334,6 +363,21 @@ def solve_milp_core(
             rows_lb.append(-np.inf)
             rows_ub.append(topic_cap)
 
+    # 4. Optional Rising-Creator Portfolio Slot: require >= 1 selected creator with is_rising_creator
+    if constraints.reserve_rising_slot:
+        rising_row = np.zeros(total_vars, dtype=float)
+        has_eligible_rising = False
+        for i, cand in enumerate(pool):
+            if cand.get("is_rising_creator", False):
+                for k_idx in range(3):
+                    if ub[3 * i + k_idx] > 0.5:
+                        rising_row[3 * i + k_idx] = 1.0
+                        has_eligible_rising = True
+        if has_eligible_rising:
+            rows_a.append(rising_row)
+            rows_lb.append(1.0)
+            rows_ub.append(np.inf)
+
     a_mat = np.vstack(rows_a)
     lc = LinearConstraint(a_mat, lb=np.array(rows_lb), ub=np.array(rows_ub))
     res = milp(
@@ -341,10 +385,10 @@ def solve_milp_core(
         integrality=integrality,
         bounds=Bounds(lb=lb, ub=ub),
         constraints=lc,
-        options={"time_limit": 1.5},
+        options={"time_limit": 4.0, "mip_rel_gap": 0.005},
     )
 
-    if not res.success or res.x is None:
+    if res.x is None:
         return {
             "feasible": False,
             "reason": (
@@ -383,28 +427,40 @@ def compute_walk_away_price(
     constraints: PlanConstraints,
     creator_id: str,
     current_unit_fee: int,
+    base_simulated_fee: int | None = None,
 ) -> int:
-    """6-iteration binary search finding the exact price ceiling before MILP drops creator_id."""
-    lo = float(current_unit_fee)
+    """
+    10-iteration binary search (~INR 500 precision) finding the true economic price ceiling
+    before MILP drops creator_id — searching downward below current_unit_fee and stripping pins.
+    """
+    search_c = copy.deepcopy(constraints)
+    search_c.pinned_creators = [c for c in search_c.pinned_creators if c != creator_id]
+
+    lo = max(1_000.0, min(float(current_unit_fee) * 0.20, 15_000.0))
+    ref_fee = max(current_unit_fee, base_simulated_fee or current_unit_fee)
     hi = min(
-        float(constraints.budget_inr * constraints.max_creator_share),
-        float(current_unit_fee) * 2.5,
+        float(search_c.budget_inr * search_c.max_creator_share),
+        float(ref_fee) * 2.5,
     )
     if hi <= lo:
-        return int(lo)
+        return int(round(lo, -2))
 
-    for _ in range(6):
+    best_feasible_price = int(round(lo, -2))
+    for _ in range(10):
+        if hi - lo <= 500:
+            break
         mid = round((lo + hi) / 2.0, -2)
-        test_sol = solve_milp_core(candidates, constraints, override_prices={creator_id: int(mid)})
+        test_sol = solve_milp_core(candidates, search_c, override_prices={creator_id: int(mid)})
         still_in = test_sol["feasible"] and any(
             r["creator_alias_id"] == creator_id for r in test_sol["selected"]
         )
         if still_in:
+            best_feasible_price = int(mid)
             lo = mid
         else:
             hi = mid
 
-    return int(round(lo, -2))
+    return best_feasible_price
 
 
 def compute_efficiency_knee(
@@ -557,9 +613,25 @@ def build_allocation_bundle(
     alloc_rows: list[AllocationRow] = []
     tribunal_rulings: list[TribunalRuling] = []
 
+    eligible_for_search = [
+        raw
+        for raw in candidates
+        if (
+            (not constraints.verticals or raw["vertical"] in constraints.verticals)
+            and (constraints.verticals or not constraints.vertical or raw["vertical"] == constraints.vertical)
+            and (constraints.target_format == "any" or raw["format_type"] == constraints.target_format)
+        )
+    ]
+
     for r in selected:
         cid = r["creator_alias_id"]
-        walk_away = compute_walk_away_price(candidates, constraints, cid, r["unit_fee_inr"])
+        walk_away = compute_walk_away_price(
+            eligible_for_search,
+            constraints,
+            cid,
+            r["unit_fee_inr"],
+            base_simulated_fee=r.get("base_simulated_fee"),
+        )
         breached = r["unit_fee_inr"] > walk_away
 
         rationale_parts = [
@@ -615,13 +687,20 @@ def build_allocation_bundle(
                 organic_niche_mentions_180d=r["organic_niche_mentions_180d"],
                 is_pilot_capped=r["is_pilot_capped"],
                 is_pinned=r["is_pinned"],
+                is_rising_creator=bool(r.get("is_rising_creator", False)),
+                reason_codes=list(r.get("reason_codes", [])),
                 causal_rationale="; ".join(rationale_parts) + ".",
                 counter_offer_brief=counter_offer,
             )
         )
 
         for code in r["conflict_codes"]:
-            if code not in ("TREND_VS_AUDIT_SPIKE", "AD_SATURATION_CAUTION", "CREATIVE_FIT_MISMATCH"):
+            if code not in (
+                "TREND_VS_AUDIT_SPIKE",
+                "AUDIT_RATIO_REVIEW",
+                "AD_SATURATION_CAUTION",
+                "CREATIVE_FIT_MISMATCH",
+            ):
                 continue
             swap_c = copy.deepcopy(constraints)
             if cid not in swap_c.excluded_creators:
@@ -646,9 +725,17 @@ def build_allocation_bundle(
 
             policy_desc = {
                 "TREND_VS_AUDIT_SPIKE": "Pilot-Cap enforced: max 1 post, valued strictly at q10 floor, gamma=0.75.",
+                "AUDIT_RATIO_REVIEW": "Auditor caution only (no positive-momentum disagreement): discounted gamma=0.75 pending verification.",
                 "AD_SATURATION_CAUTION": "Audit weight discounted (gamma=0.85); verify 14-30d category exclusivity.",
                 "CREATIVE_FIT_MISMATCH": "Educational brief matched to skit/entertainment tone; script review required.",
             }[code]
+
+            pilot_threshold = (
+                "Start with 1 pilot post valued at q10 floor; scale to 2-3 posts only if post #1 "
+                "exceeds q50 views and maintains normal comments-per-like ratio."
+                if code == "TREND_VS_AUDIT_SPIKE"
+                else None
+            )
 
             tribunal_rulings.append(
                 TribunalRuling(
@@ -662,6 +749,7 @@ def build_allocation_bundle(
                         else f"{r['audit_state']} ({r['dominant_tone']})"
                     ),
                     arbiter_policy=policy_desc,
+                    pilot_scale_threshold=pilot_threshold,
                     runner_up_creator_id=runner_id,
                     runner_up_delta_views=d_views,
                     runner_up_delta_inr=d_inr,
@@ -686,7 +774,7 @@ def build_allocation_bundle(
         "Sponsored Decay Drift: If paid integrations drop >25% below organic format medians across the first 2 live posts, shift remaining spend to higher organic-affinity creators.",
     ]
 
-    knee_points, knee_rec = compute_efficiency_knee(candidates, constraints)
+    knee_points, knee_rec = compute_efficiency_knee(eligible_for_search, constraints)
 
     return {
         "feasible": True,

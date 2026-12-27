@@ -43,10 +43,12 @@ class PlanConstraints(BaseModel):
     brief_text: str = Field(..., min_length=3, max_length=2000)
     budget_inr: int = Field(1_000_000, ge=0, le=500_000_000)
     vertical: str | None = None
+    verticals: list[str] = Field(default_factory=list)
     target_format: Literal["any", "short", "long"] = "any"
     risk_posture: RiskPosture = "balanced"
     max_creator_share: float = Field(0.30, ge=0.05, le=1.0)
     pricing_regime: PricingRegime = "sublinear_f075"
+    reserve_rising_slot: bool = False
     pinned_creators: list[str] = Field(default_factory=list)
     excluded_creators: list[str] = Field(default_factory=list)
     pilot_approved_creators: list[str] = Field(default_factory=list)
@@ -134,17 +136,25 @@ class AllocationRow(BaseModel):
     organic_niche_mentions_180d: int
     is_pilot_capped: bool
     is_pinned: bool
+    is_rising_creator: bool = False
+    reason_codes: list[dict[str, Any]] = Field(default_factory=list)
     causal_rationale: str
     counter_offer_brief: str
 
 
 class TribunalRuling(BaseModel):
     creator_alias_id: str
-    conflict_code: Literal["TREND_VS_AUDIT_SPIKE", "AD_SATURATION_CAUTION", "CREATIVE_FIT_MISMATCH"]
+    conflict_code: Literal[
+        "TREND_VS_AUDIT_SPIKE",
+        "AUDIT_RATIO_REVIEW",
+        "AD_SATURATION_CAUTION",
+        "CREATIVE_FIT_MISMATCH",
+    ]
     severity: Literal["high", "medium"]
     trend_signal: str
     auditor_signal: str
     arbiter_policy: str
+    pilot_scale_threshold: str | None = None
     runner_up_creator_id: str | None = None
     runner_up_delta_views: float | None = None
     runner_up_delta_inr: int | None = None
@@ -191,7 +201,10 @@ class PlanArtifact(BaseModel):
     tribunal_rulings: list[TribunalRuling]
     efficiency_knee: list[EfficiencyKneePoint]
     knee_recommendation: str | None = None
+    stated_assumptions: list[str] = Field(default_factory=list)
+    parser_source: str = "explicit_form"
     assumption_pills: list[dict[str, Any]] = Field(default_factory=list)
+    portfolio_simulation: dict[str, Any] = Field(default_factory=dict)
     opportunity_cost: list[str]
     falsification_triggers: list[str]
     cfo_cashflow: dict[str, Any]
