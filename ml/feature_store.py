@@ -252,10 +252,6 @@ def build_causal_post_features(df: pd.DataFrame, cfg: dict[str, Any]) -> pd.Data
                 continue
 
             cur_pub = pubs[pos]
-            feat_cols["days_since_prev_upload"][row_idx] = float(
-                max(0.1, (cur_pub - pubs[pos - 1]) / np.timedelta64(1, "D"))
-            )
-
             cutoff_pub = cur_pub - np.timedelta64(embargo_sec, "s")
             is_future_row = kinds[pos] in ("test", "plan", "embargo_gap")
             if is_future_row:
@@ -277,11 +273,6 @@ def build_causal_post_features(df: pd.DataFrame, cfg: dict[str, Any]) -> pd.Data
                     continue
                 matured_mask = kinds[:pos] != "plan"
 
-            last_known = pubs[:pos][matured_mask][-1]
-            feat_cols["days_since_prev_upload"][row_idx] = float(
-                max(0.1, (cur_pub - last_known) / np.timedelta64(1, "D"))
-            )
-
             hist_lvs = lvs[:pos][matured_mask]
             hist_ers = ers[:pos][matured_mask]
             hist_fmts = fmts[:pos][matured_mask]
@@ -289,6 +280,15 @@ def build_causal_post_features(df: pd.DataFrame, cfg: dict[str, Any]) -> pd.Data
             hist_pubs = pubs[:pos][matured_mask]
             hist_org = org_matches[:pos][matured_mask]
             hist_idxs = idxs[:pos][matured_mask]
+
+            # Causal median inter-upload gap over matured history (eliminates train/test skew!)
+            if len(hist_pubs) >= 2:
+                gaps_days = np.diff(hist_pubs) / np.timedelta64(1, "D")
+                feat_cols["days_since_prev_upload"][row_idx] = float(
+                    np.clip(np.median(gaps_days), 0.5, 60.0)
+                )
+            else:
+                feat_cols["days_since_prev_upload"][row_idx] = 14.0
 
             feat_cols["n_creator_posts_prior"][row_idx] = float(len(hist_lvs))
             feat_cols["creator_sponsored_ratio"][row_idx] = float(np.mean(hist_spons))

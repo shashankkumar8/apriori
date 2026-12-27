@@ -1,7 +1,7 @@
 {
   "model_name": "Apriori Influencer Intel (Format-Normalized Log-Lift Quantile Ensemble + Split-CQR)",
   "version": "v1.0.0",
-  "model_artifact_sha256": "f07dc60fcd51096b351aceb81f2b5c01bf596d31a2e0fe8306be6b76ed2d5b8e",
+  "model_artifact_sha256": "2513f847ef638c7be12750c170f6e85eb68011d101c0f79cc56af5b3b58d23e5",
   "intended_use": "Pre-spend creator reach forecasting with calibrated 80% confidence intervals for campaign capital allocation.",
   "out_of_scope": "Automated defamation/bot verdicts, private individual profiling, or guaranteeing viral black-swan shocks.",
   "data_provenance": {
@@ -13,17 +13,17 @@
     "fetched_at": "2026-12-27T07:58:41.298488+00:00"
   },
   "evaluation_summary": {
-    "empirical_80pct_coverage": 0.8483,
+    "empirical_80pct_coverage": 0.8372,
     "quantile_crossing_rate": 0.0,
-    "pfva_vs_constant_conformal": -0.1771,
+    "pfva_vs_constant_conformal": -0.1981,
     "worst_calibrated_slice": {
       "slice": "tech_gadgets|long",
       "n_posts": 3041,
-      "empirical_coverage": 0.9596,
-      "abs_gap": 0.1596,
+      "empirical_coverage": 0.9566,
+      "abs_gap": 0.1566,
       "status": "OK"
     },
-    "log_mae_vs_rolling_improvement_pct": 2.04,
+    "log_mae_vs_rolling_improvement_pct": 1.79,
     "sublinear_10L_lift_vs_most_followed_pct": 255.17
   },
   "configurable_prior_assumptions": {
