@@ -1,0 +1,2006 @@
+{
+  "model_id": "gemini-2.5-flash",
+  "temperature": 0.0,
+  "records": [
+    {
+      "post_id_hash": "9af4c39e235aefe283fe2fff",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 159245.0,
+      "true_log_lift": 0.6235845218468352,
+      "fmt_median_log_views": 11.354620933532715,
+      "pred_views": 94250.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "fdace8946efb856b89f39659",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 358628.0,
+      "true_log_lift": 1.089011068383753,
+      "fmt_median_log_views": 11.701032638549805,
+      "pred_views": 103413.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "65b356d851924f6aa6204954",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 5581.0,
+      "true_log_lift": 0.0741627275117942,
+      "fmt_median_log_views": 8.553139686584473,
+      "pred_views": 5682.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "5e2f016460f3cede22bd311f",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 2045690.0,
+      "true_log_lift": 0.5364818596921825,
+      "fmt_median_log_views": 13.99476432800293,
+      "pred_views": 612450.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "e8009a454005797327408c65",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 390822.0,
+      "true_log_lift": -0.18656719656709875,
+      "fmt_median_log_views": 13.062577247619629,
+      "pred_views": 415000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "e1063c9b1cb7482e08e8536d",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 310579.0,
+      "true_log_lift": 1.3020824925343124,
+      "fmt_median_log_views": 11.344114303588867,
+      "pred_views": 84466.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "5f54bdd89ed3d1cc90a6ed6e",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 3907.0,
+      "true_log_lift": -0.3060002597255096,
+      "fmt_median_log_views": 8.576781272888184,
+      "pred_views": 4721.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "b6f456bd8326c215c6d8b568",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 987.0,
+      "true_log_lift": -1.8260236926329911,
+      "fmt_median_log_views": 8.72170639038086,
+      "pred_views": 85420.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "cb57d907875e304156bbc224",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 26119.0,
+      "true_log_lift": 0.4126059364177106,
+      "fmt_median_log_views": 9.757850646972656,
+      "pred_views": 17150.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "d4b6a3dab4dbac46020da7e3",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 15415.0,
+      "true_log_lift": -0.7796340856211295,
+      "fmt_median_log_views": 10.422795295715332,
+      "pred_views": 185000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "f4aaddc3a1f6fc0653bf01d6",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 47021.0,
+      "true_log_lift": 0.2048153676944935,
+      "fmt_median_log_views": 10.553555488586426,
+      "pred_views": 76820.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "7ffedb27ccba3ab7e5b533f3",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 2241.0,
+      "true_log_lift": -1.105408241460668,
+      "fmt_median_log_views": 8.820531845092773,
+      "pred_views": 7250.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "8208dc1276fbef37f7ae0939",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 789803.0,
+      "true_log_lift": 0.43181689445815863,
+      "fmt_median_log_views": 13.147723197937012,
+      "pred_views": 1250000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "4629a2647cd9b446e42f9a6e",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 168729.0,
+      "true_log_lift": -0.984541421019042,
+      "fmt_median_log_views": 13.020596504211426,
+      "pred_views": 461000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c1050ca4326908964d5e4dff",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 5752.0,
+      "true_log_lift": -2.9507681590717656,
+      "fmt_median_log_views": 11.608244895935059,
+      "pred_views": 110000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "ce2ecae13311a4273a355c80",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 514571.0,
+      "true_log_lift": 1.4237510215884068,
+      "fmt_median_log_views": 11.727339744567871,
+      "pred_views": 108420.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "877a701cdd852249cc6d5c4e",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 83695.0,
+      "true_log_lift": 0.3610914469946689,
+      "fmt_median_log_views": 10.973855018615723,
+      "pred_views": 84210.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c7e4403bcb2883d61d7d0d85",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 352882.0,
+      "true_log_lift": -0.08232364077347398,
+      "fmt_median_log_views": 12.856215476989746,
+      "pred_views": 409741.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c3209b21986a012c9a4108fb",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 32447.0,
+      "true_log_lift": 0.6771270199952895,
+      "fmt_median_log_views": 9.710267066955566,
+      "pred_views": 32500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "8de74c68157583d605150161",
+      "vertical": "college_lifestyle",
+      "format_type": "long",
+      "true_views": 88116.0,
+      "true_log_lift": 0.5676627449877021,
+      "fmt_median_log_views": 10.818758010864258,
+      "pred_views": 68500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "501662311b25d24450a58fba",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 10662.0,
+      "true_log_lift": -0.6355648991971528,
+      "fmt_median_log_views": 9.910099983215332,
+      "pred_views": 371028.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "bc00db2563f2ed9755cbf874",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 11.0,
+      "true_log_lift": -2.982583546440027,
+      "fmt_median_log_views": 5.467490196228027,
+      "pred_views": 210.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "8619612ba02d4b97ae5c543c",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 364552.0,
+      "true_log_lift": 0.9910442670660427,
+      "fmt_median_log_views": 11.815382957458496,
+      "pred_views": 158420.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "381b0044917494257b56cc42",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 892.0,
+      "true_log_lift": -0.4778118909557767,
+      "fmt_median_log_views": 7.272398471832275,
+      "pred_views": 1439.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c01ade170430d06cbcf52901",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 176326.0,
+      "true_log_lift": 0.1931335677524224,
+      "fmt_median_log_views": 11.886961936950684,
+      "pred_views": 151200.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "054db5d93573afd804f650db",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 68187.0,
+      "true_log_lift": -0.346600613559751,
+      "fmt_median_log_views": 11.476624488830566,
+      "pred_views": 115000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "8e67506e8fff115493aeca6e",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 15466.0,
+      "true_log_lift": -0.26363598217719186,
+      "fmt_median_log_views": 9.910099983215332,
+      "pred_views": 185420.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "9d5190f6c506bb0f8511c4eb",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 502186.0,
+      "true_log_lift": 1.3113448818109195,
+      "fmt_median_log_views": 11.815382957458496,
+      "pred_views": 155000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "cd779a4c7fe3ca796f422138",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 1849029.0,
+      "true_log_lift": 2.543209798273434,
+      "fmt_median_log_views": 11.886961936950684,
+      "pred_views": 151240.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c8a43eee4f077043d41c6b36",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 38711.0,
+      "true_log_lift": 0.6538049252578233,
+      "fmt_median_log_views": 9.910099983215332,
+      "pred_views": 371028.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "82fa8f4acec92faecb46ffdb",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 106022.0,
+      "true_log_lift": -0.24397162676921802,
+      "fmt_median_log_views": 11.815382957458496,
+      "pred_views": 165000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "b36ad464ffc790ee8c78fc53",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 34.0,
+      "true_log_lift": -1.9121421347386138,
+      "fmt_median_log_views": 5.467490196228027,
+      "pred_views": 185.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "e90d2a2429f25e092dc88f86",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 3208.0,
+      "true_log_lift": 0.49761715270653717,
+      "fmt_median_log_views": 7.57609748840332,
+      "pred_views": 1850.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c2b11b2a78eaa2240f16b70a",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 10103.0,
+      "true_log_lift": -1.439942608430611,
+      "fmt_median_log_views": 10.660629272460938,
+      "pred_views": 41500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "3dcc52f1edaa75e6e5d26dba",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 163725.0,
+      "true_log_lift": -0.730995574412395,
+      "fmt_median_log_views": 12.736945152282715,
+      "pred_views": 258726.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "0d76d3efa78f6eba5bdf5571",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 378639.0,
+      "true_log_lift": 1.2397936639697775,
+      "fmt_median_log_views": 11.604547500610352,
+      "pred_views": 185420.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "99a9846688913c92ebf1d0ae",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 109826.0,
+      "true_log_lift": 0.38837611886014933,
+      "fmt_median_log_views": 11.21828556060791,
+      "pred_views": 38245.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "e6c1172a33c218e90a59a85f",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 550524.0,
+      "true_log_lift": 1.3439032592518352,
+      "fmt_median_log_views": 11.874724388122559,
+      "pred_views": 185000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "84ae59f6377656a4ab43dfe6",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 6048.0,
+      "true_log_lift": -1.7831535631113482,
+      "fmt_median_log_views": 10.490801811218262,
+      "pred_views": 80124.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "48cea6ee31beda206c532b02",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 50387.0,
+      "true_log_lift": -0.1265064476650135,
+      "fmt_median_log_views": 10.954014778137207,
+      "pred_views": 57182.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "6d30cd018152e0f6a6cc09e6",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 82747.0,
+      "true_log_lift": 0.3695403456257331,
+      "fmt_median_log_views": 10.954014778137207,
+      "pred_views": 57315.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "0d654a3d2314336556925a7c",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 6208.0,
+      "true_log_lift": -2.2745723527659667,
+      "fmt_median_log_views": 11.00832748413086,
+      "pred_views": 60374.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "d72cbb73deddc5773d5fbff2",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 179891.0,
+      "true_log_lift": 0.38039587771779537,
+      "fmt_median_log_views": 11.71971607208252,
+      "pred_views": 115000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "3a7d42c7d676174fa3b6bb49",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 79797.0,
+      "true_log_lift": -1.3655411174844758,
+      "fmt_median_log_views": 12.65279483795166,
+      "pred_views": 294150.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "242cadc472d6c6e174b920c1",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 13858.0,
+      "true_log_lift": -0.7884269911372517,
+      "fmt_median_log_views": 10.325117111206055,
+      "pred_views": 44500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c1da71e73e9d5a4afb256ced",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 102291.0,
+      "true_log_lift": -0.06896075309704486,
+      "fmt_median_log_views": 11.604547500610352,
+      "pred_views": 185420.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "92d90fa0dd7eb3dd42950cb9",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 28185.0,
+      "true_log_lift": 0.15359838757616373,
+      "fmt_median_log_views": 10.092982292175293,
+      "pred_views": 102500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "aa3d867710e095c9e4567f4c",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 31148.0,
+      "true_log_lift": -1.1271268627808784,
+      "fmt_median_log_views": 11.473664283752441,
+      "pred_views": 156000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "6e79892c5af1cd358faa6621",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 47451.0,
+      "true_log_lift": -0.5360386204611931,
+      "fmt_median_log_views": 11.303512573242188,
+      "pred_views": 81105.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "efcd05b15f2f6e71859e8324",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 270938.0,
+      "true_log_lift": 0.4317624008529535,
+      "fmt_median_log_views": 12.077886581420898,
+      "pred_views": 194813.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "2dee78272bcacfc4ad30467a",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 32428.0,
+      "true_log_lift": -1.6910782182409694,
+      "fmt_median_log_views": 12.077886581420898,
+      "pred_views": 204368.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "e351f9b3bd5ceaffc93f6def",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 1981.0,
+      "true_log_lift": -3.711650858352254,
+      "fmt_median_log_views": 11.303512573242188,
+      "pred_views": 81105.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "a08d5b4d5b133266a7cd1757",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 17243.0,
+      "true_log_lift": -1.5482930373751618,
+      "fmt_median_log_views": 11.303512573242188,
+      "pred_views": 81105.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "e78bc4c8341fee41dc9df8b9",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 3383.0,
+      "true_log_lift": -3.1766988525160738,
+      "fmt_median_log_views": 11.303512573242188,
+      "pred_views": 81105.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "9c7ab74791a3c680d2503ee5",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 65493.0,
+      "true_log_lift": -0.21379875886809607,
+      "fmt_median_log_views": 11.303512573242188,
+      "pred_views": 81105.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "94903716abd1a6802214ccb7",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 8687.0,
+      "true_log_lift": -2.2338145310684716,
+      "fmt_median_log_views": 11.303512573242188,
+      "pred_views": 81105.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "1dd76723dfb6ff02b419a81a",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 20670.0,
+      "true_log_lift": -1.6888648750235173,
+      "fmt_median_log_views": 11.625351905822754,
+      "pred_views": 135180.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c081ebf1c8afab8b419d1263",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 308424.0,
+      "true_log_lift": 0.5613473995187661,
+      "fmt_median_log_views": 12.077886581420898,
+      "pred_views": 194813.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "74e5cbf038424345b5ac0aeb",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 16191.0,
+      "true_log_lift": -1.6112400011549948,
+      "fmt_median_log_views": 11.303512573242188,
+      "pred_views": 81105.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "4886a7c51fe7dbd525e00ffa",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 185133.0,
+      "true_log_lift": -0.4317527168070807,
+      "fmt_median_log_views": 12.560587882995605,
+      "pred_views": 254820.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "dd7ce8c5704ab90a71c21e2e",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 100556.0,
+      "true_log_lift": 0.21496743664136986,
+      "fmt_median_log_views": 11.303512573242188,
+      "pred_views": 81105.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "974ceb355cd61cbd7bc0c843",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 12309.0,
+      "true_log_lift": -1.8853453540636878,
+      "fmt_median_log_views": 11.303512573242188,
+      "pred_views": 81105.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "dab172469d717b4232c601d8",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 29194.0,
+      "true_log_lift": -1.02175983252455,
+      "fmt_median_log_views": 11.303512573242188,
+      "pred_views": 81105.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "171cf1e5a061ca1538e348a1",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 28976.0,
+      "true_log_lift": -0.3699760127658749,
+      "fmt_median_log_views": 10.644233703613281,
+      "pred_views": 39420.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "68ea4d63416eb72e58db6b94",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 15922.0,
+      "true_log_lift": -1.6279926893857617,
+      "fmt_median_log_views": 11.303512573242188,
+      "pred_views": 81105.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "3c2ce6e54788a4455836eda0",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 5892.0,
+      "true_log_lift": -1.6904382477670676,
+      "fmt_median_log_views": 10.37195873260498,
+      "pred_views": 31500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "513120f196981faf4daa7a67",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 261881.0,
+      "true_log_lift": -0.016740379343524125,
+      "fmt_median_log_views": 12.492389678955078,
+      "pred_views": 435000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "176b111a2dd0355e5b9d165a",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 21892.0,
+      "true_log_lift": -0.3780365025976451,
+      "fmt_median_log_views": 10.37195873260498,
+      "pred_views": 31500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "5ebb944dc346b0ea6a44e38a",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 142582.0,
+      "true_log_lift": 0.3170785597152541,
+      "fmt_median_log_views": 11.5506010055542,
+      "pred_views": 185000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "a71df918373386a0f4d293d7",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 467758.0,
+      "true_log_lift": 0.0993238261853211,
+      "fmt_median_log_views": 12.956384658813477,
+      "pred_views": 535000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "43c2decdc9f5630271e250a4",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 214434.0,
+      "true_log_lift": 0.5444272548449209,
+      "fmt_median_log_views": 11.731334686279297,
+      "pred_views": 489210.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "45c9062c80650858d4e6b925",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 71235.0,
+      "true_log_lift": -0.8448325711565445,
+      "fmt_median_log_views": 12.018586158752441,
+      "pred_views": 445200.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "77923656bad3c663c9336520",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 464034.0,
+      "true_log_lift": 1.4932261236559103,
+      "fmt_median_log_views": 11.554489135742188,
+      "pred_views": 104243.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "a2aee37eab47a0d9b44f4527",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 176390.0,
+      "true_log_lift": 0.36891341030552915,
+      "fmt_median_log_views": 11.71154499053955,
+      "pred_views": 174500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "822e2e06b082227cd4b73270",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 104936.0,
+      "true_log_lift": -7.70634445785845e-05,
+      "fmt_median_log_views": 11.561192512512207,
+      "pred_views": 278982.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "87ddfddf8cb68fe358de78bf",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 58338.0,
+      "true_log_lift": -0.09773216788704886,
+      "fmt_median_log_views": 11.071758270263672,
+      "pred_views": 115000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c9f9f32919c3527bb8bf6522",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 183721.0,
+      "true_log_lift": 0.4096340339719937,
+      "fmt_median_log_views": 11.71154499053955,
+      "pred_views": 156420.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "d40febe3af372a5fbc07526e",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 113573.0,
+      "true_log_lift": 0.08572075009208646,
+      "fmt_median_log_views": 11.554489135742188,
+      "pred_views": 104243.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "0dd10720b9cebf713591d557",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 16176253.0,
+      "true_log_lift": 5.044565786651898,
+      "fmt_median_log_views": 11.554489135742188,
+      "pred_views": 104243.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "f21471a07ad02cb537a1bfec",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 30452.0,
+      "true_log_lift": -0.7478184798111318,
+      "fmt_median_log_views": 11.071758270263672,
+      "pred_views": 115000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "693cc393fcf5c49a7dadc5a9",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 171753.0,
+      "true_log_lift": 0.8519494885533145,
+      "fmt_median_log_views": 11.201869010925293,
+      "pred_views": 74500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "255b27258eab4ac190d9bf3d",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 165839.0,
+      "true_log_lift": 0.09304422715116445,
+      "fmt_median_log_views": 11.925734519958496,
+      "pred_views": 84652.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "21aada642814d6ab6686dff4",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 60794.0,
+      "true_log_lift": -1.2518460895058094,
+      "fmt_median_log_views": 12.267108917236328,
+      "pred_views": 185000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "a3bb2e1b722fa5d102f10f35",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 40250.0,
+      "true_log_lift": -2.4519928759762823,
+      "fmt_median_log_views": 13.054883003234863,
+      "pred_views": 412500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "258e93b76e0f72af30140aca",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 35820.0,
+      "true_log_lift": -0.7155794183356718,
+      "fmt_median_log_views": 11.201869010925293,
+      "pred_views": 75000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "d5265b6ddbe7c7fd0566258b",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 6057.0,
+      "true_log_lift": -4.227959696828345,
+      "fmt_median_log_views": 12.937094688415527,
+      "pred_views": 415440.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "45758e6bd0e339ca5c1d4c9f",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 1291951.0,
+      "true_log_lift": -0.42682838364832243,
+      "fmt_median_log_views": 14.498493194580078,
+      "pred_views": 1854200.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "b25adea1cb3ab0fe7456f27e",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 199028.0,
+      "true_log_lift": -0.9243444483481085,
+      "fmt_median_log_views": 13.125550270080566,
+      "pred_views": 1150000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "7c71dd6aedc5a89d409b4205",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 7884.0,
+      "true_log_lift": -0.7059619668504205,
+      "fmt_median_log_views": 9.678679466247559,
+      "pred_views": 21850.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "97cb8a74793068789aa2aaa0",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 7141.0,
+      "true_log_lift": -0.804931338093164,
+      "fmt_median_log_views": 9.678679466247559,
+      "pred_views": 21850.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "2dfce440acb82e71245f2688",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 12583.0,
+      "true_log_lift": -3.4969132436774135,
+      "fmt_median_log_views": 12.937094688415527,
+      "pred_views": 415440.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "e2d1704a591ba50178a7c40a",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 385536.0,
+      "true_log_lift": -1.6361007479525398,
+      "fmt_median_log_views": 14.498493194580078,
+      "pred_views": 1707201.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "89c9e20086f015bb2bb89411",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 454912.0,
+      "true_log_lift": -0.02702153237571636,
+      "fmt_median_log_views": 13.054883003234863,
+      "pred_views": 385000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "19f471ec85d3d6034b56a28d",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 18786.0,
+      "true_log_lift": -2.8443661016443222,
+      "fmt_median_log_views": 12.685286521911621,
+      "pred_views": 185000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c7e4f5ed0bf309b29589427f",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 390390.0,
+      "true_log_lift": 1.4945854383140578,
+      "fmt_median_log_views": 11.380318641662598,
+      "pred_views": 87580.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "ce1d01a470024de1287e08e2",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 316.0,
+      "true_log_lift": -2.400900662951333,
+      "fmt_median_log_views": 8.159802436828613,
+      "pred_views": 4150.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "ffc826c1893ebdb839c35a84",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 32442.0,
+      "true_log_lift": -0.9780392153176862,
+      "fmt_median_log_views": 11.365279197692871,
+      "pred_views": 102500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "5e553b180979b930e71af3df",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 19811.0,
+      "true_log_lift": 0.3607207594185784,
+      "fmt_median_log_views": 9.53332233428955,
+      "pred_views": 22450.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "8be06babc3bce6c9768fe7d1",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 765.0,
+      "true_log_lift": 0.11696361047545434,
+      "fmt_median_log_views": 6.524218559265137,
+      "pred_views": 1792.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "735b530d5853c3df3e4a88e6",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 72917.0,
+      "true_log_lift": -0.061123195788351126,
+      "fmt_median_log_views": 11.258213996887207,
+      "pred_views": 185000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "39b851e9491a784aca517ee5",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 630027.0,
+      "true_log_lift": 3.52669058522053,
+      "fmt_median_log_views": 9.826828956604004,
+      "pred_views": 31200.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "18b4a2c676e8415ff5c51138",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 20625.0,
+      "true_log_lift": -0.3891061540009382,
+      "fmt_median_log_views": 10.323413848876953,
+      "pred_views": 36500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "afa0aeddfe5bdf4818d1a36f",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 47842.0,
+      "true_log_lift": 0.45226624681153105,
+      "fmt_median_log_views": 10.323413848876953,
+      "pred_views": 37200.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c64fde7ffe72249c3cd597d2",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 1182660.0,
+      "true_log_lift": 4.449955208010675,
+      "fmt_median_log_views": 9.53332233428955,
+      "pred_views": 21500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "9a4d0808846b19387ac66c8e",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 224886.0,
+      "true_log_lift": 0.9430346911459164,
+      "fmt_median_log_views": 11.380318641662598,
+      "pred_views": 87580.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "f568c0d520d4fa92bb006e19",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 95629.0,
+      "true_log_lift": 0.08792321568099126,
+      "fmt_median_log_views": 11.380318641662598,
+      "pred_views": 87580.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "ffaafa025eaf1dcb3adadb1e",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 187325.0,
+      "true_log_lift": 0.24607730455697308,
+      "fmt_median_log_views": 11.89452838897705,
+      "pred_views": 152430.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "bfe5ac33386f07f46a72e549",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 56835.0,
+      "true_log_lift": -0.31028879012924193,
+      "fmt_median_log_views": 11.258213996887207,
+      "pred_views": 254820.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "fe075f5d408d253e3da1d7be",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 30816.0,
+      "true_log_lift": -0.4481013843625732,
+      "fmt_median_log_views": 10.783923149108887,
+      "pred_views": 53500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "8bdba4d1e2f8800d5e296f48",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 50535.0,
+      "true_log_lift": -0.339486364467362,
+      "fmt_median_log_views": 11.169927597045898,
+      "pred_views": 70963.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "efa1b390190ac2f804e7a9ff",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 36.0,
+      "true_log_lift": -3.342766417342348,
+      "fmt_median_log_views": 6.953684329986572,
+      "pred_views": 1342.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "29325b10c1d3488a34ebc62a",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 204329.0,
+      "true_log_lift": -1.1155955834466234,
+      "fmt_median_log_views": 13.343087196350098,
+      "pred_views": 520000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "d5315c433afbba0edd92a07e",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 3245.0,
+      "true_log_lift": 0.5511216077241947,
+      "fmt_median_log_views": 7.534057140350342,
+      "pred_views": 4392.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "df6845754159e84bbc83b79c",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 15396.0,
+      "true_log_lift": 2.1785647936061387,
+      "fmt_median_log_views": 7.463363170623779,
+      "pred_views": 1742.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "b9182021d0e1fd2bebffecf0",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 2548.0,
+      "true_log_lift": 0.38009323375233617,
+      "fmt_median_log_views": 7.463363170623779,
+      "pred_views": 1850.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "f600be0de143a64d4c4021f2",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 5365158.0,
+      "true_log_lift": 4.325508973094969,
+      "fmt_median_log_views": 11.169927597045898,
+      "pred_views": 70963.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "753f740f355177fa5d261545",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 18873.0,
+      "true_log_lift": -3.4975466037688197,
+      "fmt_median_log_views": 13.343087196350098,
+      "pred_views": 495000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "13d03ec587361549119b1659",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 5692.0,
+      "true_log_lift": 1.1129354886007405,
+      "fmt_median_log_views": 7.534057140350342,
+      "pred_views": 4120.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "3ed40c8a5b50bb58ac4956cf",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 449.0,
+      "true_log_lift": -1.4248095575859763,
+      "fmt_median_log_views": 7.534057140350342,
+      "pred_views": 4120.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "b46075c3d260d9d92172b58b",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 1234.0,
+      "true_log_lift": -0.34453692156170135,
+      "fmt_median_log_views": 7.463363170623779,
+      "pred_views": 1850.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c943dc25981b600a5cb7c3a2",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 92790.0,
+      "true_log_lift": -0.14357250551607414,
+      "fmt_median_log_views": 11.581677436828613,
+      "pred_views": 115000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "790592c3bf9db68037d5f7fb",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 549277.0,
+      "true_log_lift": 1.79587923940527,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "de2e064fd11ad73c3c804f77",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 231867.0,
+      "true_log_lift": 0.9334427950594897,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "0ddef0c77a6067a84f8baa67",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 85305.0,
+      "true_log_lift": -0.06648065716682972,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "83302ba375f606bdc46ffd31",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 264103.0,
+      "true_log_lift": 1.063617515799228,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "07f7e4b16761d7f9d26ed7d3",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 16139.0,
+      "true_log_lift": -1.7314247863254746,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 85500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "9c03a0b019e935c1b9ba9296",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 20765.0,
+      "true_log_lift": -1.4794084152860147,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "548b923109779b0e58d94b32",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 126961.0,
+      "true_log_lift": 0.33116237991986885,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "65282da1cb3e295cf7444d30",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 6786.0,
+      "true_log_lift": -2.5977164314456562,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "948d9216f817b63d7bc85108",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 31603.0,
+      "true_log_lift": -1.0594417543067909,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "26f8260222f011fd77876124",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 406351.0,
+      "true_log_lift": -0.29087077479008094,
+      "fmt_median_log_views": 13.205845832824707,
+      "pred_views": 812450.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "541946397f3b7479cb3b13f3",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 110865.0,
+      "true_log_lift": 0.42918789538817137,
+      "fmt_median_log_views": 11.1868896484375,
+      "pred_views": 185200.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "57f7afd721b1077abb41d098",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 28920.0,
+      "true_log_lift": -1.1481574743279115,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "f4d2afb580744edc3b8238cc",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 1138.0,
+      "true_log_lift": -4.382574764702232,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "a87a1504cffbadb4213d29d0",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 4225839.0,
+      "true_log_lift": 5.070998635111314,
+      "fmt_median_log_views": 10.18572998046875,
+      "pred_views": 26521.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "b2442d5f09004971398deeda",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 194567.0,
+      "true_log_lift": -1.4041809001721592,
+      "fmt_median_log_views": 13.582717895507812,
+      "pred_views": 612450.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "e4b1646f1ae058ec821b9434",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 31325.0,
+      "true_log_lift": -2.8871418478985014,
+      "fmt_median_log_views": 13.23934555053711,
+      "pred_views": 562048.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "cb25dfb621f8edb73d4ebfa1",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 139458.0,
+      "true_log_lift": -1.3938196203026596,
+      "fmt_median_log_views": 13.23934555053711,
+      "pred_views": 562049.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "7acc336d0eb3b8fa2b408523",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 2446.0,
+      "true_log_lift": -5.436727487094438,
+      "fmt_median_log_views": 13.23934555053711,
+      "pred_views": 562049.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c54411b6967895822ad20983",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 124662.0,
+      "true_log_lift": -1.9642348038510047,
+      "fmt_median_log_views": 13.697604179382324,
+      "pred_views": 890000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "fb444310a68896b8280d268a",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 4815.0,
+      "true_log_lift": -4.759646563548452,
+      "fmt_median_log_views": 13.23934555053711,
+      "pred_views": 562049.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "fc0c130f1b1eda0aa3ccdd3a",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 3077.0,
+      "true_log_lift": -5.2073102361382855,
+      "fmt_median_log_views": 13.23934555053711,
+      "pred_views": 562049.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "32fe541659b7790e96689c30",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 122645.0,
+      "true_log_lift": 2.09400579265645,
+      "fmt_median_log_views": 9.623051643371582,
+      "pred_views": 14250.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "93550f531384a34e6f899c76",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 1665233.0,
+      "true_log_lift": -2.3175653986554483,
+      "fmt_median_log_views": 16.643041610717773,
+      "pred_views": 16890000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "377f404cf1d3ed8bf2e7b434",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 463041.0,
+      "true_log_lift": 0.3849466302592113,
+      "fmt_median_log_views": 12.660626411437988,
+      "pred_views": 379114.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "ce0525eeff998a25a8b79fe7",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 1280310.0,
+      "true_log_lift": 0.47989567962586044,
+      "fmt_median_log_views": 13.582717895507812,
+      "pred_views": 612450.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "b5149db2abbd61840d5f3989",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 0.0,
+      "true_log_lift": -13.23934555053711,
+      "fmt_median_log_views": 13.23934555053711,
+      "pred_views": 562049.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "a65ccbc57336b6558e928df2",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 20404.0,
+      "true_log_lift": -3.3158103026972032,
+      "fmt_median_log_views": 13.23934555053711,
+      "pred_views": 562049.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "9ddd834694ac0b64b34dffde",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 33920.0,
+      "true_log_lift": -2.8075559799337544,
+      "fmt_median_log_views": 13.23934555053711,
+      "pred_views": 562049.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "9481f1bf7e56d288856226da",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 24464.0,
+      "true_log_lift": -0.8435800308104682,
+      "fmt_median_log_views": 10.948578834533691,
+      "pred_views": 453508.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "b839fa48b598cc649d3ebe58",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 9.0,
+      "true_log_lift": -3.1649051032339814,
+      "fmt_median_log_views": 5.467490196228027,
+      "pred_views": 150.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "ea3e2310d998eb36929ee660",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 14213.0,
+      "true_log_lift": -1.0986465990740975,
+      "fmt_median_log_views": 10.660629272460938,
+      "pred_views": 41500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "10641342334f4c95c319ff2b",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 136749.0,
+      "true_log_lift": 0.01052676282573195,
+      "fmt_median_log_views": 11.815382957458496,
+      "pred_views": 165000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "a6dedd7808c2eb60d3773999",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 97186.0,
+      "true_log_lift": -0.4025697003027613,
+      "fmt_median_log_views": 11.886961936950684,
+      "pred_views": 148200.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "198d0c0aa8124e2fde732c57",
+      "vertical": "college_lifestyle",
+      "format_type": "short",
+      "true_views": 83.0,
+      "true_log_lift": 0.5389966065062772,
+      "fmt_median_log_views": 3.891820192337036,
+      "pred_views": 50.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "25fb0d765a490aae91fc05cf",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 49232.0,
+      "true_log_lift": -0.14969536878946954,
+      "fmt_median_log_views": 10.954014778137207,
+      "pred_views": 57182.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "a31650dab255c405bddb3336",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 43667.0,
+      "true_log_lift": 0.3592537361941055,
+      "fmt_median_log_views": 10.325117111206055,
+      "pred_views": 39500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "518019b32b5286a50d17e1c3",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 144569.0,
+      "true_log_lift": 0.8731916141716294,
+      "fmt_median_log_views": 11.00832748413086,
+      "pred_views": 60374.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "3fc1a96a4be0a54741ca53fb",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 79834.0,
+      "true_log_lift": 0.33370250563659454,
+      "fmt_median_log_views": 10.954014778137207,
+      "pred_views": 57182.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "82ae6092cda63aa4c31aee76",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 2789421.0,
+      "true_log_lift": 4.802516114083938,
+      "fmt_median_log_views": 10.03882884979248,
+      "pred_views": 24200.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "d582f93459548f3ea0c9462d",
+      "vertical": "fitness_nutrition",
+      "format_type": "long",
+      "true_views": 10730.0,
+      "true_log_lift": -1.7274354562037324,
+      "fmt_median_log_views": 11.00832748413086,
+      "pred_views": 60374.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "15eea7372cb951761d8ae318",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 899569.0,
+      "true_log_lift": 0.9311324927637266,
+      "fmt_median_log_views": 12.778539657592773,
+      "pred_views": 431000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "9c50a21113d5966b2beeb9a7",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 16252.0,
+      "true_log_lift": -0.9482009175101052,
+      "fmt_median_log_views": 10.644233703613281,
+      "pred_views": 38500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "a32bf90e93d9940ed9d23db9",
+      "vertical": "fitness_nutrition",
+      "format_type": "short",
+      "true_views": 126428.0,
+      "true_log_lift": -0.6407903443347216,
+      "fmt_median_log_views": 12.388226509094238,
+      "pred_views": 190196.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "ed130e5bee063f76fc5dcd18",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 86975.0,
+      "true_log_lift": 0.3016292272471439,
+      "fmt_median_log_views": 11.071758270263672,
+      "pred_views": 128500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "bb036c514bcb03b0cc7fe7b9",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 35168.0,
+      "true_log_lift": -1.0865688440022492,
+      "fmt_median_log_views": 11.554489135742188,
+      "pred_views": 104243.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "b3f2f4244e1ea5bc3dce43d4",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 255121.0,
+      "true_log_lift": 0.7379521505617621,
+      "fmt_median_log_views": 11.71154499053955,
+      "pred_views": 178000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "507df1ef81b45c92567a1f4f",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 4538.0,
+      "true_log_lift": 0.3602374693754111,
+      "fmt_median_log_views": 8.060224533081055,
+      "pred_views": 10500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "359d80804df11d5703318bb3",
+      "vertical": "food_beverages",
+      "format_type": "long",
+      "true_views": 6456.0,
+      "true_log_lift": -0.5863957795659154,
+      "fmt_median_log_views": 9.359315872192383,
+      "pred_views": 16500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "95bc4ef0c66949559f2ebf4c",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 15256.0,
+      "true_log_lift": -0.04588577313435671,
+      "fmt_median_log_views": 9.678679466247559,
+      "pred_views": 21500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "efa102ddd356852021ec47d1",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 14667.0,
+      "true_log_lift": -3.3436711592243107,
+      "fmt_median_log_views": 12.937094688415527,
+      "pred_views": 415440.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "43e9d7288710bdf7c8dc70d5",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 57738.0,
+      "true_log_lift": -1.3034207831856577,
+      "fmt_median_log_views": 12.267108917236328,
+      "pred_views": 185000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "56904d30a90d8947c425f5f3",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 9867.0,
+      "true_log_lift": -0.4816269885983111,
+      "fmt_median_log_views": 9.678679466247559,
+      "pred_views": 18500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c318603021d05388412e3bcc",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 145894.0,
+      "true_log_lift": -0.37646645336065987,
+      "fmt_median_log_views": 12.267108917236328,
+      "pred_views": 185000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "c31c88ee4466040c0dd1e9ad",
+      "vertical": "food_beverages",
+      "format_type": "short",
+      "true_views": 93535.0,
+      "true_log_lift": -0.4796328520475228,
+      "fmt_median_log_views": 11.925734519958496,
+      "pred_views": 84652.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "e9f359948ea57642c0dd6e99",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 54443.0,
+      "true_log_lift": -0.7979300417394413,
+      "fmt_median_log_views": 11.702857971191406,
+      "pred_views": 115000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "171cb104c0ecab132463a393",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 197490.0,
+      "true_log_lift": -0.6496160155017705,
+      "fmt_median_log_views": 12.843064308166504,
+      "pred_views": 321450.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "b446feeaa2a929e13ce4656a",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 62690.0,
+      "true_log_lift": -0.31930602204466396,
+      "fmt_median_log_views": 11.365279197692871,
+      "pred_views": 102500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "3ba77f95098970da9b1699f8",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 36329.0,
+      "true_log_lift": -0.7320847386153186,
+      "fmt_median_log_views": 11.232483863830566,
+      "pred_views": 75000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "824e5bbb8ec6175cce9ab542",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 1898708.0,
+      "true_log_lift": 1.850481660281961,
+      "fmt_median_log_views": 12.606203079223633,
+      "pred_views": 445000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "cba5f5de201d3d7d62a597e3",
+      "vertical": "skincare_beauty",
+      "format_type": "long",
+      "true_views": 78732.0,
+      "true_log_lift": -0.6207107286089784,
+      "fmt_median_log_views": 11.89452838897705,
+      "pred_views": 152000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "5953d051f8030e85655dd3d3",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 663.0,
+      "true_log_lift": -0.4554021805101387,
+      "fmt_median_log_views": 6.953684329986572,
+      "pred_views": 1426.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "4e3b3ee7b3f8ab48e80b43d6",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 27424.0,
+      "true_log_lift": -0.9507173119024674,
+      "fmt_median_log_views": 11.169927597045898,
+      "pred_views": 72500.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "54963a5720c83c6d5f634dd6",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 1371.0,
+      "true_log_lift": -0.23933836233794903,
+      "fmt_median_log_views": 7.463363170623779,
+      "pred_views": 1850.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "a21b4f647c25a3491f78c5cb",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 1094.0,
+      "true_log_lift": -0.48417210900061924,
+      "fmt_median_log_views": 7.482681751251221,
+      "pred_views": 1776.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "05f937ad76bf03d27bc03b7b",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 383591.0,
+      "true_log_lift": 1.687407169670701,
+      "fmt_median_log_views": 11.169927597045898,
+      "pred_views": 70963.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "7462b8c6a4785b23208800e7",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 1120.0,
+      "true_log_lift": -0.44138674755161933,
+      "fmt_median_log_views": 7.463363170623779,
+      "pred_views": 1850.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "b2f04010333c44e56171cf0b",
+      "vertical": "skincare_beauty",
+      "format_type": "short",
+      "true_views": 102699.0,
+      "true_log_lift": 0.36963979887075205,
+      "fmt_median_log_views": 11.169927597045898,
+      "pred_views": 70963.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "cb00edbfb19583472b93a56a",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 40672.0,
+      "true_log_lift": 0.231674557989626,
+      "fmt_median_log_views": 10.381645202636719,
+      "pred_views": 66116.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "d87d86243239b783363dd281",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 773507.0,
+      "true_log_lift": 0.14110496494122948,
+      "fmt_median_log_views": 13.417586326599121,
+      "pred_views": 1850000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "87a118a7fe52b673beaf2bc6",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 5406.0,
+      "true_log_lift": -2.82503103876741,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "9d82932b58fdff1ae017e2b5",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 8712.0,
+      "true_log_lift": -2.347909285918128,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "83a7117472f6e36cdd4bb76a",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 66556.0,
+      "true_log_lift": -0.3146667257854876,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "15ded9d66126c6cd8767803b",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 194722.0,
+      "true_log_lift": 0.7588525866911375,
+      "fmt_median_log_views": 11.420480728149414,
+      "pred_views": 91169.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "be2907594baa5d13c23038c0",
+      "vertical": "tech_gadgets",
+      "format_type": "long",
+      "true_views": 266559.0,
+      "true_log_lift": -0.37121121134358503,
+      "fmt_median_log_views": 12.8645658493042,
+      "pred_views": 365400.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "a90cb8a1ed54e8280de5c4af",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 240208.0,
+      "true_log_lift": -1.1934532388057093,
+      "fmt_median_log_views": 13.582717895507812,
+      "pred_views": 612450.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "344214f18efd39e16e493818",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 8464.0,
+      "true_log_lift": -4.195650255969873,
+      "fmt_median_log_views": 13.23934555053711,
+      "pred_views": 562049.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "cb043b279564898dcf8cc4e5",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 2654620.0,
+      "true_log_lift": -1.8512291577784712,
+      "fmt_median_log_views": 16.643041610717773,
+      "pred_views": 16850000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "1eff4894853e06caa00b5e95",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 1430343.0,
+      "true_log_lift": 0.7151373399978436,
+      "fmt_median_log_views": 13.458288192749023,
+      "pred_views": 850000.0,
+      "model_id": "gemini-2.5-flash"
+    },
+    {
+      "post_id_hash": "6d683af077367e33368d757b",
+      "vertical": "tech_gadgets",
+      "format_type": "short",
+      "true_views": 27512.0,
+      "true_log_lift": -3.016931651310056,
+      "fmt_median_log_views": 13.23934555053711,
+      "pred_views": 562049.0,
+      "model_id": "gemini-2.5-flash"
+    }
+  ]
+}

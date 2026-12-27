@@ -1,0 +1,2828 @@
+{
+  "CR-001": {
+    "creator_alias_id": "CR-001",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 6.73,
+    "likes_per_view_mad_z": 1.53,
+    "isolation_score": 0.0615,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (6.7 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-002": {
+    "creator_alias_id": "CR-002",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 10.61,
+    "likes_per_view_mad_z": 2.14,
+    "isolation_score": 0.1244,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (10.6 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-004": {
+    "creator_alias_id": "CR-004",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.29,
+    "likes_per_view_mad_z": 4.07,
+    "isolation_score": 0.1047,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-005": {
+    "creator_alias_id": "CR-005",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 4.15,
+    "likes_per_view_mad_z": 1.28,
+    "isolation_score": 0.121,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (4.2 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-006": {
+    "creator_alias_id": "CR-006",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 8.04,
+    "likes_per_view_mad_z": 1.94,
+    "isolation_score": 0.1546,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (8.0 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-007": {
+    "creator_alias_id": "CR-007",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.14,
+    "likes_per_view_mad_z": 1.24,
+    "isolation_score": 0.1555,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-008": {
+    "creator_alias_id": "CR-008",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 0.0,
+    "isolation_score": 0.0086,
+    "sponsor_density_60d": 0.0526,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-009": {
+    "creator_alias_id": "CR-009",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 1.76,
+    "isolation_score": 0.1323,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-010": {
+    "creator_alias_id": "CR-010",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 5.89,
+    "likes_per_view_mad_z": 1.96,
+    "isolation_score": 0.1531,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (5.9 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-011": {
+    "creator_alias_id": "CR-011",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.61,
+    "likes_per_view_mad_z": 1.25,
+    "isolation_score": 0.1578,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-012": {
+    "creator_alias_id": "CR-012",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.42,
+    "likes_per_view_mad_z": 2.32,
+    "isolation_score": 0.1763,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-013": {
+    "creator_alias_id": "CR-013",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 1.26,
+    "likes_per_view_mad_z": 5.14,
+    "isolation_score": -0.04,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (1.3 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-014": {
+    "creator_alias_id": "CR-014",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 4.56,
+    "likes_per_view_mad_z": 1.92,
+    "isolation_score": 0.1549,
+    "sponsor_density_60d": 0.1351,
+    "asci_disclosure_rate": 0.0714,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (4.6 MAD above creator norm) \u2014 human review suggested before signing.",
+      "Historical upfront disclosure cues detected on 7% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-015": {
+    "creator_alias_id": "CR-015",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 10.73,
+    "likes_per_view_mad_z": 2.28,
+    "isolation_score": 0.1379,
+    "sponsor_density_60d": 0.6,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE",
+      "AD_SATURATION_CAUTION"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (10.7 MAD above creator norm) \u2014 human review suggested before signing.",
+      "High recent sponsorship cadence (60% of last 60d posts) \u2014 audience ad-fatigue check recommended."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-016": {
+    "creator_alias_id": "CR-016",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 6.58,
+    "likes_per_view_mad_z": 3.51,
+    "isolation_score": 0.1171,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (6.6 MAD above creator norm) \u2014 human review suggested before signing.",
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-017": {
+    "creator_alias_id": "CR-017",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 3.54,
+    "likes_per_view_mad_z": 2.66,
+    "isolation_score": 0.158,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (3.5 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-018": {
+    "creator_alias_id": "CR-018",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.73,
+    "likes_per_view_mad_z": 2.94,
+    "isolation_score": 0.153,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-019": {
+    "creator_alias_id": "CR-019",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 3.06,
+    "likes_per_view_mad_z": 2.38,
+    "isolation_score": 0.1574,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.5,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 50% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-020": {
+    "creator_alias_id": "CR-020",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.48,
+    "likes_per_view_mad_z": 1.55,
+    "isolation_score": 0.0482,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-021": {
+    "creator_alias_id": "CR-021",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.93,
+    "likes_per_view_mad_z": 3.12,
+    "isolation_score": 0.1533,
+    "sponsor_density_60d": 0.1579,
+    "asci_disclosure_rate": 0.7692,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-022": {
+    "creator_alias_id": "CR-022",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.58,
+    "likes_per_view_mad_z": 1.94,
+    "isolation_score": 0.1663,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-023": {
+    "creator_alias_id": "CR-023",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.54,
+    "likes_per_view_mad_z": 2.73,
+    "isolation_score": 0.1631,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-024": {
+    "creator_alias_id": "CR-024",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 18.89,
+    "likes_per_view_mad_z": 2.23,
+    "isolation_score": 0.0767,
+    "sponsor_density_60d": 0.0769,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (18.9 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-025": {
+    "creator_alias_id": "CR-025",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.88,
+    "likes_per_view_mad_z": 1.26,
+    "isolation_score": 0.1585,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-026": {
+    "creator_alias_id": "CR-026",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 10.81,
+    "likes_per_view_mad_z": 0.82,
+    "isolation_score": 0.0937,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (10.8 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-027": {
+    "creator_alias_id": "CR-027",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 2.55,
+    "isolation_score": 0.0829,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-028": {
+    "creator_alias_id": "CR-028",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 6.63,
+    "likes_per_view_mad_z": 3.11,
+    "isolation_score": 0.1391,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (6.6 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-030": {
+    "creator_alias_id": "CR-030",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 6.22,
+    "likes_per_view_mad_z": 5.18,
+    "isolation_score": 0.0175,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (6.2 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-031": {
+    "creator_alias_id": "CR-031",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 8.94,
+    "likes_per_view_mad_z": 1.96,
+    "isolation_score": 0.0605,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (8.9 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-032": {
+    "creator_alias_id": "CR-032",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 5.59,
+    "likes_per_view_mad_z": 2.28,
+    "isolation_score": 0.1603,
+    "sponsor_density_60d": 0.3636,
+    "asci_disclosure_rate": 0.4286,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE",
+      "AD_SATURATION_CAUTION"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (5.6 MAD above creator norm) \u2014 human review suggested before signing.",
+      "High recent sponsorship cadence (36% of last 60d posts) \u2014 audience ad-fatigue check recommended.",
+      "Historical upfront disclosure cues detected on 43% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-033": {
+    "creator_alias_id": "CR-033",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 1.11,
+    "isolation_score": 0.1166,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-034": {
+    "creator_alias_id": "CR-034",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.53,
+    "likes_per_view_mad_z": 1.69,
+    "isolation_score": 0.1643,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-035": {
+    "creator_alias_id": "CR-035",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 9.28,
+    "likes_per_view_mad_z": 2.03,
+    "isolation_score": 0.1541,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (9.3 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-036": {
+    "creator_alias_id": "CR-036",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.42,
+    "likes_per_view_mad_z": 3.91,
+    "isolation_score": 0.111,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-037": {
+    "creator_alias_id": "CR-037",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 10.64,
+    "likes_per_view_mad_z": 3.37,
+    "isolation_score": 0.0776,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (10.6 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-038": {
+    "creator_alias_id": "CR-038",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 4.62,
+    "likes_per_view_mad_z": 0.8,
+    "isolation_score": 0.0713,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (4.6 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-039": {
+    "creator_alias_id": "CR-039",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 8.85,
+    "likes_per_view_mad_z": 1.8,
+    "isolation_score": 0.1481,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (8.9 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-040": {
+    "creator_alias_id": "CR-040",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 9.8,
+    "likes_per_view_mad_z": 2.77,
+    "isolation_score": 0.1307,
+    "sponsor_density_60d": 0.0208,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (9.8 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-041": {
+    "creator_alias_id": "CR-041",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.69,
+    "likes_per_view_mad_z": 2.43,
+    "isolation_score": 0.1539,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-043": {
+    "creator_alias_id": "CR-043",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.83,
+    "likes_per_view_mad_z": 2.68,
+    "isolation_score": 0.1709,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-044": {
+    "creator_alias_id": "CR-044",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.91,
+    "likes_per_view_mad_z": 1.78,
+    "isolation_score": 0.1826,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-045": {
+    "creator_alias_id": "CR-045",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 1.9,
+    "isolation_score": 0.1508,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-046": {
+    "creator_alias_id": "CR-046",
+    "vertical": "skincare_beauty",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 5.73,
+    "likes_per_view_mad_z": 1.51,
+    "isolation_score": 0.1499,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (5.7 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-047": {
+    "creator_alias_id": "CR-047",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.42,
+    "likes_per_view_mad_z": 1.53,
+    "isolation_score": 0.1621,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-048": {
+    "creator_alias_id": "CR-048",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.14,
+    "likes_per_view_mad_z": 2.37,
+    "isolation_score": 0.154,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-050": {
+    "creator_alias_id": "CR-050",
+    "vertical": "skincare_beauty",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.15,
+    "likes_per_view_mad_z": 1.7,
+    "isolation_score": 0.149,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-051": {
+    "creator_alias_id": "CR-051",
+    "vertical": "tech_gadgets",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 12.68,
+    "likes_per_view_mad_z": 2.51,
+    "isolation_score": 0.0796,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (12.7 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-052": {
+    "creator_alias_id": "CR-052",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.82,
+    "likes_per_view_mad_z": 0.0,
+    "isolation_score": -0.0847,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-053": {
+    "creator_alias_id": "CR-053",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 3.05,
+    "likes_per_view_mad_z": 0.73,
+    "isolation_score": 0.1199,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-054": {
+    "creator_alias_id": "CR-054",
+    "vertical": "tech_gadgets",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 35.99,
+    "likes_per_view_mad_z": 3.0,
+    "isolation_score": -0.0382,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (36.0 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-055": {
+    "creator_alias_id": "CR-055",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.28,
+    "likes_per_view_mad_z": 1.17,
+    "isolation_score": 0.0707,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-056": {
+    "creator_alias_id": "CR-056",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 2.47,
+    "isolation_score": 0.0853,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-058": {
+    "creator_alias_id": "CR-058",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 4.35,
+    "likes_per_view_mad_z": 2.85,
+    "isolation_score": 0.1078,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (4.3 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-059": {
+    "creator_alias_id": "CR-059",
+    "vertical": "tech_gadgets",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 7.34,
+    "likes_per_view_mad_z": 2.63,
+    "isolation_score": 0.1479,
+    "sponsor_density_60d": 1.0,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE",
+      "AD_SATURATION_CAUTION"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (7.3 MAD above creator norm) \u2014 human review suggested before signing.",
+      "High recent sponsorship cadence (100% of last 60d posts) \u2014 audience ad-fatigue check recommended.",
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-060": {
+    "creator_alias_id": "CR-060",
+    "vertical": "tech_gadgets",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.85,
+    "comments_per_like_mad_z": 2.25,
+    "likes_per_view_mad_z": 2.4,
+    "isolation_score": 0.1765,
+    "sponsor_density_60d": 0.5714,
+    "asci_disclosure_rate": 0.0625,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "AD_SATURATION_CAUTION"
+    ],
+    "triggers": [
+      "High recent sponsorship cadence (57% of last 60d posts) \u2014 audience ad-fatigue check recommended.",
+      "Historical upfront disclosure cues detected on 6% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Verify category exclusivity window (14-30 days) to avoid audience ad-fatigue."
+  },
+  "CR-061": {
+    "creator_alias_id": "CR-061",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 2.01,
+    "isolation_score": 0.1324,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-062": {
+    "creator_alias_id": "CR-062",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.49,
+    "likes_per_view_mad_z": 1.86,
+    "isolation_score": 0.1826,
+    "sponsor_density_60d": 0.1212,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-063": {
+    "creator_alias_id": "CR-063",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 3.46,
+    "likes_per_view_mad_z": 1.96,
+    "isolation_score": 0.1732,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-064": {
+    "creator_alias_id": "CR-064",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 1.55,
+    "isolation_score": 0.1393,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-065": {
+    "creator_alias_id": "CR-065",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 5.72,
+    "likes_per_view_mad_z": 3.32,
+    "isolation_score": 0.145,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.75,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (5.7 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-066": {
+    "creator_alias_id": "CR-066",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 1.59,
+    "isolation_score": 0.1536,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-068": {
+    "creator_alias_id": "CR-068",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.69,
+    "likes_per_view_mad_z": 1.65,
+    "isolation_score": -0.1498,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-069": {
+    "creator_alias_id": "CR-069",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 3.94,
+    "likes_per_view_mad_z": 2.51,
+    "isolation_score": 0.0754,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (3.9 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-072": {
+    "creator_alias_id": "CR-072",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.47,
+    "likes_per_view_mad_z": 1.05,
+    "isolation_score": 0.1589,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-073": {
+    "creator_alias_id": "CR-073",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 3.89,
+    "likes_per_view_mad_z": 1.98,
+    "isolation_score": 0.1262,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (3.9 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-076": {
+    "creator_alias_id": "CR-076",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.01,
+    "likes_per_view_mad_z": 1.16,
+    "isolation_score": 0.1585,
+    "sponsor_density_60d": 0.1667,
+    "asci_disclosure_rate": 0.0345,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 3% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-077": {
+    "creator_alias_id": "CR-077",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.13,
+    "likes_per_view_mad_z": 2.05,
+    "isolation_score": 0.0818,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-078": {
+    "creator_alias_id": "CR-078",
+    "vertical": "tech_gadgets",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 6.47,
+    "likes_per_view_mad_z": 1.23,
+    "isolation_score": 0.1513,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (6.5 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-080": {
+    "creator_alias_id": "CR-080",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 5.37,
+    "likes_per_view_mad_z": 2.29,
+    "isolation_score": 0.1549,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (5.4 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-081": {
+    "creator_alias_id": "CR-081",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.95,
+    "likes_per_view_mad_z": 3.7,
+    "isolation_score": 0.0993,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-082": {
+    "creator_alias_id": "CR-082",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.48,
+    "likes_per_view_mad_z": 0.0,
+    "isolation_score": -0.0019,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-084": {
+    "creator_alias_id": "CR-084",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.4,
+    "likes_per_view_mad_z": 2.08,
+    "isolation_score": 0.1321,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-085": {
+    "creator_alias_id": "CR-085",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 1.49,
+    "isolation_score": 0.135,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-086": {
+    "creator_alias_id": "CR-086",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.69,
+    "likes_per_view_mad_z": 2.71,
+    "isolation_score": 0.1157,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-087": {
+    "creator_alias_id": "CR-087",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 21.91,
+    "likes_per_view_mad_z": 1.07,
+    "isolation_score": 0.0171,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (21.9 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-088": {
+    "creator_alias_id": "CR-088",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.85,
+    "comments_per_like_mad_z": 3.1,
+    "likes_per_view_mad_z": 2.31,
+    "isolation_score": 0.0892,
+    "sponsor_density_60d": 0.5,
+    "asci_disclosure_rate": 0.1667,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "AD_SATURATION_CAUTION"
+    ],
+    "triggers": [
+      "High recent sponsorship cadence (50% of last 60d posts) \u2014 audience ad-fatigue check recommended.",
+      "Historical upfront disclosure cues detected on 17% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Verify category exclusivity window (14-30 days) to avoid audience ad-fatigue."
+  },
+  "CR-089": {
+    "creator_alias_id": "CR-089",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.12,
+    "likes_per_view_mad_z": 1.93,
+    "isolation_score": 0.1825,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-092": {
+    "creator_alias_id": "CR-092",
+    "vertical": "college_lifestyle",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 0.67,
+    "isolation_score": 0.1133,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-093": {
+    "creator_alias_id": "CR-093",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.21,
+    "likes_per_view_mad_z": 1.74,
+    "isolation_score": 0.1736,
+    "sponsor_density_60d": 0.0526,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-094": {
+    "creator_alias_id": "CR-094",
+    "vertical": "tech_gadgets",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 5.02,
+    "likes_per_view_mad_z": 2.84,
+    "isolation_score": 0.1467,
+    "sponsor_density_60d": 0.1111,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (5.0 MAD above creator norm) \u2014 human review suggested before signing.",
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-095": {
+    "creator_alias_id": "CR-095",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.25,
+    "likes_per_view_mad_z": 2.37,
+    "isolation_score": 0.1092,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.0909,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 9% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-096": {
+    "creator_alias_id": "CR-096",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 27.68,
+    "likes_per_view_mad_z": 1.53,
+    "isolation_score": 0.0319,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (27.7 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-097": {
+    "creator_alias_id": "CR-097",
+    "vertical": "college_lifestyle",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.85,
+    "comments_per_like_mad_z": 2.19,
+    "likes_per_view_mad_z": 1.79,
+    "isolation_score": 0.1658,
+    "sponsor_density_60d": 0.4167,
+    "asci_disclosure_rate": 0.7692,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [
+      "AD_SATURATION_CAUTION"
+    ],
+    "triggers": [
+      "High recent sponsorship cadence (42% of last 60d posts) \u2014 audience ad-fatigue check recommended."
+    ],
+    "verification_step": "Verify category exclusivity window (14-30 days) to avoid audience ad-fatigue."
+  },
+  "CR-099": {
+    "creator_alias_id": "CR-099",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.02,
+    "likes_per_view_mad_z": 2.77,
+    "isolation_score": 0.1305,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-100": {
+    "creator_alias_id": "CR-100",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.98,
+    "likes_per_view_mad_z": 1.54,
+    "isolation_score": 0.1221,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-101": {
+    "creator_alias_id": "CR-101",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 34.52,
+    "likes_per_view_mad_z": 1.87,
+    "isolation_score": -0.0597,
+    "sponsor_density_60d": 0.0333,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (34.5 MAD above creator norm) \u2014 human review suggested before signing.",
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-102": {
+    "creator_alias_id": "CR-102",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 6.76,
+    "likes_per_view_mad_z": 1.58,
+    "isolation_score": 0.1611,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (6.8 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-103": {
+    "creator_alias_id": "CR-103",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 5.51,
+    "likes_per_view_mad_z": 2.85,
+    "isolation_score": 0.1462,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (5.5 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-104": {
+    "creator_alias_id": "CR-104",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 7.42,
+    "likes_per_view_mad_z": 1.91,
+    "isolation_score": 0.1046,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (7.4 MAD above creator norm) \u2014 human review suggested before signing.",
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-105": {
+    "creator_alias_id": "CR-105",
+    "vertical": "food_beverages",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 1.47,
+    "likes_per_view_mad_z": 3.41,
+    "isolation_score": -0.0728,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (1.5 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-106": {
+    "creator_alias_id": "CR-106",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 5.18,
+    "likes_per_view_mad_z": 2.66,
+    "isolation_score": 0.1585,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (5.2 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-108": {
+    "creator_alias_id": "CR-108",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 1.68,
+    "isolation_score": 0.1049,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-109": {
+    "creator_alias_id": "CR-109",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 0.0,
+    "isolation_score": 0.0407,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-110": {
+    "creator_alias_id": "CR-110",
+    "vertical": "tech_gadgets",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 7.55,
+    "likes_per_view_mad_z": 1.49,
+    "isolation_score": 0.1472,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (7.6 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-111": {
+    "creator_alias_id": "CR-111",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.5,
+    "likes_per_view_mad_z": 1.97,
+    "isolation_score": 0.1267,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-112": {
+    "creator_alias_id": "CR-112",
+    "vertical": "tech_gadgets",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 5.78,
+    "likes_per_view_mad_z": 2.03,
+    "isolation_score": 0.1632,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (5.8 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-114": {
+    "creator_alias_id": "CR-114",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 7.42,
+    "likes_per_view_mad_z": 1.05,
+    "isolation_score": 0.0583,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (7.4 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-115": {
+    "creator_alias_id": "CR-115",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.27,
+    "likes_per_view_mad_z": 3.59,
+    "isolation_score": 0.0885,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.1667,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 17% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-117": {
+    "creator_alias_id": "CR-117",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.8,
+    "likes_per_view_mad_z": 1.9,
+    "isolation_score": 0.1093,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-118": {
+    "creator_alias_id": "CR-118",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.15,
+    "likes_per_view_mad_z": 1.74,
+    "isolation_score": 0.1276,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-119": {
+    "creator_alias_id": "CR-119",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.02,
+    "likes_per_view_mad_z": 2.74,
+    "isolation_score": 0.1555,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-120": {
+    "creator_alias_id": "CR-120",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.85,
+    "comments_per_like_mad_z": 2.24,
+    "likes_per_view_mad_z": 1.04,
+    "isolation_score": 0.1472,
+    "sponsor_density_60d": 1.0,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "AD_SATURATION_CAUTION"
+    ],
+    "triggers": [
+      "High recent sponsorship cadence (100% of last 60d posts) \u2014 audience ad-fatigue check recommended.",
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Verify category exclusivity window (14-30 days) to avoid audience ad-fatigue."
+  },
+  "CR-122": {
+    "creator_alias_id": "CR-122",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 29.43,
+    "likes_per_view_mad_z": 3.77,
+    "isolation_score": -0.1163,
+    "sponsor_density_60d": 0.125,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (29.4 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-123": {
+    "creator_alias_id": "CR-123",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 5.6,
+    "likes_per_view_mad_z": 1.16,
+    "isolation_score": 0.148,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (5.6 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-124": {
+    "creator_alias_id": "CR-124",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.98,
+    "likes_per_view_mad_z": 0.98,
+    "isolation_score": 0.1437,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-125": {
+    "creator_alias_id": "CR-125",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 6.61,
+    "likes_per_view_mad_z": 1.76,
+    "isolation_score": 0.161,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (6.6 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-126": {
+    "creator_alias_id": "CR-126",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.33,
+    "likes_per_view_mad_z": 2.32,
+    "isolation_score": 0.1711,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-127": {
+    "creator_alias_id": "CR-127",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 3.3,
+    "likes_per_view_mad_z": 2.6,
+    "isolation_score": 0.176,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-128": {
+    "creator_alias_id": "CR-128",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 3.77,
+    "likes_per_view_mad_z": 3.22,
+    "isolation_score": 0.1539,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (3.8 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-129": {
+    "creator_alias_id": "CR-129",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.87,
+    "likes_per_view_mad_z": 2.04,
+    "isolation_score": 0.0615,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-130": {
+    "creator_alias_id": "CR-130",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.96,
+    "likes_per_view_mad_z": 0.78,
+    "isolation_score": 0.0962,
+    "sponsor_density_60d": 0.037,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-131": {
+    "creator_alias_id": "CR-131",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.92,
+    "likes_per_view_mad_z": 1.52,
+    "isolation_score": 0.1093,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-132": {
+    "creator_alias_id": "CR-132",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 7.56,
+    "likes_per_view_mad_z": 2.99,
+    "isolation_score": 0.1522,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (7.6 MAD above creator norm) \u2014 human review suggested before signing.",
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-133": {
+    "creator_alias_id": "CR-133",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.17,
+    "likes_per_view_mad_z": 2.41,
+    "isolation_score": 0.1448,
+    "sponsor_density_60d": 0.0741,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-134": {
+    "creator_alias_id": "CR-134",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.47,
+    "likes_per_view_mad_z": 2.7,
+    "isolation_score": 0.1691,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-135": {
+    "creator_alias_id": "CR-135",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.46,
+    "likes_per_view_mad_z": 2.75,
+    "isolation_score": 0.1461,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-136": {
+    "creator_alias_id": "CR-136",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.94,
+    "likes_per_view_mad_z": 1.82,
+    "isolation_score": 0.1828,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.5,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 50% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-137": {
+    "creator_alias_id": "CR-137",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 3.45,
+    "likes_per_view_mad_z": 5.08,
+    "isolation_score": 0.0476,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-138": {
+    "creator_alias_id": "CR-138",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 3.57,
+    "likes_per_view_mad_z": 2.72,
+    "isolation_score": 0.0244,
+    "sponsor_density_60d": 0.0833,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (3.6 MAD above creator norm) \u2014 human review suggested before signing.",
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-139": {
+    "creator_alias_id": "CR-139",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.41,
+    "likes_per_view_mad_z": 2.42,
+    "isolation_score": 0.1379,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-140": {
+    "creator_alias_id": "CR-140",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 51.82,
+    "likes_per_view_mad_z": 1.68,
+    "isolation_score": -0.1098,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (51.8 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-142": {
+    "creator_alias_id": "CR-142",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 5.04,
+    "likes_per_view_mad_z": 1.73,
+    "isolation_score": 0.1641,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (5.0 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-143": {
+    "creator_alias_id": "CR-143",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.42,
+    "likes_per_view_mad_z": 1.29,
+    "isolation_score": 0.0923,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-144": {
+    "creator_alias_id": "CR-144",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 4.08,
+    "likes_per_view_mad_z": 4.26,
+    "isolation_score": 0.1117,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (4.1 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-145": {
+    "creator_alias_id": "CR-145",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.67,
+    "likes_per_view_mad_z": 1.66,
+    "isolation_score": 0.1735,
+    "sponsor_density_60d": 0.125,
+    "asci_disclosure_rate": 0.25,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 25% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-146": {
+    "creator_alias_id": "CR-146",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.14,
+    "likes_per_view_mad_z": 4.2,
+    "isolation_score": 0.1133,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-147": {
+    "creator_alias_id": "CR-147",
+    "vertical": "tech_gadgets",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.18,
+    "likes_per_view_mad_z": 1.48,
+    "isolation_score": 0.112,
+    "sponsor_density_60d": 0.0417,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-148": {
+    "creator_alias_id": "CR-148",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 3.95,
+    "likes_per_view_mad_z": 3.17,
+    "isolation_score": 0.112,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (3.9 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-150": {
+    "creator_alias_id": "CR-150",
+    "vertical": "fitness_nutrition",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.89,
+    "likes_per_view_mad_z": 1.23,
+    "isolation_score": 0.163,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-151": {
+    "creator_alias_id": "CR-151",
+    "vertical": "food_beverages",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 4.05,
+    "likes_per_view_mad_z": 1.43,
+    "isolation_score": 0.1004,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (4.1 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-152": {
+    "creator_alias_id": "CR-152",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.74,
+    "likes_per_view_mad_z": 2.98,
+    "isolation_score": 0.104,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-153": {
+    "creator_alias_id": "CR-153",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.92,
+    "likes_per_view_mad_z": 1.93,
+    "isolation_score": 0.1241,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-154": {
+    "creator_alias_id": "CR-154",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.77,
+    "likes_per_view_mad_z": 2.03,
+    "isolation_score": 0.1635,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-155": {
+    "creator_alias_id": "CR-155",
+    "vertical": "food_beverages",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 9.57,
+    "likes_per_view_mad_z": 2.79,
+    "isolation_score": 0.1428,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (9.6 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-156": {
+    "creator_alias_id": "CR-156",
+    "vertical": "food_beverages",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 8.25,
+    "isolation_score": -0.123,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (0.0 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-157": {
+    "creator_alias_id": "CR-157",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.01,
+    "likes_per_view_mad_z": 1.25,
+    "isolation_score": 0.1576,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-158": {
+    "creator_alias_id": "CR-158",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.97,
+    "likes_per_view_mad_z": 2.99,
+    "isolation_score": 0.1475,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-159": {
+    "creator_alias_id": "CR-159",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.81,
+    "likes_per_view_mad_z": 3.07,
+    "isolation_score": 0.1535,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-160": {
+    "creator_alias_id": "CR-160",
+    "vertical": "food_beverages",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 6.7,
+    "likes_per_view_mad_z": 2.36,
+    "isolation_score": 0.1348,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (6.7 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-161": {
+    "creator_alias_id": "CR-161",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 0.67,
+    "isolation_score": 0.0851,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-162": {
+    "creator_alias_id": "CR-162",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.0,
+    "likes_per_view_mad_z": 1.54,
+    "isolation_score": 0.1382,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-163": {
+    "creator_alias_id": "CR-163",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.24,
+    "likes_per_view_mad_z": 1.57,
+    "isolation_score": 0.1147,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-164": {
+    "creator_alias_id": "CR-164",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.92,
+    "likes_per_view_mad_z": 2.06,
+    "isolation_score": 0.1671,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-165": {
+    "creator_alias_id": "CR-165",
+    "vertical": "food_beverages",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 11.13,
+    "likes_per_view_mad_z": 2.04,
+    "isolation_score": 0.1241,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (11.1 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-166": {
+    "creator_alias_id": "CR-166",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.39,
+    "likes_per_view_mad_z": 2.35,
+    "isolation_score": 0.1637,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-167": {
+    "creator_alias_id": "CR-167",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.45,
+    "likes_per_view_mad_z": 1.28,
+    "isolation_score": 0.1698,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-168": {
+    "creator_alias_id": "CR-168",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.56,
+    "likes_per_view_mad_z": 1.61,
+    "isolation_score": 0.1557,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-170": {
+    "creator_alias_id": "CR-170",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 0.0,
+    "isolation_score": 0.0487,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-171": {
+    "creator_alias_id": "CR-171",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 0.0,
+    "likes_per_view_mad_z": 0.0,
+    "isolation_score": 0.0092,
+    "sponsor_density_60d": 0.0286,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "entertainment_skit",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-172": {
+    "creator_alias_id": "CR-172",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 3.25,
+    "likes_per_view_mad_z": 2.58,
+    "isolation_score": 0.1534,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-173": {
+    "creator_alias_id": "CR-173",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 3.09,
+    "likes_per_view_mad_z": 2.36,
+    "isolation_score": 0.1814,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 0.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [
+      "Historical upfront disclosure cues detected on 0% of sponsored posts \u2014 include mandatory ASCI briefing clause."
+    ],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-174": {
+    "creator_alias_id": "CR-174",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.06,
+    "likes_per_view_mad_z": 0.9,
+    "isolation_score": 0.1416,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-176": {
+    "creator_alias_id": "CR-176",
+    "vertical": "food_beverages",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 8.49,
+    "likes_per_view_mad_z": 3.81,
+    "isolation_score": 0.0932,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (8.5 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-177": {
+    "creator_alias_id": "CR-177",
+    "vertical": "food_beverages",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 6.82,
+    "likes_per_view_mad_z": 2.97,
+    "isolation_score": 0.1209,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (6.8 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-178": {
+    "creator_alias_id": "CR-178",
+    "vertical": "food_beverages",
+    "audit_state": "Verification Suggested",
+    "gamma_audit": 0.75,
+    "comments_per_like_mad_z": 16.43,
+    "likes_per_view_mad_z": 4.69,
+    "isolation_score": 0.0034,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [
+      "TREND_VS_AUDIT_SPIKE"
+    ],
+    "triggers": [
+      "Unusual comments-per-like ratio shift (16.4 MAD above creator norm) \u2014 human review suggested before signing."
+    ],
+    "verification_step": "Request native YouTube Studio audience retention screenshot or start with a 1-post pilot cap."
+  },
+  "CR-179": {
+    "creator_alias_id": "CR-179",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 1.13,
+    "likes_per_view_mad_z": 1.56,
+    "isolation_score": 0.1466,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  },
+  "CR-180": {
+    "creator_alias_id": "CR-180",
+    "vertical": "food_beverages",
+    "audit_state": "Consistent Pattern",
+    "gamma_audit": 1.0,
+    "comments_per_like_mad_z": 2.28,
+    "likes_per_view_mad_z": 3.22,
+    "isolation_score": 0.1346,
+    "sponsor_density_60d": 0.0,
+    "asci_disclosure_rate": 1.0,
+    "restricted_category_hits": 0,
+    "dominant_tone": "educational_review",
+    "conflict_codes": [],
+    "triggers": [],
+    "verification_step": "Standard pre-publish ASCI disclosure checklist."
+  }
+}

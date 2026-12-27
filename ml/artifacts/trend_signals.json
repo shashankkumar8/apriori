@@ -1,0 +1,44 @@
+{
+  "vertical_trends": {
+    "college_lifestyle": {
+      "trend_state": "Peaking",
+      "velocity_4w_pct": -25.11,
+      "forecast_4w_lift_pct": -6.74,
+      "m_trend": 0.8973,
+      "weeks_observed": 38,
+      "method": "damped_holt_winters"
+    },
+    "fitness_nutrition": {
+      "trend_state": "Steady",
+      "velocity_4w_pct": 4.94,
+      "forecast_4w_lift_pct": -8.25,
+      "m_trend": 1.0018,
+      "weeks_observed": 38,
+      "method": "damped_holt_winters"
+    },
+    "food_beverages": {
+      "trend_state": "Peaking",
+      "velocity_4w_pct": -30.52,
+      "forecast_4w_lift_pct": 6.89,
+      "m_trend": 0.9042,
+      "weeks_observed": 38,
+      "method": "damped_holt_winters"
+    },
+    "skincare_beauty": {
+      "trend_state": "Peaking",
+      "velocity_4w_pct": -17.14,
+      "forecast_4w_lift_pct": -1.22,
+      "m_trend": 0.9364,
+      "weeks_observed": 38,
+      "method": "damped_holt_winters"
+    },
+    "tech_gadgets": {
+      "trend_state": "Accelerating",
+      "velocity_4w_pct": 28.04,
+      "forecast_4w_lift_pct": 0.86,
+      "m_trend": 1.1019,
+      "weeks_observed": 38,
+      "method": "damped_holt_winters"
+    }
+  }
+}

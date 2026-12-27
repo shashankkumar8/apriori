@@ -1,0 +1,13 @@
+{
+  "model_artifact_sha256": "cf033ea5594ef51025a3a9dad8aee395de4ec985ded7a6b0d482299a34b14579",
+  "feature_schema_ver": "v1.0.0",
+  "n_train_rows": 10032,
+  "n_cal_rows": 3469,
+  "cqr_q_hat_short": 0.02599,
+  "cqr_q_hat_long": 0.08632,
+  "cqr_const_half_width_short": 1.29419,
+  "cqr_const_half_width_long": 1.3328,
+  "crc_eta": 1.0,
+  "crc_calibrated_risk_bound": 0.0166,
+  "cal_quantile_crossing_rate": 0.0
+}
