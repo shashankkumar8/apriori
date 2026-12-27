@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27T14:20:31.002274+00:00",
+  "generated_at_utc": "2026-12-27T17:46:39.941237+00:00",
   "corpus": {
     "corpus_version": "yt_v1_20261227",
     "corpus_source": "youtube_api_v3",
@@ -10,16 +10,18 @@
   },
   "is_smoke_seed_only": false,
   "model_manifest": {
-    "model_artifact_sha256": "cf033ea5594ef51025a3a9dad8aee395de4ec985ded7a6b0d482299a34b14579",
+    "model_artifact_sha256": "f07dc60fcd51096b351aceb81f2b5c01bf596d31a2e0fe8306be6b76ed2d5b8e",
     "feature_schema_ver": "v1.0.0",
     "n_train_rows": 10032,
     "n_cal_rows": 3469,
-    "cqr_q_hat_short": 0.02599,
-    "cqr_q_hat_long": 0.08632,
-    "cqr_const_half_width_short": 1.29419,
-    "cqr_const_half_width_long": 1.3328,
+    "cqr_q_hat": 0.07351,
+    "cqr_const_half_width": 1.32165,
+    "cqr_q_hat_short": 0.05747,
+    "cqr_q_hat_long": 0.09029,
+    "cqr_const_half_width_short": 1.29649,
+    "cqr_const_half_width_long": 1.34147,
     "crc_eta": 1.0,
-    "crc_calibrated_risk_bound": 0.0166,
+    "crc_calibrated_risk_bound": 0.0173,
     "cal_quantile_crossing_rate": 0.0
   },
   "check_1_temporal_split": {
@@ -27,40 +29,46 @@
     "cal_window": "2026-08-02T00:00:00Z .. 2026-09-16T23:59:59Z",
     "test_window": "2026-10-01T00:00:00Z .. 2026-12-15T23:59:59Z",
     "maturation_embargo_days": 14,
+    "history_frozen_at": "2026-09-16T23:59:59Z",
     "n_test_posts": 11760,
     "leakage_ablation": {
-      "lag_only_log_mae": 1.3041,
-      "plus_static_subscribers_log_mae": 1.285,
+      "lag_only_log_mae": 1.3012,
+      "plus_static_subscribers_log_mae": 1.2787,
       "snapshot_scraped_at": "2026-12-27 07:51:21.184685+00:00",
       "disclosure": "Primary Influencer Intel excludes current_subscribers completely via DB role quarantine (apriori_ml_ro REVOKE on audit_leaky). Static subscriber counts are reported here solely as a transparent post-hoc snapshot ablation."
     }
   },
   "check_2_dual_baselines": {
     "influencer_intel": {
-      "log_mae": 1.3041,
-      "wape": 0.9043,
+      "log_mae": 1.3012,
+      "wape": 0.8976,
       "lift_direction_accuracy": 0.631,
-      "pinball_q10": 0.4259,
-      "pinball_q50": 0.6521,
-      "pinball_q90": 0.384
+      "pinball_q10": 0.4201,
+      "pinball_q50": 0.6506,
+      "pinball_q90": 0.4176
     },
     "baseline_recent5_mean": {
       "log_mae": 1.4861,
       "wape": 1.172,
-      "lift_direction_accuracy": 0.3497,
-      "mae_improvement_pct": 12.25
+      "lift_direction_accuracy": 0.3464,
+      "mae_improvement_pct": 12.44
     },
     "baseline_recent5_median": {
-      "log_mae": 1.3607,
-      "wape": 1.0585,
-      "lift_direction_accuracy": 0.3805,
-      "mae_improvement_pct": 4.16
+      "log_mae": 1.3612,
+      "wape": 1.0582,
+      "lift_direction_accuracy": 0.3471,
+      "mae_improvement_pct": 4.41
     },
     "baseline_rolling_median": {
       "log_mae": 1.3284,
       "wape": 0.9401,
-      "mae_improvement_pct": 1.83
+      "mae_improvement_pct": 2.04
     },
+    "strongest_baseline": "baseline_rolling_median",
+    "gain_vs_strongest_log_mae_ci95": [
+      0.0143,
+      0.0406
+    ],
     "baseline_zero_shot_llm": {
       "status": "COMPLETED",
       "model_id": "gemini-2.5-flash",
@@ -74,92 +82,92 @@
   },
   "check_3_calibration": {
     "nominal_target_coverage": 0.8,
-    "empirical_coverage": 0.8454,
+    "empirical_coverage": 0.8483,
     "quantile_crossing_rate": 0.0,
-    "mean_winkler_score_log": 8.0986,
-    "constant_conformal_winkler_log": 7.1352,
-    "pfva_vs_constant_conformal": -0.135,
+    "mean_winkler_score_log": 8.3773,
+    "constant_conformal_winkler_log": 7.1172,
+    "pfva_vs_constant_conformal": -0.1771,
     "crc_portfolio_eta": 1.0,
     "slice_diagnostics": {
       "slices": [
         {
           "slice": "college_lifestyle|long",
           "n_posts": 920,
-          "empirical_coverage": 0.8685,
-          "abs_gap": 0.0685,
+          "empirical_coverage": 0.8609,
+          "abs_gap": 0.0609,
           "status": "OK"
         },
         {
           "slice": "college_lifestyle|short",
           "n_posts": 628,
-          "empirical_coverage": 0.6943,
-          "abs_gap": 0.1057,
+          "empirical_coverage": 0.6847,
+          "abs_gap": 0.1153,
           "status": "OK"
         },
         {
           "slice": "fitness_nutrition|long",
           "n_posts": 827,
-          "empirical_coverage": 0.8222,
-          "abs_gap": 0.0222,
+          "empirical_coverage": 0.8138,
+          "abs_gap": 0.0138,
           "status": "OK"
         },
         {
           "slice": "fitness_nutrition|short",
           "n_posts": 917,
-          "empirical_coverage": 0.7775,
-          "abs_gap": 0.0225,
+          "empirical_coverage": 0.7852,
+          "abs_gap": 0.0148,
           "status": "OK"
         },
         {
           "slice": "food_beverages|long",
           "n_posts": 1743,
-          "empirical_coverage": 0.8394,
-          "abs_gap": 0.0394,
+          "empirical_coverage": 0.8422,
+          "abs_gap": 0.0422,
           "status": "OK"
         },
         {
           "slice": "food_beverages|short",
           "n_posts": 842,
-          "empirical_coverage": 0.7767,
-          "abs_gap": 0.0233,
+          "empirical_coverage": 0.81,
+          "abs_gap": 0.01,
           "status": "OK"
         },
         {
           "slice": "skincare_beauty|long",
           "n_posts": 1204,
-          "empirical_coverage": 0.8073,
-          "abs_gap": 0.0073,
+          "empirical_coverage": 0.7973,
+          "abs_gap": 0.0027,
           "status": "OK"
         },
         {
           "slice": "skincare_beauty|short",
           "n_posts": 953,
-          "empirical_coverage": 0.7293,
-          "abs_gap": 0.0707,
+          "empirical_coverage": 0.7566,
+          "abs_gap": 0.0434,
           "status": "OK"
         },
         {
           "slice": "tech_gadgets|long",
           "n_posts": 3041,
-          "empirical_coverage": 0.9609,
-          "abs_gap": 0.1609,
+          "empirical_coverage": 0.9596,
+          "abs_gap": 0.1596,
           "status": "OK"
         },
         {
           "slice": "tech_gadgets|short",
           "n_posts": 685,
-          "empirical_coverage": 0.8876,
-          "abs_gap": 0.0876,
+          "empirical_coverage": 0.8934,
+          "abs_gap": 0.0934,
           "status": "OK"
         }
       ],
-      "mean_cov_gap": 0.0608,
-      "worst_cov_gap": 0.1609,
+      "mean_cov_gap": 0.0556,
+      "worst_cov_gap": 0.1596,
       "worst_slice": {
         "slice": "tech_gadgets|long",
         "n_posts": 3041,
-        "empirical_coverage": 0.9609,
-        "abs_gap": 0.1609,
+        "empirical_coverage": 0.9596,
+        "abs_gap": 0.1596,
         "status": "OK"
       }
     }
@@ -188,42 +196,42 @@
       "linear_followers": {
         "budget_inr": 1000000,
         "oracle_hindsight_views": 2482112.5,
-        "apriori_realized_views": 2501860.1,
+        "apriori_realized_views": 2467799.5,
         "apriori_1post_knapsack_views": 2156439.1,
         "spo_weighted_realized_views": 2156439.1,
         "rolling_baseline_realized_views": 2156439.1,
         "most_followed_realized_views": 124246.0,
         "most_followed_policy": "greedy_current_subscribers_desc",
-        "apriori_lift_vs_most_followed_pct": 1913.63,
-        "apriori_lift_ci95_low_pct": 424.45,
-        "apriori_lift_ci95_high_pct": 13256.97,
+        "apriori_lift_vs_most_followed_pct": 1886.22,
+        "apriori_lift_ci95_low_pct": 368.86,
+        "apriori_lift_ci95_high_pct": 13681.49,
         "apriori_1post_lift_vs_most_followed_pct": 1635.62,
         "apriori_1post_ci95_low_pct": 390.51,
         "apriori_1post_ci95_high_pct": 11298.41,
         "apriori_decision_regret_pct": 13.12,
         "spo_decision_regret_pct": 13.12,
         "most_followed_decision_regret_pct": 94.99,
-        "apriori_creators_backed": 5,
-        "apriori_total_posts": 10,
+        "apriori_creators_backed": 6,
+        "apriori_total_posts": 14,
         "most_followed_creators_backed": 4
       },
       "sublinear_f075": {
         "budget_inr": 1000000,
         "oracle_hindsight_views": 1802591.5,
         "apriori_realized_views": 1454125.8,
-        "apriori_1post_knapsack_views": 1562127.0,
-        "spo_weighted_realized_views": 1562127.0,
+        "apriori_1post_knapsack_views": 1602525.3,
+        "spo_weighted_realized_views": 1602525.3,
         "rolling_baseline_realized_views": 1602525.3,
         "most_followed_realized_views": 409419.4,
         "most_followed_policy": "greedy_current_subscribers_desc",
         "apriori_lift_vs_most_followed_pct": 255.17,
         "apriori_lift_ci95_low_pct": -1.76,
         "apriori_lift_ci95_high_pct": 2005.38,
-        "apriori_1post_lift_vs_most_followed_pct": 281.55,
-        "apriori_1post_ci95_low_pct": -5.51,
-        "apriori_1post_ci95_high_pct": 2269.62,
-        "apriori_decision_regret_pct": 13.34,
-        "spo_decision_regret_pct": 13.34,
+        "apriori_1post_lift_vs_most_followed_pct": 291.41,
+        "apriori_1post_ci95_low_pct": 8.87,
+        "apriori_1post_ci95_high_pct": 2174.44,
+        "apriori_decision_regret_pct": 11.1,
+        "spo_decision_regret_pct": 11.1,
         "most_followed_decision_regret_pct": 77.29,
         "apriori_creators_backed": 5,
         "apriori_total_posts": 8,
@@ -232,20 +240,20 @@
       "views_cpm": {
         "budget_inr": 1000000,
         "oracle_hindsight_views": 18082462.2,
-        "apriori_realized_views": 10780256.9,
+        "apriori_realized_views": 11041254.8,
         "apriori_1post_knapsack_views": 10779200.6,
-        "spo_weighted_realized_views": 10688335.2,
+        "spo_weighted_realized_views": 12009854.3,
         "rolling_baseline_realized_views": 12014171.4,
         "most_followed_realized_views": 8164210.0,
         "most_followed_policy": "greedy_current_subscribers_desc",
-        "apriori_lift_vs_most_followed_pct": 32.04,
-        "apriori_lift_ci95_low_pct": -57.53,
-        "apriori_lift_ci95_high_pct": 200.36,
+        "apriori_lift_vs_most_followed_pct": 35.24,
+        "apriori_lift_ci95_low_pct": -49.34,
+        "apriori_lift_ci95_high_pct": 210.94,
         "apriori_1post_lift_vs_most_followed_pct": 32.03,
         "apriori_1post_ci95_low_pct": -56.1,
         "apriori_1post_ci95_high_pct": 225.39,
         "apriori_decision_regret_pct": 40.39,
-        "spo_decision_regret_pct": 40.89,
+        "spo_decision_regret_pct": 33.58,
         "most_followed_decision_regret_pct": 54.85,
         "apriori_creators_backed": 9,
         "apriori_total_posts": 18,

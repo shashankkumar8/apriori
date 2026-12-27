@@ -186,6 +186,36 @@ def build_causal_post_features(df: pd.DataFrame, cfg: dict[str, Any]) -> pd.Data
         "title_top_quartile_cos_sim": np.zeros(n_rows, dtype=np.float32),
     }
 
+    # Planning rows: one per (creator, format) dated "today" (strictly from train+cal history).
+    today = pd.Timestamp(cfg["corpus"]["simulated_today_utc"])
+    today = today.tz_localize("UTC") if today.tzinfo is None else today
+    pre = df[df["split"].isin(["train", "cal"])]
+    plan_rows, plan_vecs = [], []
+    for (cid, fmt), g in pre.groupby(["creator_alias_id", "format_type"], sort=True):
+        row = g.iloc[-1].to_dict()
+        row.update(
+            post_id_hash=f"plan:{cid}:{fmt}",
+            published_at=today,
+            split="plan",
+            title_clean="",
+            tags_text="",
+            is_sponsored_cue=True,
+            duration_sec=float(g["duration_sec"].tail(15).median()),
+        )
+        plan_rows.append(row)
+        plan_vecs.append(svd_feats[g.index.to_numpy()[-15:]].mean(axis=0))
+    if plan_rows:
+        df = pd.concat([df, pd.DataFrame(plan_rows)], ignore_index=True)
+        svd_feats = np.vstack([svd_feats, np.asarray(plan_vecs, dtype=np.float32)])
+        order = df.sort_values(["creator_alias_id", "published_at"], kind="stable").index.to_numpy()
+        df = df.iloc[order].reset_index(drop=True)
+        svd_feats = svd_feats[order]
+        for col in feat_cols:
+            fill = 14.0 if col == "days_since_prev_upload" else 0.0
+            feat_cols[col] = np.full(len(df), fill, dtype=np.float32)
+    feat_cols["recent5_mean_log_views"] = np.zeros(len(df), dtype=np.float32)
+    feat_cols["recent5_median_log_views"] = np.zeros(len(df), dtype=np.float32)
+
     train_df = df[df["split"] == "train"]
     global_prior_lv = float(train_df["log_views"].median()) if len(train_df) else 8.0
     vf_priors = (
@@ -194,6 +224,7 @@ def build_causal_post_features(df: pd.DataFrame, cfg: dict[str, Any]) -> pd.Data
         else {}
     )
 
+    splits_all = df["split"].to_numpy()
     for _creator_id, grp in df.groupby("creator_alias_id", sort=False):
         idxs = grp.index.to_numpy()
         pubs = grp["published_at"].to_numpy()
@@ -203,14 +234,21 @@ def build_causal_post_features(df: pd.DataFrame, cfg: dict[str, Any]) -> pd.Data
         spons = grp["is_sponsored_cue"].to_numpy()
         org_matches = grp["is_organic_vertical_match"].to_numpy()
         vert = grp["vertical"].iloc[0]
+        kinds = splits_all[idxs]
 
         for pos, row_idx in enumerate(idxs):
             if pos == 0:
                 prior = float(vf_priors.get((vert, fmts[pos]), global_prior_lv))
-                feat_cols["fmt_median_log_views"][row_idx] = prior
-                feat_cols["ewma3_log_views"][row_idx] = prior
-                feat_cols["ewma7_log_views"][row_idx] = prior
-                feat_cols["ewma15_log_views"][row_idx] = prior
+                for col in (
+                    "fmt_median_log_views",
+                    "ewma3_log_views",
+                    "ewma7_log_views",
+                    "ewma15_log_views",
+                    "recent5_mean_log_views",
+                    "recent5_median_log_views",
+                ):
+                    feat_cols[col][row_idx] = prior
+                feat_cols["fmt_mad_log_views"][row_idx] = 0.45
                 continue
 
             cur_pub = pubs[pos]
@@ -219,15 +257,30 @@ def build_causal_post_features(df: pd.DataFrame, cfg: dict[str, Any]) -> pd.Data
             )
 
             cutoff_pub = cur_pub - np.timedelta64(embargo_sec, "s")
-            if df["split"].iloc[row_idx] == "test":
+            is_future_row = kinds[pos] in ("test", "plan", "embargo_gap")
+            if is_future_row:
                 cutoff_pub = min(cutoff_pub, cal_end)
-            matured_mask = pubs[:pos] <= cutoff_pub
+            matured_mask = (pubs[:pos] <= cutoff_pub) & (kinds[:pos] != "plan")
             if not np.any(matured_mask):
-                # Never fall back to unseen test rows when scoring test split
-                if df["split"].iloc[row_idx] == "test":
-                    matured_mask = np.zeros(pos, dtype=bool)
-                else:
-                    matured_mask = np.ones(pos, dtype=bool)
+                if is_future_row:
+                    prior = float(vf_priors.get((vert, fmts[pos]), global_prior_lv))
+                    for col in (
+                        "fmt_median_log_views",
+                        "ewma3_log_views",
+                        "ewma7_log_views",
+                        "ewma15_log_views",
+                        "recent5_mean_log_views",
+                        "recent5_median_log_views",
+                    ):
+                        feat_cols[col][row_idx] = prior
+                    feat_cols["fmt_mad_log_views"][row_idx] = 0.45
+                    continue
+                matured_mask = kinds[:pos] != "plan"
+
+            last_known = pubs[:pos][matured_mask][-1]
+            feat_cols["days_since_prev_upload"][row_idx] = float(
+                max(0.1, (cur_pub - last_known) / np.timedelta64(1, "D"))
+            )
 
             hist_lvs = lvs[:pos][matured_mask]
             hist_ers = ers[:pos][matured_mask]
@@ -256,6 +309,10 @@ def build_causal_post_features(df: pd.DataFrame, cfg: dict[str, Any]) -> pd.Data
             feat_cols["n_format_posts_prior"][row_idx] = float(len(fmt_lvs))
 
             if len(fmt_lvs) > 0:
+                feat_cols["recent5_mean_log_views"][row_idx] = float(
+                    np.log1p(np.expm1(fmt_lvs[-5:]).mean())
+                )
+                feat_cols["recent5_median_log_views"][row_idx] = float(np.median(fmt_lvs[-5:]))
                 med_lv = float(np.median(fmt_lvs))
                 mad_lv = float(np.median(np.abs(fmt_lvs - med_lv)))
                 feat_cols["fmt_median_log_views"][row_idx] = med_lv
@@ -266,6 +323,8 @@ def build_causal_post_features(df: pd.DataFrame, cfg: dict[str, Any]) -> pd.Data
                 feat_cols["ewma15_log_views"][row_idx] = float(pd.Series(fmt_lvs).ewm(span=15).mean().iloc[-1])
             else:
                 prior = float(vf_priors.get((vert, fmts[pos]), global_prior_lv))
+                feat_cols["recent5_mean_log_views"][row_idx] = prior
+                feat_cols["recent5_median_log_views"][row_idx] = prior
                 feat_cols["fmt_median_log_views"][row_idx] = prior
                 feat_cols["fmt_mad_log_views"][row_idx] = 0.45
                 feat_cols["fmt_median_eng_rate"][row_idx] = float(np.median(hist_ers))

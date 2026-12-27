@@ -10,7 +10,7 @@ Implements without black-box wrapper bugs (avoiding MAPIE quantile crossing):
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
@@ -60,11 +60,12 @@ def winkler_interval_score(
 
 @dataclass
 class SplitCQRCalibrator:
-    """Split-CQR calibrator in log-relative-lift space with constant-width PFVA baseline."""
+    """Split-CQR calibrator in log-relative-lift space with optional Mondrian group offsets."""
 
     alpha: float = 0.20
     q_hat: float = 0.0
     const_half_width: float = 0.0
+    group_q_hat: dict[str, float] = field(default_factory=dict)
 
     def fit(
         self,
@@ -72,6 +73,7 @@ class SplitCQRCalibrator:
         q_lo_cal: np.ndarray,
         q_mid_cal: np.ndarray,
         q_hi_cal: np.ndarray,
+        groups: np.ndarray | None = None,
     ) -> SplitCQRCalibrator:
         n = len(y_cal)
         if n < 10:
@@ -84,6 +86,14 @@ class SplitCQRCalibrator:
         level = min(1.0, np.ceil((n + 1) * (1.0 - self.alpha)) / n)
         self.q_hat = float(np.quantile(scores, level, method="higher"))
 
+        self.group_q_hat = {}
+        if groups is not None:
+            for g in np.unique(groups):
+                sel = scores[groups == g]
+                if len(sel) >= 30:
+                    lv = min(1.0, np.ceil((len(sel) + 1) * (1.0 - self.alpha)) / len(sel))
+                    self.group_q_hat[str(g)] = float(np.quantile(sel, lv, method="higher"))
+
         # Constant-width residual conformal baseline for PFVA comparison
         abs_res = np.abs(y_cal - q_mid)
         self.const_half_width = float(np.quantile(abs_res, level, method="higher"))
@@ -94,10 +104,14 @@ class SplitCQRCalibrator:
         q_lo_raw: np.ndarray,
         q_mid_raw: np.ndarray,
         q_hi_raw: np.ndarray,
+        groups: np.ndarray | None = None,
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         q_lo, q_mid, q_hi = rearrange_quantiles(q_lo_raw, q_mid_raw, q_hi_raw)
-        cal_lo = q_lo - self.q_hat
-        cal_hi = q_hi + self.q_hat
+        offset = np.full(len(q_lo), self.q_hat)
+        if groups is not None and self.group_q_hat:
+            offset = np.array([self.group_q_hat.get(str(g), self.q_hat) for g in groups])
+        cal_lo = np.minimum(q_lo - offset, q_mid)
+        cal_hi = np.maximum(q_hi + offset, q_mid)
         return rearrange_quantiles(cal_lo, q_mid, cal_hi)
 
     def predict_constant_baseline(

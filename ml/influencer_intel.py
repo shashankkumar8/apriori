@@ -258,13 +258,16 @@ def train_and_persist() -> dict[str, Any]:
         sample_weight=spo_weights,
     )
 
-    # Apply EB shrinkage & width scaling FIRST, then fit format-stratified Split-CQR on cal_df
+    # Apply EB shrinkage & width scaling FIRST, then fit Mondrian format-conditional Split-CQR on cal_df
     shrunk_lo_cal, shrunk_mid_cal, shrunk_hi_cal, _, _ = predict_raw_shrunk_quantiles(
         models, cal_df, feature_cols, vertical_priors, tau=8.0
     )
     y_cal = cal_df["target_log_lift"].to_numpy()
     cal_fmts = cal_df["format_type"].to_numpy()
 
+    cqr = SplitCQRCalibrator(alpha=0.20).fit(
+        y_cal, shrunk_lo_cal, shrunk_mid_cal, shrunk_hi_cal, groups=cal_fmts
+    )
     cqr_by_format: dict[str, SplitCQRCalibrator] = {}
     for fmt in ("short", "long"):
         mask = cal_fmts == fmt
@@ -275,13 +278,8 @@ def train_and_persist() -> dict[str, Any]:
                 shrunk_mid_cal[mask],
                 shrunk_hi_cal[mask],
             )
-    if not cqr_by_format:
-        pooled = SplitCQRCalibrator(alpha=0.20).fit(y_cal, shrunk_lo_cal, shrunk_mid_cal, shrunk_hi_cal)
-        cqr_by_format = {"short": pooled, "long": pooled}
-    else:
-        pooled_fallback = SplitCQRCalibrator(alpha=0.20).fit(y_cal, shrunk_lo_cal, shrunk_mid_cal, shrunk_hi_cal)
-        for fmt in ("short", "long"):
-            cqr_by_format.setdefault(fmt, pooled_fallback)
+    for fmt in ("short", "long"):
+        cqr_by_format.setdefault(fmt, cqr)
 
     cal_preds = predict_calibrated_views(models, cqr_by_format, cal_df, feature_cols, vertical_priors)
     crc = ConformalRiskController(target_risk=0.12).fit(
@@ -296,7 +294,7 @@ def train_and_persist() -> dict[str, Any]:
         "models": models,
         "spo_models": spo_models,
         "cqr_by_format": cqr_by_format,
-        "cqr": cqr_by_format["short"],
+        "cqr": cqr,
         "crc": crc,
         "vertical_priors": vertical_priors,
     }
@@ -304,11 +302,20 @@ def train_and_persist() -> dict[str, Any]:
     model_sha256 = hashlib.sha256(raw_bytes).hexdigest()
     BUNDLE_PATH.write_bytes(raw_bytes)
 
-    time_cfg = yaml.safe_load(TIME_CONFIG_PATH.read_text(encoding="utf-8"))
-    cal_end_utc = str(time_cfg["splits"]["cal_end_utc"])
-    trend_map = {v: float(info.get("m_trend", 1.0)) for v, info in trend_data.items()}
+    plan_df = df[df["split"] == "plan"].copy()
+    if len(plan_df) > 0:
+        hypo_df = plan_df.reset_index(drop=True)
+        hypo_df["is_rising_creator"] = (
+            (hypo_df["ewma3_delta"] >= 0.12) & (hypo_df["n_format_posts_prior"] >= 5)
+        )
+        scored_from = "plan_split_hypothetical_post"
+    else:
+        time_cfg = yaml.safe_load(TIME_CONFIG_PATH.read_text(encoding="utf-8"))
+        cal_end_utc = str(time_cfg["splits"]["cal_end_utc"])
+        trend_map = {v: float(info.get("m_trend", 1.0)) for v, info in trend_data.items()}
+        hypo_df = build_hypothetical_campaign_rows(df, cal_end_utc, trend_map, feature_cols)
+        scored_from = "hypothetical_campaign_post"
 
-    hypo_df = build_hypothetical_campaign_rows(df, cal_end_utc, trend_map, feature_cols)
     scored = predict_calibrated_views(models, cqr_by_format, hypo_df, feature_cols, vertical_priors)
     reason_codes_list = extract_treeshap_reason_codes(models["q50"], hypo_df, feature_cols, top_k=3)
 
@@ -336,7 +343,7 @@ def train_and_persist() -> dict[str, Any]:
             "organic_niche_mentions_180d": int(row["organic_niche_mentions_180d"]),
             "is_rising_creator": bool(row["is_rising_creator"]),
             "reason_codes": reason_codes_list[i],
-            "scored_from": "hypothetical_campaign_post",
+            "scored_from": scored_from,
         })
 
     CREATOR_SCORES_PATH.write_text(json.dumps(creator_scores, indent=2), encoding="utf-8")
@@ -346,6 +353,8 @@ def train_and_persist() -> dict[str, Any]:
         "feature_schema_ver": bundle["feature_schema_ver"],
         "n_train_rows": len(train_df),
         "n_cal_rows": len(cal_df),
+        "cqr_q_hat": round(cqr.q_hat, 5),
+        "cqr_const_half_width": round(cqr.const_half_width, 5),
         "cqr_q_hat_short": round(cqr_by_format["short"].q_hat, 5),
         "cqr_q_hat_long": round(cqr_by_format["long"].q_hat, 5),
         "cqr_const_half_width_short": round(cqr_by_format["short"].const_half_width, 5),

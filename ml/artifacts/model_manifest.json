@@ -1,13 +1,15 @@
 {
-  "model_artifact_sha256": "cf033ea5594ef51025a3a9dad8aee395de4ec985ded7a6b0d482299a34b14579",
+  "model_artifact_sha256": "f07dc60fcd51096b351aceb81f2b5c01bf596d31a2e0fe8306be6b76ed2d5b8e",
   "feature_schema_ver": "v1.0.0",
   "n_train_rows": 10032,
   "n_cal_rows": 3469,
-  "cqr_q_hat_short": 0.02599,
-  "cqr_q_hat_long": 0.08632,
-  "cqr_const_half_width_short": 1.29419,
-  "cqr_const_half_width_long": 1.3328,
+  "cqr_q_hat": 0.07351,
+  "cqr_const_half_width": 1.32165,
+  "cqr_q_hat_short": 0.05747,
+  "cqr_q_hat_long": 0.09029,
+  "cqr_const_half_width_short": 1.29649,
+  "cqr_const_half_width_long": 1.34147,
   "crc_eta": 1.0,
-  "crc_calibrated_risk_bound": 0.0166,
+  "crc_calibrated_risk_bound": 0.0173,
   "cal_quantile_crossing_rate": 0.0
 }

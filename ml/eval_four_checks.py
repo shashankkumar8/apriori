@@ -323,18 +323,25 @@ def run_four_checks(run_llm_baseline: bool = False) -> dict[str, Any]:
     rolling_base_views = np.expm1(test_df["fmt_median_log_views"].to_numpy(dtype=float))
     rolling_base_lift = np.zeros_like(y_true_lift)
 
-    # Strictly causal recent-5-post mean & median baselines clamped at cal_end_utc
-    cal_end_utc = str(cfg["splits"]["cal_end_utc"])
-    recent_df = compute_recent_average_baselines(df, cal_end_utc=cal_end_utc, recent_k=5)
-    test_with_recent = test_df[["creator_alias_id", "format_type", "fmt_median_log_views"]].merge(
-        recent_df, on=["creator_alias_id", "format_type"], how="left"
-    )
-    fallback_v = rolling_base_views
-    r5_mean_v = test_with_recent["recent5_mean_views"].fillna(pd.Series(fallback_v)).to_numpy(dtype=float)
-    r5_med_v = test_with_recent["recent5_median_views"].fillna(pd.Series(fallback_v)).to_numpy(dtype=float)
     base_lv_arr = test_df["fmt_median_log_views"].to_numpy(dtype=float)
-    r5_mean_lift = np.log1p(np.maximum(0.0, r5_mean_v)) - base_lv_arr
-    r5_med_lift = np.log1p(np.maximum(0.0, r5_med_v)) - base_lv_arr
+    if "recent5_mean_log_views" in test_df.columns and "recent5_median_log_views" in test_df.columns:
+        r5_mean_lv = test_df["recent5_mean_log_views"].to_numpy(dtype=float)
+        r5_med_lv = test_df["recent5_median_log_views"].to_numpy(dtype=float)
+        r5_mean_v = np.expm1(r5_mean_lv)
+        r5_med_v = np.expm1(r5_med_lv)
+        r5_mean_lift = r5_mean_lv - base_lv_arr
+        r5_med_lift = r5_med_lv - base_lv_arr
+    else:
+        cal_end_utc = str(cfg["splits"]["cal_end_utc"])
+        recent_df = compute_recent_average_baselines(df, cal_end_utc=cal_end_utc, recent_k=5)
+        test_with_recent = test_df[["creator_alias_id", "format_type", "fmt_median_log_views"]].merge(
+            recent_df, on=["creator_alias_id", "format_type"], how="left"
+        )
+        fallback_v = rolling_base_views
+        r5_mean_v = test_with_recent["recent5_mean_views"].fillna(pd.Series(fallback_v)).to_numpy(dtype=float)
+        r5_med_v = test_with_recent["recent5_median_views"].fillna(pd.Series(fallback_v)).to_numpy(dtype=float)
+        r5_mean_lift = np.log1p(np.maximum(0.0, r5_mean_v)) - base_lv_arr
+        r5_med_lift = np.log1p(np.maximum(0.0, r5_med_v)) - base_lv_arr
 
     r5_mean_log_mae = float(np.mean(np.abs(y_true_lift - r5_mean_lift)))
     r5_mean_wape = float(np.sum(np.abs(y_true_views - r5_mean_v)) / np.sum(y_true_views))
@@ -348,6 +355,37 @@ def run_four_checks(run_llm_baseline: bool = False) -> dict[str, Any]:
     ml_wape = float(np.sum(np.abs(y_true_views - preds["views_q50"])) / np.sum(y_true_views))
     base_wape = float(np.sum(np.abs(y_true_views - rolling_base_views)) / np.sum(y_true_views))
 
+    # Creator-clustered 2,000-resample bootstrap of MAE gain vs strongest simple baseline
+    base_lift_map = {
+        "baseline_rolling_median": rolling_base_lift,
+        "baseline_recent5_mean": r5_mean_lift,
+        "baseline_recent5_median": r5_med_lift,
+    }
+    base_mae_map = {
+        "baseline_rolling_median": base_log_mae,
+        "baseline_recent5_mean": r5_mean_log_mae,
+        "baseline_recent5_median": r5_med_log_mae,
+    }
+    strongest_baseline = min(base_mae_map, key=lambda k: base_mae_map[k])
+    err_df = (
+        pd.DataFrame(
+            {
+                "c": test_df["creator_alias_id"].to_numpy(),
+                "gain": np.abs(y_true_lift - base_lift_map[strongest_baseline])
+                - np.abs(y_true_lift - preds["log_lift_q50"]),
+            }
+        )
+        .groupby("c")["gain"]
+        .agg(["sum", "count"])
+        .to_numpy()
+    )
+    rng_mae = np.random.default_rng(5)
+    boot_mae = [
+        s_[:, 0].sum() / max(s_[:, 1].sum(), 1.0)
+        for s_ in (err_df[rng_mae.integers(0, len(err_df), len(err_df))] for _ in range(2000))
+    ]
+    gain_ci95 = [round(float(v), 4) for v in np.quantile(boot_mae, [0.025, 0.975])]
+
     ml_lift_dir_acc = float(np.mean(np.sign(preds["log_lift_q50"]) == np.sign(y_true_lift)))
     pinball_q10 = pinball_loss(y_true_lift, preds["log_lift_q10"], 0.10)
     pinball_q50 = pinball_loss(y_true_lift, preds["log_lift_q50"], 0.50)
@@ -358,6 +396,7 @@ def run_four_checks(run_llm_baseline: bool = False) -> dict[str, Any]:
         "cal_window": f"{cfg['splits']['cal_start_utc']} .. {cfg['splits']['cal_end_utc']}",
         "test_window": f"{cfg['splits']['test_start_utc']} .. {cfg['splits']['test_end_utc']}",
         "maturation_embargo_days": int(cfg["corpus"]["maturation_embargo_days"]),
+        "history_frozen_at": cfg["splits"]["cal_end_utc"],
         "n_test_posts": len(test_df),
         "leakage_ablation": run_check1_leakage_ablation(df, leaky_df, feature_cols, ml_log_mae),
     }
@@ -388,6 +427,8 @@ def run_four_checks(run_llm_baseline: bool = False) -> dict[str, Any]:
             "wape": round(base_wape, 4),
             "mae_improvement_pct": round(((base_log_mae - ml_log_mae) / max(base_log_mae, 1e-6)) * 100.0, 2),
         },
+        "strongest_baseline": strongest_baseline,
+        "gain_vs_strongest_log_mae_ci95": gain_ci95,
         "baseline_zero_shot_llm": run_llm_baseline_200(
             test_df=test_df,
             trend_data=trend_data,
