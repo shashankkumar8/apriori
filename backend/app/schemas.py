@@ -201,6 +201,7 @@ class PlanArtifact(BaseModel):
     tribunal_rulings: list[TribunalRuling]
     efficiency_knee: list[EfficiencyKneePoint]
     knee_recommendation: str | None = None
+    understanding: dict[str, Any] | None = None
     stated_assumptions: list[str] = Field(default_factory=list)
     parser_source: str = "explicit_form"
     assumption_pills: list[dict[str, Any]] = Field(default_factory=list)

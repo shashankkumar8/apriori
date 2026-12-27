@@ -140,9 +140,7 @@ def _effective_candidate_signals(
         raw_conflict_codes = []
 
     conflict_codes: list[str] = []
-    positive_momentum = (
-        (trend_state == "Accelerating") or (m_trend > 1.03) or (lift_val > 5.0)
-    )
+    positive_momentum = trend_state == "Accelerating"
     for code in raw_conflict_codes:
         if code in ("ENGAGEMENT_RATIO_SHIFT", "TREND_VS_AUDIT_SPIKE"):
             mapped = "TREND_VS_AUDIT_SPIKE" if positive_momentum else "AUDIT_RATIO_REVIEW"

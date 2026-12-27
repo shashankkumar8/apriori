@@ -6,17 +6,22 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 
+import ml.feature_store as fs
 from backend.app.arbiter import (
     build_allocation_bundle,
     compute_walk_away_price,
     solve_milp_core,
 )
+from backend.app.brief import split_negations, understand_brief
 from backend.app.brief_parser import (
     generate_shadow_verified_clarifying_pills,
     parse_brief_deterministic_negation_aware,
 )
-from backend.app.portfolio_sim import simulate_portfolio_reach_band
+from backend.app.llm_gateway import parse_deterministic_command
+from backend.app.money import parse_inr
+from backend.app.portfolio_sim import simulate_portfolio
 from backend.app.schemas import PlanConstraints
 from ml.backtest_rigor import (
     bootstrap_lift_ci_by_creator,
@@ -78,20 +83,22 @@ def test_monte_carlo_portfolio_band_narrower_than_naive_quantile_sum() -> None:
         {
             "creator_alias_id": f"CR-00{i}",
             "vertical": "skincare_beauty" if i <= 3 else "college_lifestyle",
-            "package_views_q10": 50_000.0,
+            "posts": 1,
+            "pred_views_q10": 50_000.0,
+            "pred_views_q50": 100_000.0,
+            "pred_views_q90": 200_000.0,
             "package_views_q50": 100_000.0,
-            "package_views_q90": 200_000.0,
         }
         for i in range(1, 7)
     ]
-    sim_corr = simulate_portfolio_reach_band(allocs, n_sims=3000, rho_shared=0.25, seed=7)
-    sim_indep = simulate_portfolio_reach_band(allocs, n_sims=3000, rho_shared=0.0, seed=7)
+    sim_corr = simulate_portfolio(allocs, rho=0.25, draws=4000, seed=7)
+    sim_indep = simulate_portfolio(allocs, rho=0.0, draws=4000, seed=7)
 
-    naive_width = sim_corr["naive_sum_q90"] - sim_corr["naive_sum_q10"]
-    corr_width = sim_corr["portfolio_views_q90"] - sim_corr["portfolio_views_q10"]
-    indep_width = sim_indep["portfolio_views_q90"] - sim_indep["portfolio_views_q10"]
+    naive_width = 6 * 200_000.0 - 6 * 50_000.0
+    corr_width = sim_corr["q90"] - sim_corr["q10"]
+    indep_width = sim_indep["q90"] - sim_indep["q10"]
 
-    assert sim_corr["portfolio_views_q10"] < sim_corr["portfolio_views_q50"] < sim_corr["portfolio_views_q90"]
+    assert sim_corr["q10"] < sim_corr["q50"] < sim_corr["q90"]
     assert corr_width < naive_width * 0.85
     assert corr_width > indep_width
 
@@ -326,3 +333,70 @@ def test_reserve_rising_slot_milp_constraint() -> None:
     sol = solve_milp_core(pool, constraints)
     assert sol["feasible"] is True
     assert any(r["is_rising_creator"] for r in sol["selected"])
+
+
+def _synthetic_posts_for_plan() -> pd.DataFrame:
+    dates = pd.date_range("2026-01-01", "2026-12-15", freq="5D", tz="UTC")
+    rng = np.random.default_rng(0)
+    return pd.DataFrame({
+        "post_id_hash": [str(i) for i in range(len(dates))],
+        "creator_alias_id": "CR-001",
+        "vertical": "tech_gadgets",
+        "published_at": dates,
+        "format_type": "long",
+        "duration_sec": 300,
+        "title_clean": [f"phone review {i % 7}" for i in range(len(dates))],
+        "tags_text": "tech",
+        "views": rng.integers(1000, 9000, len(dates)),
+        "likes": 100,
+        "comments": 5,
+        "is_sponsored_cue": False,
+        "has_asci_disclosure": False,
+        "has_restricted_cue": False,
+        "corpus_version": "test",
+    })
+
+
+def test_plan_rows_ignore_future_views(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("APRIORI_USE_MINILM", "false")
+    cfg = fs.load_time_config()
+    base = _synthetic_posts_for_plan()
+    shocked = base.copy()
+    shocked.loc[shocked.published_at >= pd.Timestamp("2026-10-01", tz="UTC"), "views"] *= 1_000_000
+    a = fs.build_causal_post_features(base, cfg)
+    b = fs.build_causal_post_features(shocked, cfg)
+    cols = [c for c in a.columns if c.startswith(("fmt_", "ewma", "recent5", "title_top", "sponsor"))]
+    rows = a["split"].isin(["test", "plan"])
+    assert (a["split"] == "plan").any()
+    np.testing.assert_allclose(a.loc[rows, cols], b.loc[rows, cols])
+
+
+@pytest.mark.parametrize(("text", "budget"), [
+    ("budget 10L for sunscreen", 1_000_000),
+    ("we have 1 crore for a phone", 10_000_000),
+    ("50k for a snack brand", 50_000),
+    ("₹6,00,000 gym protein", 600_000),
+    ("Rs. 250000 skincare", 250_000),
+    ("humara budget 5 lakh hai", 500_000),
+    ("don't cut the budget, sunscreen 8 lakh", 800_000),
+])
+def test_indian_budget_formats(text: str, budget: int, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    assert understand_brief(PlanConstraints(brief_text=text))[0].budget_inr == budget
+
+
+def test_hinglish_negation_and_creator_ids_are_safe(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    base = PlanConstraints(brief_text="x y z")
+    assert parse_deterministic_command("viral nahi chahiye", base)["constraints"].risk_posture == "balanced"
+    assert parse_deterministic_command("we don't want viral stuff", base)["constraints"].risk_posture == "balanced"
+    assert "gaming" not in split_negations("sunscreen launch, no gaming, please")[0]
+    assert parse_inr("why not CR-019") is None
+
+
+@pytest.mark.parametrize("budget", [0, 1_000, 500_000_000])
+def test_extreme_budgets_never_overspend(budget: int) -> None:
+    pool = [_synthetic_pool()[3] | {"creator_alias_id": f"CR-{i:03d}", "simulated_rate_sublinear_inr": 20_000} for i in range(1, 9)]
+    sol = solve_milp_core(pool, PlanConstraints(brief_text="test", budget_inr=budget))
+    spent = sum(r["total_fee_inr"] for r in sol.get("selected", []))
+    assert spent <= budget

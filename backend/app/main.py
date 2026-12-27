@@ -19,6 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, StreamingResponse
 
 from backend.app.arbiter import build_allocation_bundle, solve_counterfactual, solve_milp_core
+from backend.app.brief import question_if_it_matters, understand_brief
 from backend.app.brief_parser import (
     generate_shadow_verified_clarifying_pills,
     parse_brief_with_llm_fallback,
@@ -47,7 +48,7 @@ from backend.app.llm_gateway import (
     CircuitBreaker,
     narrate_plan_with_firewall,
 )
-from backend.app.portfolio_sim import simulate_portfolio_reach_band
+from backend.app.portfolio_sim import crc_eta, simulate_portfolio
 from backend.app.saga import (
     check_idempotency,
     execute_approval_saga_step1,
@@ -139,6 +140,7 @@ def _generate_plan_sync(
     query_counter: QueryBudgetCounter | None = None,
     stated_assumptions: list[str] | None = None,
     parser_source: str = "explicit_form",
+    understanding: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     timings: dict[str, float] = {}
 
@@ -158,9 +160,26 @@ def _generate_plan_sync(
     alloc_dicts = [a.model_dump() for a in bundle["allocations"]]
     base_selected_ids = {a["creator_alias_id"] for a in alloc_dicts}
 
-    sim = simulate_portfolio_reach_band(alloc_dicts, n_sims=2000, rho_shared=0.25)
+    mc_band = simulate_portfolio(alloc_dicts)
+    naive_q10 = round(sum(float(a.get("package_views_q10", 0.0)) for a in alloc_dicts), 1)
+    naive_q90 = round(sum(float(a.get("package_views_q90", 0.0)) for a in alloc_dicts), 1)
+    sim = {
+        "portfolio_views_q10": mc_band["q10"],
+        "portfolio_views_q50": mc_band["q50"],
+        "portfolio_views_q90": mc_band["q90"],
+        "naive_sum_q10": naive_q10,
+        "naive_sum_q90": naive_q90,
+        "rho_shared": 0.25,
+        "n_sims": 4000,
+    }
     allocated_inr = sum(a["total_fee_inr"] for a in alloc_dicts)
     unspent_inr = max(0, constraints.budget_inr - allocated_inr)
+
+    if understanding is not None:
+        q_item = question_if_it_matters(candidates, constraints, understanding)
+        understanding = {**understanding, "question": q_item}
+    else:
+        q_item = None
 
     def _shadow_solve_ids(alt_dict: dict[str, Any]) -> set[str]:
         alt_c = PlanConstraints(**alt_dict)
@@ -170,11 +189,11 @@ def _generate_plan_sync(
         return {r["creator_alias_id"] for r in alt_sol["selected"]}
 
     clarifying_pills = (
-        generate_shadow_verified_clarifying_pills(
+        []
+        if (q_item is not None or not base_selected_ids)
+        else generate_shadow_verified_clarifying_pills(
             constraints.model_dump(), base_selected_ids, _shadow_solve_ids
         )
-        if base_selected_ids
-        else []
     )
     timings["milp_arbiter_ms"] = round((time.perf_counter() - t1) * 1000.0, 2)
     publish_trace_event(
@@ -212,12 +231,13 @@ def _generate_plan_sync(
         "total_views_q10": sim["portfolio_views_q10"],
         "total_views_q50": sim["portfolio_views_q50"],
         "total_views_q90": sim["portfolio_views_q90"],
-        "crc_safe_floor_views": round(sim["portfolio_views_q10"] * 0.95, 1),
+        "crc_safe_floor_views": round(sim["portfolio_views_q10"] * crc_eta(), 1),
         "portfolio_simulation": sim,
         "allocations": alloc_dicts,
         "tribunal_rulings": [r.model_dump() for r in bundle["tribunal_rulings"]],
         "efficiency_knee": [k.model_dump() for k in bundle["efficiency_knee"]],
         "knee_recommendation": bundle["knee_recommendation"],
+        "understanding": understanding,
         "stated_assumptions": stated_assumptions or [],
         "parser_source": parser_source,
         "assumption_pills": clarifying_pills,
@@ -291,17 +311,30 @@ async def create_plan(
     constraints = req.constraints
     stated_assumptions: list[str] = []
     parser_source = "explicit_form"
+    understanding: dict[str, Any] | None = None
     if constraints.vertical is None and not constraints.verticals:
         force_off = constraints.sabotage.force_degraded_llm or llm_breaker.state() == "OPEN"
-        parsed = await asyncio.to_thread(
-            parse_brief_with_llm_fallback,
-            constraints.brief_text,
-            constraints.model_dump(),
-            force_off,
-        )
-        constraints = PlanConstraints(**parsed["constraints"])
-        stated_assumptions = list(parsed.get("stated_assumptions", []))
-        parser_source = str(parsed.get("parser_source", "deterministic_negation_aware"))
+        if force_off:
+            parsed = await asyncio.to_thread(
+                parse_brief_with_llm_fallback,
+                constraints.brief_text,
+                constraints.model_dump(),
+                True,
+            )
+            constraints = PlanConstraints(**parsed["constraints"])
+            stated_assumptions = list(parsed.get("stated_assumptions", []))
+            parser_source = str(parsed.get("parser_source", "deterministic_negation_aware"))
+            understanding = {
+                "source": "rules",
+                "assumptions": stated_assumptions,
+                "avoid": [],
+                "risk_stated": constraints.risk_posture != "balanced",
+                "question": None,
+            }
+        else:
+            constraints, understanding = await asyncio.to_thread(understand_brief, constraints)
+            stated_assumptions = list(understanding.get("assumptions", []))
+            parser_source = str(understanding.get("source", "rules"))
 
     request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]
     manifest = json.loads((ARTIFACTS_DIR / "model_manifest.json").read_text(encoding="utf-8"))
@@ -318,8 +351,21 @@ async def create_plan(
             parent_revision_id=req.parent_revision_id,
             stated_assumptions=stated_assumptions,
             parser_source=parser_source,
+            understanding=understanding,
         ),
     )
+    if cache_hit:
+        # The maths is cached; the decision record is not. Each caller gets a fresh draft.
+        result = {
+            **result,
+            "plan_id": f"PLN-{uuid.uuid4().hex[:10].upper()}",
+            "version": 1,
+            "status": "DRAFT",
+            "receipt_hmac": None,
+            "request_id": request_id,
+        }
+        result["plan_hash"] = compute_plan_hash(result)
+        await asyncio.to_thread(persist_draft_revision, result)
     response.headers["X-Apriori-Mode"] = result["mode"]
     response.headers["X-Apriori-Cache"] = "HIT" if cache_hit else "MISS"
     store_idempotency(idempotency_key, req_hash, 200, result)

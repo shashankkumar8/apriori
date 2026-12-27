@@ -19,17 +19,11 @@ import secrets
 import time
 from typing import Any
 
+from backend.app.money import parse_inr
 from backend.app.schemas import PlanConstraints
 
 NUMBER_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9_-])\d[\d,]*(?:\.\d+)?")
 CREATOR_ID_RE = re.compile(r"\b(CR-\d{3,})\b", re.IGNORECASE)
-BUDGET_LAKH_RE = re.compile(
-    r"(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d+)?)\s*(?:lakh|lakhs|l\b)", re.IGNORECASE
-)
-BUDGET_RAW_RE = re.compile(
-    r"(?:budget|cut|set|to|cap|limit)[^\d]{0,16}(?:₹|rs\.?|inr)?\s*([\d,]{5,})",
-    re.IGNORECASE,
-)
 CAP_PCT_RE = re.compile(r"(?:cap|max|limit)[^\d]{0,24}(\d{1,2})\s*%", re.IGNORECASE)
 
 
@@ -58,6 +52,8 @@ def parse_deterministic_command(
     matched = False
 
     cf_match = CREATOR_ID_RE.search(text)
+    mood = re.sub(r"[\w-]+\s+(?:nahi|nahin|mat)\b", " ", low)
+    mood = re.sub(r"\b(?:no|not|never|avoid|without|don'?t|do not)\b[^,.;]*", " ", mood)
     if ("why not" in low or "what if" in low) and cf_match:
         return {
             "action": "counterfactual",
@@ -65,16 +61,10 @@ def parse_deterministic_command(
             "constraints": updated,
         }
 
-    lakh_m = BUDGET_LAKH_RE.search(text)
-    raw_m = BUDGET_RAW_RE.search(text)
-    if lakh_m:
-        updated.budget_inr = round(float(lakh_m.group(1)) * 100_000)
+    amount = parse_inr(text)
+    if amount is not None:
+        updated.budget_inr = amount
         matched = True
-    elif raw_m:
-        digits = raw_m.group(1).replace(",", "")
-        if digits.isdigit():
-            updated.budget_inr = int(digits)
-            matched = True
 
     cap_m = CAP_PCT_RE.search(text)
     if cap_m:
@@ -100,13 +90,13 @@ def parse_deterministic_command(
                     updated.excluded_creators.remove(cid)
             matched = True
 
-    if any(w in low for w in ("protect floor", "conservative", "cfo", "safe", "predictable")):
+    if any(w in mood for w in ("protect floor", "conservative", "cfo", "safe", "predictable")):
         updated.risk_posture = "protect_floor"
         matched = True
-    elif any(w in low for w in ("chase upside", "aggressive", "viral", "max reach")):
+    elif any(w in mood for w in ("chase upside", "aggressive", "viral", "max reach")):
         updated.risk_posture = "chase_upside"
         matched = True
-    elif "balanced" in low:
+    elif "balanced" in mood:
         updated.risk_posture = "balanced"
         matched = True
 
@@ -317,7 +307,7 @@ def narrate_plan_with_firewall(
     """
     det_text = render_deterministic_narration(plan_dict)
     api_key = os.getenv("LLM_API_KEY", "").strip()
-    model_id = os.getenv("LLM_MODEL_ID", "gemini-2.5-flash")
+    model_id = os.getenv("LLM_MODEL_ID", "gemini-3.5-flash-lite")
 
     if force_degraded or not api_key or api_key.startswith("optional-"):
         return {

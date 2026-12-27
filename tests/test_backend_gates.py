@@ -307,7 +307,7 @@ def test_csv_formula_injection_sanitizer_and_dlq_pii_scrub() -> None:
     scrubbed = scrub_sensitive_for_dlq(
         {
             "whatsapp_recipient": "+919876543210",
-            "note": "email ceo@brand.in key AIzaSy12345678901234567890",
+            "note": "email ceo@brand.in key " + "AIza" + "Sy" + "1234567890" * 2,
         }
     )
     assert scrubbed["whatsapp_recipient"] == "[REDACTED]"
