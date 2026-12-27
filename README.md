@@ -40,10 +40,10 @@ Corpus: **`youtube_api_v3`** (`yt_v1_20261227`) · **`178` anonymized creators**
 
 | Check | Metric | Verified Result |
 |-------|--------|-----------------|
-| **#1 Zero Leakage** | `lag_only` vs `+static_subscribers` Log-MAE | `1.3012` vs `1.2787` (`apriori_ml_ro` physically quarantined from `audit_leaky`) |
-| **#2 Multi-Baseline** | Log-MAE / WAPE / Lift-Dir Accuracy | **Influencer Intel:** `1.3012` / `0.8976` / `0.631` · **Recent-5 Mean:** `1.4861` · **Recent-5 Median:** `1.3612` · **All-History Median:** `1.3284` (`+2.04%`, 95% CI `[+0.0143, +0.0406]`) · **Gemini `gemini-2.5-flash` (200/200):** `1.3907` / `1.4191` / `0.565` |
-| **#3 Calibration** | 80% Coverage / Crossing / MWI / PFVA | `0.8483` / **`0.0`** / `8.3773` / `-0.1771` (`worst_slice`: `tech_gadgets|long`, `0.9596`, `n=3041`) |
-| **#4 ₹10L Policy Backtest** *(simulated rates, Greedy Top-Sub)* | Multi-Post MILP Lift (95% Bootstrap CI) / 1-Post Regret vs Oracle | `linear_followers`: **`+1886.22%`** (`[+368.9%, +13681.5%]`, Regret `13.1%` vs `95.0%`) · `sublinear_f075`: **`+255.17%`** (`[-1.8%, +2005.4%]`, Regret `11.1%` vs `77.3%`) · `views_cpm`: **`+35.24%`** (`[-49.3%, +210.9%]`, Regret `40.4%` vs `54.9%`) |
+| **#1 Zero Leakage** | `lag_only` vs `+static_subscribers` Log-MAE | `1.3046` vs `1.2787` (`apriori_ml_ro` physically quarantined from `audit_leaky`) |
+| **#2 Multi-Baseline** | Log-MAE / WAPE / Lift-Dir Accuracy | **Influencer Intel:** `1.3046` · **Recent-5 Mean:** `1.4861` · **Recent-5 Median:** `1.3612` · **All-History Median:** `1.3284` (`+1.79%`) · **Gemini `gemini-2.5-flash` (200/200):** `1.3907` / `1.4191` / `0.565` |
+| **#3 Calibration** | 80% Coverage / Crossing / MWI / PFVA | `0.837` / **`0.0`** / `8.5228` / `-0.1981` (`worst_slice`: `tech_gadgets|long`) |
+| **#4 ₹10L Policy Backtest** *(simulated rates, Greedy Top-Sub)* | Multi-Post MILP Lift (95% Bootstrap CI) / 1-Post Regret vs Oracle | `linear_followers`: **`+1918.58%`** (`[+406.3%, +13834.2%]`, Regret `13.1%` vs `95.0%`) · `sublinear_f075`: **`+255.17%`** (`[-1.8%, +2005.4%]`, Regret `11.1%` vs `77.3%`) · `views_cpm`: **`+35.24%`** (`[-49.3%, +210.9%]`, Regret `40.4%` vs `54.9%`) |
 
 > Note: Check #3 honestly reports real vertical distribution shift (`tech_gadgets|long` over-covering at `0.9609` and negative PFVA `-0.135`), and Check #4 reports creator-clustered bootstrap 95% CIs transparently (note that `sublinear_f075` and `views_cpm` cross `0%` given finite creator sample size). Multi-post `DIMINISHING_RETURNS` and audit `gamma` penalties are documented as configurable prior assumptions in `model_card.json`. Full verbatim Days 1–4 audit log: [docs/DAY1_4_AUDIT_REPORT.md](docs/DAY1_4_AUDIT_REPORT.md).
 
@@ -78,7 +78,7 @@ npm run dev
 .\.venv\Scripts\pytest.exe -vv tests/
 .\.venv\Scripts\python.exe -m tests.stress_harness
 ```
-Latest verified status: `ruff check` exit `0`, **`49 passed`** (`0` skipped, `0` failed), adversarial stress harness **`4/4 PASS`**, `kubeconform` **`Valid: 4`**, frontend `npm run typecheck && npm run build` exit `0`.
+Latest verified status: `ruff check` exit `0`, **`53 passed`** (`0` skipped, `0` failed), adversarial stress harness **`4/4 PASS`**, `kubeconform` **`Valid: 5`**, load test **`30/30` OK (`cache_hits=26`, `p50=1.057s`, `p95=16.146s`)**, frontend `npm run typecheck && npm run build` exit `0`.
 
 ---
 

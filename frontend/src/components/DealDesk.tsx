@@ -12,7 +12,31 @@ const load = (): Saved[] => {
   try { return JSON.parse(localStorage.getItem(KEY) || "[]") as Saved[]; } catch { return []; }
 };
 
-export const DealDesk: React.FC<{ plan: PlanArtifact }> = ({ plan }) => {
+type Props = { plan: PlanArtifact; onRates: (rates: Record<string, number>) => void };
+
+export const DealDesk: React.FC<Props> = ({ plan, onRates }) => {
+  const [card, setCard] = useState("");
+  const rates: Record<string, number> = {};
+  for (const line of card.split("\n")) {
+    const m = line.trim().match(/^(CR-\d{3,})\s*[,;\t ]\s*₹?\s*([\d,]+)$/i);
+    if (m) {
+      const fee = Number(m[2].replace(/,/g, ""));
+      if (fee > 0) rates[m[1].toUpperCase()] = fee;
+    }
+  }
+
+  const exportRequest = () => {
+    // Prefix formula characters so a spreadsheet never executes a cell.
+    const cell = (v: string | number) => `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+    const rows = [["plan_id", "vendor_ref", "quantity_posts", "unit_price_inr", "net_value_inr", "walk_away_inr", "currency"],
+      ...plan.allocations.map((a) => [plan.plan_id, a.creator_alias_id, a.posts, a.unit_fee_inr, a.total_fee_inr, a.walk_away_price_inr, "INR"])];
+    const url = URL.createObjectURL(new Blob([rows.map((r) => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `purchase-request-${plan.plan_id}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
   const [quotes, setQuotes] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState<Saved[]>(load);
   const [copied, setCopied] = useState("");
@@ -73,6 +97,18 @@ export const DealDesk: React.FC<{ plan: PlanArtifact }> = ({ plan }) => {
           </div>
         );
       })}
+
+      <h2>Use your own rate card</h2>
+      <label>
+        One creator per line, for example CR-001, 45000
+        <textarea rows={3} value={card} onChange={(e) => setCard(e.target.value)} style={{ width: "100%" }} />
+      </label>
+      <p>
+        <button className="btn" disabled={!Object.keys(rates).length} onClick={() => onRates(rates)}>
+          Re-plan with {Object.keys(rates).length} real price(s)
+        </button>{" "}
+        <button className="btn" onClick={exportRequest}>Download purchase request (CSV)</button>
+      </p>
 
       <h2>Your campaigns</h2>
       <p>

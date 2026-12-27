@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { fetchModelCard, simulateErasure, verifyReceipt } from "../lib/api";
+import { fetchDriftReport, fetchModelCard, simulateErasure, verifyReceipt } from "../lib/api";
 
 interface TrustPageProps {
   onNavigate: (path: string) => void;
@@ -7,6 +7,7 @@ interface TrustPageProps {
 
 export const TrustPage: React.FC<TrustPageProps> = ({ onNavigate }) => {
   const [card, setCard] = useState<Record<string, unknown> | null>(null);
+  const [drift, setDrift] = useState<Record<string, unknown> | null>(null);
   const [planHash, setPlanHash] = useState("");
   const [allocatedInr, setAllocatedInr] = useState("988000");
   const [budgetId, setBudgetId] = useState("BUDGET-DEMO-10L");
@@ -19,6 +20,9 @@ export const TrustPage: React.FC<TrustPageProps> = ({ onNavigate }) => {
   useEffect(() => {
     fetchModelCard()
       .then(setCard)
+      .catch(() => {});
+    fetchDriftReport()
+      .then(setDrift)
       .catch(() => {});
   }, []);
 
@@ -177,6 +181,55 @@ export const TrustPage: React.FC<TrustPageProps> = ({ onNavigate }) => {
           )}
         </section>
       </div>
+
+      <section className="card" style={{ marginTop: 16 }}>
+        <div className="section-label">Feature & Target Drift Monitor (PSI + Two-Sample KS)</div>
+        {!drift ? (
+          <div className="mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>
+            Loading /api/trust/drift...
+          </div>
+        ) : (
+          <>
+            <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 10, fontSize: 12.5 }}>
+              <span className={`tag ${drift.overall_status === "stable" ? "tag-ml" : "tag-override"}`}>
+                Overall: {String(drift.overall_status)}
+              </span>
+              <span className="mono" style={{ fontSize: 11, color: "var(--ink-muted)" }}>
+                Max feature PSI: {String(drift.max_feature_psi)} · Retrain recommended:{" "}
+                {drift.retrain_recommended ? "YES" : "NO"}
+              </span>
+            </div>
+            <div className="ledger-wrap">
+              <table className="ledger-table" style={{ fontSize: 11.5 }}>
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th className="num-right">PSI (Train→Test)</th>
+                    <th className="num-right">PSI (Cal→Test)</th>
+                    <th className="num-right">KS Stat</th>
+                    <th className="num-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {((drift.feature_details || []) as Array<Record<string, unknown>>).map((row) => (
+                    <tr key={String(row.feature)}>
+                      <td className="mono">{String(row.feature)}</td>
+                      <td className="mono num-right">{String(row.psi_train_to_test)}</td>
+                      <td className="mono num-right">{String(row.psi_cal_to_test)}</td>
+                      <td className="mono num-right">{String(row.ks_statistic)}</td>
+                      <td className="num-right">
+                        <span className={`tag ${row.status === "stable" ? "tag-ml" : "tag-override"}`}>
+                          {String(row.status)}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </section>
 
       <footer className="page-footer">
         <button className="link-btn" onClick={() => onNavigate("/")}>Back to Living Decision Memo</button>

@@ -12,6 +12,7 @@ import {
   fetchBrandMemory,
   formatInr,
   formatViews,
+  isAbortError,
   reoptimizePlan,
   revealOutcomes,
   saveBrandMemory,
@@ -93,7 +94,9 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
         setTraceEvents((prev) => [...prev, ev]);
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to generate allocation plan.");
+      if (!isAbortError(err)) {
+        setError(err instanceof Error ? err.message : "Failed to generate allocation plan.");
+      }
     } finally {
       setLoading(false);
     }
@@ -124,7 +127,9 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
         });
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Re-optimization failed.");
+      if (!isAbortError(err)) {
+        setError(err instanceof Error ? err.message : "Re-optimization failed.");
+      }
     } finally {
       setLoading(false);
     }
@@ -629,8 +634,24 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                 Approve & Boardroom Sign-Off Brief
               </button>
             </div>
-            {/* Deal Desk (Quote Checker + Saved Campaigns) above page footer */}
-            {plan.allocations.length > 0 && <DealDesk key={plan.plan_id} plan={plan} />}
+            {/* Deal Desk (Quote Checker + Bulk Rate Card + Purchase-Request CSV + Saved Campaigns) above page footer */}
+            {plan.allocations.length > 0 && (
+              <DealDesk
+                key={plan.plan_id}
+                plan={plan}
+                onRates={(rates) =>
+                  applyReoptimization({
+                    constraints_override: {
+                      ...plan.constraints,
+                      price_overrides_inr: {
+                        ...plan.constraints.price_overrides_inr,
+                        ...rates,
+                      },
+                    },
+                  })
+                }
+              />
+            )}
           </>
         )}
 

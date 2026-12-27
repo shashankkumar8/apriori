@@ -8,6 +8,9 @@ import type {
   SwapReceiptDiff,
   TraceEvent,
 } from "../types/apriori";
+import { isAbortError, nextAbortSignal } from "./requestGuard";
+
+export { isAbortError };
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
@@ -55,8 +58,10 @@ export async function createPlan(
   constraints: PlanConstraints,
   parentRevisionId: string | null = null
 ): Promise<{ plan: PlanArtifact; cacheHeader: string; modeHeader: string }> {
+  const signal = nextAbortSignal("plan");
   const res = await fetch(`${API_BASE}/api/plan`, {
     method: "POST",
+    signal,
     headers: {
       "Content-Type": "application/json",
       "Idempotency-Key": makeIdempotencyKey("plan"),
@@ -80,8 +85,10 @@ export async function reoptimizePlan(
   expectedVersion: number,
   payload: { command_text?: string; constraints_override?: PlanConstraints }
 ): Promise<PlanArtifact | { type: "counterfactual"; swap_receipt: SwapReceiptDiff }> {
+  const signal = nextAbortSignal("plan");
   return apiFetch("/api/plan/reoptimize", {
     method: "POST",
+    signal,
     headers: { "Idempotency-Key": makeIdempotencyKey("reopt") },
     body: JSON.stringify({
       plan_id: planId,
@@ -169,6 +176,10 @@ export async function fetchEvalReport(): Promise<Record<string, unknown>> {
 
 export async function fetchModelCard(): Promise<Record<string, unknown>> {
   return apiFetch("/api/trust/model-card");
+}
+
+export async function fetchDriftReport(): Promise<Record<string, unknown>> {
+  return apiFetch("/api/trust/drift");
 }
 
 export async function verifyReceipt(payload: {
