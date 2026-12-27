@@ -1,0 +1,20 @@
+# Single temporal source of truth across DB partitioning, feature store, ML, and UI.
+# Simulated planning date ("Today") strictly separates historical training from future backtesting.
+corpus:
+  simulated_today_utc: "2026-10-01T00:00:00Z"
+  maturation_embargo_days: 14          # Delayed-feedback embargo: published_at <= cutoff - 14d
+  api_ttl_days: 30                     # YouTube API Services Policy Sec. III.E.4 max retention
+  api_refresh_warn_days: 25
+
+splits:
+  train_start_utc: "2026-01-01T00:00:00Z"
+  train_end_utc: "2026-08-01T23:59:59Z"       # Matured before 2026-08-15
+  cal_start_utc: "2026-08-02T00:00:00Z"
+  cal_end_utc: "2026-09-16T23:59:59Z"         # Matured before 2026-10-01 (14d embargo)
+  test_start_utc: "2026-10-01T00:00:00Z"
+  test_end_utc: "2026-12-15T23:59:59Z"        # Strictly unseen future posts
+
+quality_gates:
+  min_slice_posts: 30                  # Fail loudly / flag LOW_SAMPLE_SLICE below this count
+  min_creator_matured_posts: 25
+  min_creator_test_posts: 3

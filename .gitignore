@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/private/
+.local_blocklist.json
+config/seed_channels.txt
+data/frozen_fixture/*.parquet
+ml/artifacts/*.parquet
+ml/artifacts/*.pkl
+*.log
+.pytest_cache/

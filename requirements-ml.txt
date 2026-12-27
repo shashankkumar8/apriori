@@ -1,0 +1,7 @@
+# Day 2-3 ML, Conformal Calibration & Operations Research dependencies
+# Install inside existing Day-1 .venv: pip install -r requirements-ml.txt
+scipy>=1.14,<2
+scikit-learn>=1.5,<2
+lightgbm>=4.5,<5
+statsmodels>=0.14,<1
+sentence-transformers>=3.0,<5
