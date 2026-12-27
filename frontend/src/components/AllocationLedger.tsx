@@ -105,6 +105,7 @@ export const AllocationLedger: React.FC<AllocationLedgerProps> = ({
                       <span className={`tag ${row.support_badge === "high_support" ? "tag-ml" : "tag-override"}`}>
                         {row.support_badge.replace("_", " ")} ({row.n_format_posts_prior})
                       </span>
+                      {row.is_rising_creator && <span className="tag tag-ml">Rising Creator</span>}
                       {row.is_pilot_capped && <span className="tag tag-override">Pilot Cap k=1</span>}
                       {row.is_pinned && <span className="tag">Pinned</span>}
                     </div>
@@ -241,9 +242,26 @@ export const AllocationLedger: React.FC<AllocationLedgerProps> = ({
                           color: "var(--ink-secondary)",
                         }}
                       >
-                        EB w={row.eb_weight.toFixed(2)} · m_trend={row.m_trend.toFixed(2)} ·
-                        gamma={row.gamma_audit.toFixed(2)} · MAD_z={row.likes_per_comment_mad_z.toFixed(2)} ·
-                        spon60d={(row.sponsor_density_60d * 100).toFixed(0)}%
+                        <div>
+                          EB w={row.eb_weight.toFixed(2)} · m_trend={row.m_trend.toFixed(2)} ·
+                          gamma={row.gamma_audit.toFixed(2)} · MAD_z={row.likes_per_comment_mad_z.toFixed(2)} ·
+                          spon60d={(row.sponsor_density_60d * 100).toFixed(0)}%
+                        </div>
+                        {row.reason_codes && row.reason_codes.length > 0 && (
+                          <div style={{ marginTop: 4, borderTop: "1px solid var(--border-hairline)", paddingTop: 4 }}>
+                            TreeSHAP drivers:{" "}
+                            {row.reason_codes.map((rc, idx) => (
+                              <span key={rc.feature}>
+                                {idx > 0 ? " · " : ""}
+                                <span style={{ color: rc.direction === "positive" ? "var(--accent-ok)" : "var(--accent-warn)" }}>
+                                  {rc.direction === "positive" ? "+" : ""}
+                                  {rc.shap_log_lift.toFixed(3)}
+                                </span>{" "}
+                                {rc.label}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     )}
                   </td>

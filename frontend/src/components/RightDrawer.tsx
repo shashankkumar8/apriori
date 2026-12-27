@@ -155,9 +155,23 @@ export const RightDrawer: React.FC<RightDrawerProps> = ({
                   <div style={{ fontSize: 12, marginBottom: 4 }}>
                     <strong>Campaign Auditor:</strong> {r.auditor_signal}
                   </div>
-                  <div style={{ fontSize: 12, marginBottom: 8, color: "var(--ink-secondary)" }}>
+                  <div style={{ fontSize: 12, marginBottom: 6, color: "var(--ink-secondary)" }}>
                     <strong>Arbiter Policy:</strong> {r.arbiter_policy}
                   </div>
+                  {r.pilot_scale_threshold && (
+                    <div
+                      style={{
+                        fontSize: 11.5,
+                        padding: "6px 8px",
+                        marginBottom: 8,
+                        background: "var(--bg-surface)",
+                        border: "1px solid #E2B887",
+                        borderRadius: 2,
+                      }}
+                    >
+                      <strong>Pilot-Then-Scale:</strong> {r.pilot_scale_threshold}
+                    </div>
+                  )}
                   <div style={{ fontSize: 11.5, color: "var(--ink-muted)", marginBottom: 10 }}>
                     Human check: {r.human_verification_step}
                   </div>
@@ -449,9 +463,15 @@ export const RightDrawer: React.FC<RightDrawerProps> = ({
                 }}
               >
                 <div>
-                  <strong>Check #2 Log-MAE:</strong> ML {String(c2.influencer_intel?.log_mae)} vs Rolling{" "}
+                  <strong>Check #2 Log-MAE:</strong> ML {String(c2.influencer_intel?.log_mae)} vs All-Hist Med{" "}
                   {String(c2.baseline_rolling_median?.log_mae)} ({String(c2.baseline_rolling_median?.mae_improvement_pct)}%)
                 </div>
+                {c2.baseline_recent5_mean && (
+                  <div>
+                    <strong>Check #2 Recent-5:</strong> Mean {String(c2.baseline_recent5_mean?.log_mae)} · Med{" "}
+                    {String(c2.baseline_recent5_median?.log_mae)}
+                  </div>
+                )}
                 <div>
                   <strong>Check #2 Gemini 200:</strong> MAE {String(c2.baseline_zero_shot_llm?.log_mae)} · Dir{" "}
                   {String(c2.influencer_intel?.lift_direction_accuracy)} vs {String(c2.baseline_zero_shot_llm?.lift_direction_accuracy)}
@@ -461,13 +481,22 @@ export const RightDrawer: React.FC<RightDrawerProps> = ({
                   {String(c3.quantile_crossing_rate)} · MWI {String(c3.mean_winkler_score_log)}
                 </div>
                 <div>
-                  <strong>Check #4 Linear:</strong> +{String(c4.linear_followers?.apriori_lift_vs_most_followed_pct)}% vs Top-Sub
+                  <strong>Check #4 Linear:</strong> +{String(c4.linear_followers?.apriori_lift_vs_most_followed_pct)}% vs Greedy Top-Sub
+                  {c4.linear_followers?.apriori_lift_ci95_low_pct !== undefined
+                    ? ` (95% CI [${String(c4.linear_followers.apriori_lift_ci95_low_pct)}%, ${String(c4.linear_followers.apriori_lift_ci95_high_pct)}%])`
+                    : ""}
                 </div>
                 <div>
-                  <strong>Check #4 Sublinear:</strong> +{String(c4.sublinear_f075?.apriori_lift_vs_most_followed_pct)}% vs Top-Sub
+                  <strong>Check #4 Sublinear:</strong> +{String(c4.sublinear_f075?.apriori_lift_vs_most_followed_pct)}% vs Greedy Top-Sub
+                  {c4.sublinear_f075?.apriori_lift_ci95_low_pct !== undefined
+                    ? ` (95% CI [${String(c4.sublinear_f075.apriori_lift_ci95_low_pct)}%, ${String(c4.sublinear_f075.apriori_lift_ci95_high_pct)}%])`
+                    : ""}
                 </div>
                 <div>
-                  <strong>Check #4 Views-CPM:</strong> +{String(c4.views_cpm?.apriori_lift_vs_most_followed_pct)}% vs Top-Sub
+                  <strong>Check #4 Views-CPM:</strong> +{String(c4.views_cpm?.apriori_lift_vs_most_followed_pct)}% vs Greedy Top-Sub
+                  {c4.views_cpm?.apriori_lift_ci95_low_pct !== undefined
+                    ? ` (95% CI [${String(c4.views_cpm.apriori_lift_ci95_low_pct)}%, ${String(c4.views_cpm.apriori_lift_ci95_high_pct)}%])`
+                    : ""}
                 </div>
               </div>
             )}

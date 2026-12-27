@@ -41,11 +41,11 @@ Corpus: **`youtube_api_v3`** (`yt_v1_20261227`) · **`178` anonymized creators**
 | Check | Metric | Verified Result |
 |-------|--------|-----------------|
 | **#1 Zero Leakage** | `lag_only` vs `+static_subscribers` Log-MAE | `1.3041` vs `1.285` (`apriori_ml_ro` physically quarantined from `audit_leaky`) |
-| **#2 Dual Baselines** | Log-MAE / WAPE / Lift-Dir Accuracy | **Influencer Intel:** `1.3041` / `0.9043` / `0.631` · **Rolling Median:** `1.3284` / `0.9401` (`+1.83%` MAE gain) · **Gemini `gemini-2.5-flash` (200/200):** `1.3907` / `1.4191` / `0.565` |
+| **#2 Multi-Baseline** | Log-MAE / WAPE / Lift-Dir Accuracy | **Influencer Intel:** `1.3041` / `0.9043` / `0.631` · **Recent-5 Mean:** `1.4861` · **Recent-5 Median:** `1.3607` · **All-History Median:** `1.3284` (`+1.83%` MAE gain) · **Gemini `gemini-2.5-flash` (200/200):** `1.3907` / `1.4191` / `0.565` |
 | **#3 Calibration** | 80% Coverage / Crossing / MWI / PFVA | `0.8454` / **`0.0`** / `8.0986` / `-0.135` (`worst_slice`: `tech_gadgets|long` `0.9609`, `n=3041`) |
-| **#4 ₹10L Policy Backtest** *(simulated rates)* | Lift vs Most-Followed / Regret vs Oracle | `linear_followers`: **`+185.47%`** (Regret `13.12%` vs `69.57%`) · `sublinear_f075`: **`+948.94%`** (Regret `13.34%` vs `91.74%`) · `views_cpm`: **`+38.0%`** (Regret `40.39%` vs `56.8%`) |
+| **#4 ₹10L Policy Backtest** *(simulated rates, Greedy Top-Sub)* | Multi-Post MILP Lift (95% Bootstrap CI) / 1-Post Regret vs Oracle | `linear_followers`: **`+1913.63%`** (`[+424.4%, +13257.0%]`, Regret `13.1%` vs `95.0%`) · `sublinear_f075`: **`+255.17%`** (`[-1.8%, +2005.4%]`, Regret `13.3%` vs `77.3%`) · `views_cpm`: **`+32.04%`** (`[-57.5%, +200.4%]`, Regret `40.4%` vs `54.9%`) |
 
-> Note: Check #3 honestly reports real vertical distribution shift (`tech_gadgets|long` over-covering at `0.9609` and negative PFVA `-0.135`). Full verbatim Days 1–4 audit log: [docs/DAY1_4_AUDIT_REPORT.md](docs/DAY1_4_AUDIT_REPORT.md).
+> Note: Check #3 honestly reports real vertical distribution shift (`tech_gadgets|long` over-covering at `0.9609` and negative PFVA `-0.135`), and Check #4 reports creator-clustered bootstrap 95% CIs transparently (note that `sublinear_f075` and `views_cpm` cross `0%` given finite creator sample size). Multi-post `DIMINISHING_RETURNS` and audit `gamma` penalties are documented as configurable prior assumptions in `model_card.json`. Full verbatim Days 1–4 audit log: [docs/DAY1_4_AUDIT_REPORT.md](docs/DAY1_4_AUDIT_REPORT.md).
 
 ---
 

@@ -42,22 +42,27 @@ export const BriefIntake: React.FC<BriefIntakeProps> = ({
   const [brief, setBrief] = useState(constraints.brief_text);
   const [budget, setBudget] = useState(String(constraints.budget_inr));
   const [vertical, setVertical] = useState(constraints.vertical || "skincare_beauty");
+  const [reserveRising, setReserveRising] = useState(Boolean(constraints.reserve_rising_slot));
   const [messyMode, setMessyMode] = useState(false);
 
   useEffect(() => {
     setBrief(constraints.brief_text);
     setBudget(String(constraints.budget_inr));
     setVertical(constraints.vertical || "all");
-  }, [constraints.brief_text, constraints.budget_inr, constraints.vertical]);
+    setReserveRising(Boolean(constraints.reserve_rising_slot));
+  }, [constraints.brief_text, constraints.budget_inr, constraints.vertical, constraints.reserve_rising_slot]);
 
   const handleRun = (e: React.FormEvent) => {
     e.preventDefault();
     const parsedBudget = Math.max(10_000, Number(budget.replace(/[^0-9]/g, "")) || 1_000_000);
+    const isMessyAuto = messyMode || vertical === "all";
     onSubmitBrief({
       ...constraints,
       brief_text: brief.trim() || constraints.brief_text,
       budget_inr: parsedBudget,
-      vertical: vertical === "all" ? null : vertical,
+      vertical: isMessyAuto ? null : vertical,
+      verticals: isMessyAuto ? [] : [vertical],
+      reserve_rising_slot: reserveRising,
       pinned_creators: [],
       excluded_creators: [],
       previous_slate: [],
@@ -156,34 +161,59 @@ export const BriefIntake: React.FC<BriefIntakeProps> = ({
         )}
       </form>
 
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-        <span className="mono" style={{ fontSize: 10.5, color: "var(--ink-muted)", textTransform: "uppercase" }}>
-          Presets:
-        </span>
-        {PRESETS.map((p) => (
-          <button
-            key={p.label}
-            type="button"
-            className="btn btn-sm"
-            disabled={loading}
-            onClick={() => {
-              setBrief(p.brief);
-              setBudget(String(p.budget));
-              setVertical(p.vertical);
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+          <span className="mono" style={{ fontSize: 10.5, color: "var(--ink-muted)", textTransform: "uppercase" }}>
+            Presets:
+          </span>
+          {PRESETS.map((p) => (
+            <button
+              key={p.label}
+              type="button"
+              className="btn btn-sm"
+              disabled={loading}
+              onClick={() => {
+                setBrief(p.brief);
+                setBudget(String(p.budget));
+                setVertical(p.vertical);
+                onSubmitBrief({
+                  ...constraints,
+                  brief_text: p.brief,
+                  budget_inr: p.budget,
+                  vertical: p.vertical,
+                  verticals: [p.vertical],
+                  reserve_rising_slot: reserveRising,
+                  pinned_creators: [],
+                  excluded_creators: [],
+                  previous_slate: [],
+                });
+              }}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+
+        <label
+          htmlFor="reserve-rising-toggle"
+          style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, cursor: "pointer" }}
+        >
+          <input
+            id="reserve-rising-toggle"
+            name="reserve_rising_slot"
+            type="checkbox"
+            checked={reserveRising}
+            onChange={(e) => {
+              const checked = e.target.checked;
+              setReserveRising(checked);
               onSubmitBrief({
                 ...constraints,
-                brief_text: p.brief,
-                budget_inr: p.budget,
-                vertical: p.vertical,
-                pinned_creators: [],
-                excluded_creators: [],
-                previous_slate: [],
+                reserve_rising_slot: checked,
               });
             }}
-          >
-            {p.label}
-          </button>
-        ))}
+          />
+          <span>Reserve 1 Rising-Creator Slot</span>
+        </label>
       </div>
 
       {brandMemory.length > 0 && (

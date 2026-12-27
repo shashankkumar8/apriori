@@ -22,14 +22,41 @@ export interface SabotageConfig {
   bypass_cache: boolean;
 }
 
+export interface ReasonCode {
+  feature: string;
+  label: string;
+  shap_log_lift: number;
+  direction: "positive" | "negative";
+}
+
+export interface AssumptionPill {
+  question?: string;
+  label: string;
+  patch: Partial<PlanConstraints>;
+  plan_impact?: string;
+}
+
+export interface PortfolioSimulation {
+  portfolio_views_q10?: number;
+  portfolio_views_q50?: number;
+  portfolio_views_q90?: number;
+  portfolio_views_mean?: number;
+  naive_sum_q10?: number;
+  naive_sum_q90?: number;
+  rho_shared?: number;
+  n_sims?: number;
+}
+
 export interface PlanConstraints {
   brief_text: string;
   budget_inr: number;
   vertical: string | null;
+  verticals: string[];
   target_format: "any" | "short" | "long";
   risk_posture: RiskPosture;
   max_creator_share: number;
   pricing_regime: PricingRegime;
+  reserve_rising_slot: boolean;
   pinned_creators: string[];
   excluded_creators: string[];
   pilot_approved_creators: string[];
@@ -71,17 +98,24 @@ export interface AllocationRow {
   organic_niche_mentions_180d: number;
   is_pilot_capped: boolean;
   is_pinned: boolean;
+  is_rising_creator?: boolean;
+  reason_codes?: ReasonCode[];
   causal_rationale: string;
   counter_offer_brief: string;
 }
 
 export interface TribunalRuling {
   creator_alias_id: string;
-  conflict_code: "TREND_VS_AUDIT_SPIKE" | "AD_SATURATION_CAUTION" | "CREATIVE_FIT_MISMATCH";
+  conflict_code:
+    | "TREND_VS_AUDIT_SPIKE"
+    | "AUDIT_RATIO_REVIEW"
+    | "AD_SATURATION_CAUTION"
+    | "CREATIVE_FIT_MISMATCH";
   severity: "high" | "medium";
   trend_signal: string;
   auditor_signal: string;
   arbiter_policy: string;
+  pilot_scale_threshold?: string | null;
   runner_up_creator_id: string | null;
   runner_up_delta_views: number | null;
   runner_up_delta_inr: number | null;
@@ -180,7 +214,10 @@ export interface PlanArtifact {
   tribunal_rulings: TribunalRuling[];
   efficiency_knee: EfficiencyKneePoint[];
   knee_recommendation: string | null;
-  assumption_pills: Array<{ label: string; patch: Partial<PlanConstraints> }>;
+  stated_assumptions?: string[];
+  parser_source?: string;
+  assumption_pills: AssumptionPill[];
+  portfolio_simulation?: PortfolioSimulation;
   opportunity_cost: string[];
   falsification_triggers: string[];
   cfo_cashflow: CfoCashflow;

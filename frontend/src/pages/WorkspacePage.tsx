@@ -349,7 +349,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                     </div>
                   </div>
                   <div>
-                    <div className="verdict-metric-label">80% Apriori Band</div>
+                    <div className="verdict-metric-label">80% Portfolio Band (Monte Carlo, 2,000 draws, rho=0.25)</div>
                     <div className="verdict-metric-val" style={{ fontSize: 18 }}>
                       {formatViews(plan.total_views_q10)} - {formatViews(plan.total_views_q90)}
                     </div>
@@ -374,8 +374,26 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                 </div>
               )}
 
+              {plan.stated_assumptions && plan.stated_assumptions.length > 0 && (
+                <div
+                  style={{
+                    marginTop: 10,
+                    padding: "8px 10px",
+                    background: "var(--bg-subtle)",
+                    border: "1px solid var(--border-hairline)",
+                    fontSize: 12,
+                    color: "var(--ink-secondary)",
+                  }}
+                >
+                  <strong className="mono" style={{ fontSize: 10.5, marginRight: 6 }}>
+                    STATED ASSUMPTIONS ({plan.parser_source || "parser"}):
+                  </strong>
+                  {plan.stated_assumptions.join(" · ")}
+                </div>
+              )}
+
               {/* Efficiency Knee + Shadow-Verified Assumption Pills */}
-              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10, marginTop: 10 }}>
                 <div style={{ fontSize: 12, color: "var(--ink-secondary)" }}>
                   {plan.knee_recommendation ? (
                     <>
@@ -387,22 +405,32 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                   )}
                 </div>
 
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                  {plan.assumption_pills.map((pill) => (
-                    <button
-                      key={pill.label}
-                      className="btn btn-sm"
-                      disabled={loading}
-                      onClick={() =>
-                        applyReoptimization({
-                          constraints_override: { ...plan.constraints, ...pill.patch },
-                        })
-                      }
-                    >
-                      {pill.label}
-                    </button>
-                  ))}
-                </div>
+                {plan.assumption_pills.length > 0 && (
+                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                    {plan.assumption_pills.map((pill) => (
+                      <button
+                        key={pill.label}
+                        className="btn btn-sm"
+                        disabled={loading}
+                        title={
+                          [pill.question, pill.plan_impact].filter(Boolean).join(" — ") || undefined
+                        }
+                        onClick={() =>
+                          applyReoptimization({
+                            constraints_override: { ...plan.constraints, ...pill.patch },
+                          })
+                        }
+                      >
+                        {pill.label}
+                        {pill.plan_impact ? (
+                          <span className="mono" style={{ fontSize: 10, color: "var(--ink-muted)" }}>
+                            ({pill.plan_impact.replace("Changes slate: ", "")})
+                          </span>
+                        ) : null}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Revision Diff Indicator + Undo */}
