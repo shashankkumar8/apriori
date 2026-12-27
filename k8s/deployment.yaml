@@ -14,6 +14,7 @@ spec:
       labels:
         app: apriori-api
     spec:
+      terminationGracePeriodSeconds: 30
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -21,14 +22,32 @@ spec:
         - name: apriori-api
           image: ghcr.io/shashankkumar8/apriori-api:latest
           imagePullPolicy: IfNotPresent
+          command:
+            - uvicorn
+            - backend.app.main:app
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8000"
+            - --workers
+            - "1"
+            - --timeout-graceful-shutdown
+            - "20"
           ports:
             - containerPort: 8000
               name: http
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: EMBEDDED_WORKER
               value: "false"
             - name: WHATSAPP_SANDBOX_MODE
               value: "true"
+            - name: MAX_DAILY_LLM_TOKENS
+              value: "250000"
             - name: DB_APP_DSN
               valueFrom:
                 secretKeyRef:
@@ -44,22 +63,32 @@ spec:
                 secretKeyRef:
                   name: apriori-secrets
                   key: hmac_receipt_secret
+            - name: ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: apriori-secrets
+                  key: admin_token
           resources:
             requests:
               cpu: "250m"
               memory: "512Mi"
             limits:
-              cpu: "1000m"
               memory: "1Gi"
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sh", "-c", "sleep 10"]
+          # Liveness stays DB-free so a database blip never triggers cascading pod restarts.
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          # Readiness checks corpus DB, model artifacts, Redis, and SIGTERM drain state.
           readinessProbe:
             httpGet:
-              path: /health
+              path: /readyz
               port: 8000
             initialDelaySeconds: 8
             periodSeconds: 10
-          livenessProbe:
-            httpGet:
-              path: /health
-              port: 8000
-            initialDelaySeconds: 20
-            periodSeconds: 20

@@ -8,6 +8,7 @@ import asyncio
 import copy
 import json
 import os
+import signal
 import time
 import uuid
 from collections.abc import AsyncIterator
@@ -43,11 +44,13 @@ from backend.app.db import (
     app_connection,
     fetch_realized_test_outcomes,
     load_candidate_pool_batched,
+    load_json_cached,
 )
 from backend.app.llm_gateway import (
     CircuitBreaker,
     narrate_plan_with_firewall,
 )
+from backend.app.ops import cors_origins, install, ops_registry, webhook_allowed
 from backend.app.portfolio_sim import crc_eta, simulate_portfolio
 from backend.app.saga import (
     check_idempotency,
@@ -85,14 +88,25 @@ async def _embedded_worker_loop() -> None:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    prev_handler = signal.getsignal(signal.SIGTERM)
+
+    def _on_sigterm(_signum: int, _frame: Any) -> None:
+        ops_registry.mark_draining()
+
+    with suppress(ValueError, OSError):
+        signal.signal(signal.SIGTERM, _on_sigterm)
+
     task: asyncio.Task[None] | None = None
     if os.getenv("EMBEDDED_WORKER", "false").lower() == "true":
         task = asyncio.create_task(_embedded_worker_loop())
     try:
         yield
     finally:
+        ops_registry.mark_draining()
         if task:
             task.cancel()
+        with suppress(ValueError, OSError):
+            signal.signal(signal.SIGTERM, prev_handler)
 
 
 app = FastAPI(
@@ -103,11 +117,12 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=cors_origins(),
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+install(app, redis_client, circuit_breaker=llm_breaker)
 
 
 def _compute_plan_diff(
@@ -259,11 +274,18 @@ def _generate_plan_sync(
     draft["plan_hash"] = compute_plan_hash(draft)
 
     t3 = time.perf_counter()
+    budget_exhausted = not ops_registry.token_budget_available()
+    force_deg = constraints.sabotage.force_degraded_llm or budget_exhausted
     narration = narrate_plan_with_firewall(
         draft,
         breaker=llm_breaker,
-        force_degraded=constraints.sabotage.force_degraded_llm,
+        force_degraded=force_deg,
     )
+    if narration.get("model_id"):
+        est_tokens = max(120, len(narration["text"]) // 3 + 220)
+        ops_registry.record_finops(used_llm=True, estimated_tokens=est_tokens)
+    else:
+        ops_registry.record_finops(used_llm=False)
     timings["narration_firewall_ms"] = round((time.perf_counter() - t3) * 1000.0, 2)
     draft["executive_narration"] = narration["text"]
     draft["mode"] = narration["mode"]
@@ -337,7 +359,7 @@ async def create_plan(
             parser_source = str(understanding.get("source", "rules"))
 
     request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]
-    manifest = json.loads((ARTIFACTS_DIR / "model_manifest.json").read_text(encoding="utf-8"))
+    manifest = load_json_cached(ARTIFACTS_DIR / "model_manifest.json")
     cache_key = make_plan_cache_key(
         "v1", manifest["model_artifact_sha256"], constraints.pricing_regime, constraints.model_dump()
     )
@@ -354,7 +376,9 @@ async def create_plan(
             understanding=understanding,
         ),
     )
+    ops_registry.record_cache(cache_hit)
     if cache_hit:
+        ops_registry.record_finops(used_llm=False)
         # The maths is cached; the decision record is not. Each caller gets a fresh draft.
         result = {
             **result,
@@ -496,6 +520,12 @@ def approve_plan(
     req: ApproveRequest,
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
 ) -> dict[str, Any]:
+    if not webhook_allowed(req.webhook_url):
+        ops_registry.record_ssrf_blocked()
+        raise HTTPException(
+            status_code=422,
+            detail="Webhook URL blocked by outbound HTTPS allowlist (SSRF protection).",
+        )
     req_hash = hash_request_body(req.model_dump())
     cached_idem = check_idempotency(idempotency_key, req_hash)
     if cached_idem:
@@ -648,12 +678,20 @@ def save_brand_memory(item: BrandMemoryCreate) -> dict[str, Any]:
 
 @app.get("/api/eval-report")
 def get_eval_report() -> dict[str, Any]:
-    return json.loads((ARTIFACTS_DIR / "eval_report.json").read_text(encoding="utf-8"))
+    return load_json_cached(ARTIFACTS_DIR / "eval_report.json")
+
+
+@app.get("/api/trust/drift")
+def get_drift_report() -> dict[str, Any]:
+    drift_path = ARTIFACTS_DIR / "drift_report.json"
+    if not drift_path.exists():
+        raise HTTPException(status_code=404, detail="Drift report not generated yet. Run `python -m ml.drift`.")
+    return load_json_cached(drift_path)
 
 
 @app.get("/api/trust/model-card")
 def get_model_card() -> dict[str, Any]:
-    card = json.loads((ARTIFACTS_DIR / "model_card.json").read_text(encoding="utf-8"))
+    card = dict(load_json_cached(ARTIFACTS_DIR / "model_card.json"))
     with app_connection() as conn, conn.cursor() as cur:
         cur.execute("SELECT MIN(fetched_at), MAX(fetched_at), COUNT(*) FROM public.posts_ledger;")
         min_f, max_f, cnt = cur.fetchone()

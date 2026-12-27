@@ -58,19 +58,31 @@ def app_connection(dsn: str | None = None) -> Iterator[psycopg.Connection[Any]]:
         conn.close()
 
 
+_JSON_CACHE: dict[Path, tuple[int, Any]] = {}
+
+
+def load_json_cached(path: Path) -> Any:
+    """mtime_ns-keyed in-memory JSON cache: zero disk re-parsing on hot requests, auto-reloads on retrain."""
+    mtime_ns = path.stat().st_mtime_ns
+    cached = _JSON_CACHE.get(path)
+    if cached is not None and cached[0] == mtime_ns:
+        return cached[1]
+    data = json.loads(path.read_text(encoding="utf-8"))
+    _JSON_CACHE[path] = (mtime_ns, data)
+    return data
+
+
 def load_candidate_pool_batched(
     counter: QueryBudgetCounter | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """
     Hydrates all candidate creators, 3-regime simulated prices, and frozen ML/Trend/Auditor signals
-    using strictly 2 batched SQL queries (zero N+1 loops).
+    using strictly 2 batched SQL queries (zero N+1 loops) and mtime-cached JSON artifacts.
     """
-    scores = json.loads((ARTIFACTS_DIR / "creator_intel_scores.json").read_text(encoding="utf-8"))
-    trends = json.loads((ARTIFACTS_DIR / "trend_signals.json").read_text(encoding="utf-8"))[
-        "vertical_trends"
-    ]
-    audits = json.loads((ARTIFACTS_DIR / "auditor_signals.json").read_text(encoding="utf-8"))
-    manifest = json.loads((ARTIFACTS_DIR / "model_manifest.json").read_text(encoding="utf-8"))
+    scores = load_json_cached(ARTIFACTS_DIR / "creator_intel_scores.json")
+    trends = load_json_cached(ARTIFACTS_DIR / "trend_signals.json")["vertical_trends"]
+    audits = load_json_cached(ARTIFACTS_DIR / "auditor_signals.json")
+    manifest = load_json_cached(ARTIFACTS_DIR / "model_manifest.json")
 
     with app_connection() as conn, conn.cursor() as cur:
         q1 = """
