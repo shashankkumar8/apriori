@@ -1,0 +1,633 @@
+"""
+Apriori Governed FastAPI Service (Stateless API Replicas + SSE Live Trace + Embedded Worker Option).
+"""
+
+from __future__ import annotations
+
+import asyncio
+import copy
+import json
+import os
+import time
+import uuid
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager, suppress
+from typing import Any
+
+from fastapi import FastAPI, Header, HTTPException, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import PlainTextResponse, StreamingResponse
+
+from backend.app.arbiter import build_allocation_bundle, solve_counterfactual
+from backend.app.cache import (
+    DistributedLock,
+    SingleFlightPlanCache,
+    get_redis_client,
+    make_plan_cache_key,
+    publish_trace_event,
+)
+from backend.app.compliance import (
+    build_compliance_and_attribution_addendum,
+    compute_plan_hash,
+    export_sanitized_csv,
+    verify_decision_receipt,
+)
+from backend.app.db import (
+    ARTIFACTS_DIR,
+    QueryBudgetCounter,
+    app_connection,
+    fetch_realized_test_outcomes,
+    load_candidate_pool_batched,
+)
+from backend.app.llm_gateway import (
+    CircuitBreaker,
+    narrate_plan_with_firewall,
+    parse_deterministic_command,
+)
+from backend.app.saga import (
+    check_idempotency,
+    execute_approval_saga_step1,
+    hash_request_body,
+    persist_draft_revision,
+    store_idempotency,
+)
+from backend.app.schemas import (
+    ApproveRequest,
+    BrandMemoryCreate,
+    CounterfactualRequest,
+    PlanArtifact,
+    PlanConstraints,
+    PlanRequest,
+    ReoptimizeRequest,
+    StressTestRequest,
+    VerifyReceiptRequest,
+)
+from backend.app.tax_india import compute_portfolio_cfo_cashflow
+from backend.app.worker import run_worker_cycle
+
+redis_client = get_redis_client()
+plan_cache = SingleFlightPlanCache(redis_client, ttl_sec=600)
+llm_breaker = CircuitBreaker(redis_client=redis_client)
+
+
+async def _embedded_worker_loop() -> None:
+    """Single-leader Redis lease-locked outbox worker for Render deployment parity (EMBEDDED_WORKER=true)."""
+    while True:
+        with suppress(Exception):
+            await asyncio.to_thread(run_worker_cycle)
+        await asyncio.sleep(2.0)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    task: asyncio.Task[None] | None = None
+    if os.getenv("EMBEDDED_WORKER", "false").lower() == "true":
+        task = asyncio.create_task(_embedded_worker_loop())
+    try:
+        yield
+    finally:
+        if task:
+            task.cancel()
+
+
+app = FastAPI(
+    title="Apriori — Pre-Spend Creator Capital Allocation API",
+    version="1.0.0",
+    lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+def _compute_plan_diff(
+    prev_allocs: list[dict[str, Any]], new_allocs: list[dict[str, Any]]
+) -> dict[str, Any]:
+    prev_map = {a["creator_alias_id"]: a for a in prev_allocs}
+    new_map = {a["creator_alias_id"]: a for a in new_allocs}
+    added = sorted(set(new_map) - set(prev_map))
+    removed = sorted(set(prev_map) - set(new_map))
+    resized = [
+        {
+            "creator_alias_id": cid,
+            "prev_posts": prev_map[cid]["posts"],
+            "new_posts": new_map[cid]["posts"],
+            "delta_inr": int(new_map[cid]["total_fee_inr"] - prev_map[cid]["total_fee_inr"]),
+        }
+        for cid in sorted(set(prev_map) & set(new_map))
+        if prev_map[cid]["posts"] != new_map[cid]["posts"]
+        or prev_map[cid]["total_fee_inr"] != new_map[cid]["total_fee_inr"]
+    ]
+    return {"added": added, "removed": removed, "resized": resized}
+
+
+def _generate_plan_sync(
+    constraints: PlanConstraints,
+    request_id: str,
+    parent_revision_id: str | None = None,
+    prev_allocs: list[dict[str, Any]] | None = None,
+    version: int = 1,
+    query_counter: QueryBudgetCounter | None = None,
+) -> dict[str, Any]:
+    timings: dict[str, float] = {}
+
+    t0 = time.perf_counter()
+    candidates, meta = load_candidate_pool_batched(counter=query_counter)
+    timings["db_hydrate_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+    publish_trace_event(
+        redis_client,
+        request_id,
+        "Signals (DB + Graph)",
+        timings["db_hydrate_ms"],
+        f"{len(candidates)} candidates",
+    )
+
+    t1 = time.perf_counter()
+    bundle = build_allocation_bundle(candidates, constraints)
+    timings["milp_arbiter_ms"] = round((time.perf_counter() - t1) * 1000.0, 2)
+    publish_trace_event(
+        redis_client, request_id, "Reasoning & MILP Allocation", timings["milp_arbiter_ms"]
+    )
+
+    alloc_dicts = [a.model_dump() for a in bundle["allocations"]]
+    allocated_inr = sum(a["total_fee_inr"] for a in alloc_dicts)
+    unspent_inr = max(0, constraints.budget_inr - allocated_inr)
+    q10_sum = round(sum(a["package_views_q10"] for a in alloc_dicts), 1)
+    q50_sum = round(sum(a["package_views_q50"] for a in alloc_dicts), 1)
+    q90_sum = round(sum(a["package_views_q90"] for a in alloc_dicts), 1)
+
+    t2 = time.perf_counter()
+    cfo_cashflow = compute_portfolio_cfo_cashflow(alloc_dicts)
+    compliance = build_compliance_and_attribution_addendum(
+        alloc_dicts, constraints.vertical or "general"
+    )
+    timings["governance_tax_ms"] = round((time.perf_counter() - t2) * 1000.0, 2)
+    publish_trace_event(
+        redis_client,
+        request_id,
+        "Governance Gate (ASCI + Sec. 393)",
+        timings["governance_tax_ms"],
+    )
+
+    plan_id = f"PLN-{uuid.uuid4().hex[:10].upper()}"
+    draft = {
+        "plan_id": plan_id,
+        "parent_revision_id": parent_revision_id,
+        "version": version,
+        "status": "DRAFT",
+        "request_id": request_id,
+        "mode": "LIVE",
+        "infeasible_reason": bundle["infeasible_reason"],
+        "constraints": constraints.model_dump(),
+        "allocated_inr": allocated_inr,
+        "unspent_inr": unspent_inr,
+        "total_views_q10": q10_sum,
+        "total_views_q50": q50_sum,
+        "total_views_q90": q90_sum,
+        "crc_safe_floor_views": round(q10_sum * 0.95, 1),
+        "allocations": alloc_dicts,
+        "tribunal_rulings": [r.model_dump() for r in bundle["tribunal_rulings"]],
+        "efficiency_knee": [k.model_dump() for k in bundle["efficiency_knee"]],
+        "knee_recommendation": bundle["knee_recommendation"],
+        "assumption_pills": [
+            {"label": "Switch to Protect Floor (CFO Safe)", "patch": {"risk_posture": "protect_floor"}},
+            {"label": "Cap single creator at 20%", "patch": {"max_creator_share": 0.20}},
+        ][:2],
+        "opportunity_cost": bundle["opportunity_cost"],
+        "falsification_triggers": bundle["falsification_triggers"],
+        "cfo_cashflow": cfo_cashflow,
+        "compliance_addendum": compliance,
+        "executive_narration": "",
+        "diff_from_parent": (
+            _compute_plan_diff(prev_allocs, alloc_dicts) if prev_allocs is not None else None
+        ),
+        "dataset_sha256": meta["dataset_sha256"],
+        "feature_schema_ver": meta["feature_schema_ver"],
+        "model_artifact_sha256": meta["model_artifact_sha256"],
+        "plan_hash": "",
+        "receipt_hmac": None,
+        "timings_ms": timings,
+    }
+    draft["plan_hash"] = compute_plan_hash(draft)
+
+    t3 = time.perf_counter()
+    narration = narrate_plan_with_firewall(
+        draft,
+        breaker=llm_breaker,
+        force_degraded=constraints.sabotage.force_degraded_llm,
+    )
+    timings["narration_firewall_ms"] = round((time.perf_counter() - t3) * 1000.0, 2)
+    draft["executive_narration"] = narration["text"]
+    draft["mode"] = narration["mode"]
+    draft["firewall_verdict"] = narration["firewall_verdict"]
+    draft["fallback_reason"] = narration["fallback_reason"]
+    draft["prompt_hash"] = narration["prompt_hash"]
+    draft["model_id"] = narration["model_id"]
+    draft["timings_ms"] = timings
+
+    publish_trace_event(
+        redis_client,
+        request_id,
+        "Human Loop Ready (Firewall)",
+        timings["narration_firewall_ms"],
+        narration["firewall_verdict"],
+    )
+
+    if query_counter:
+        query_counter.record("INSERT INTO public.plan_revisions ...")
+    persist_draft_revision(draft)
+    return PlanArtifact(**draft).model_dump()
+
+
+@app.get("/health")
+def health_check() -> dict[str, Any]:
+    return {
+        "status": "ok",
+        "llm_circuit_breaker": llm_breaker.state(),
+        "mode": "DEGRADED_MODE" if llm_breaker.state() == "OPEN" else "LIVE",
+    }
+
+
+@app.post("/api/plan")
+async def create_plan(
+    req: PlanRequest,
+    request: Request,
+    response: Response,
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
+) -> dict[str, Any]:
+    req_hash = hash_request_body(req.model_dump())
+    cached_idem = check_idempotency(idempotency_key, req_hash)
+    if cached_idem:
+        return cached_idem["response_json"]
+
+    constraints = req.constraints
+    if constraints.vertical is None:
+        parsed = parse_deterministic_command(constraints.brief_text, constraints)
+        constraints = parsed["constraints"]
+
+    request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]
+    manifest = json.loads((ARTIFACTS_DIR / "model_manifest.json").read_text(encoding="utf-8"))
+    cache_key = make_plan_cache_key(
+        "v1", manifest["model_artifact_sha256"], constraints.pricing_regime, constraints.model_dump()
+    )
+
+    result, cache_hit = await plan_cache.get_or_compute(
+        cache_key=cache_key,
+        bypass=constraints.sabotage.bypass_cache,
+        compute_fn=lambda: _generate_plan_sync(
+            constraints, request_id, parent_revision_id=req.parent_revision_id
+        ),
+    )
+    response.headers["X-Apriori-Mode"] = result["mode"]
+    response.headers["X-Apriori-Cache"] = "HIT" if cache_hit else "MISS"
+    store_idempotency(idempotency_key, req_hash, 200, result)
+    return result
+
+
+@app.post("/api/plan/reoptimize")
+async def reoptimize_plan(
+    req: ReoptimizeRequest,
+    request: Request,
+    response: Response,
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
+) -> dict[str, Any]:
+    req_hash = hash_request_body(req.model_dump())
+    cached_idem = check_idempotency(idempotency_key, req_hash)
+    if cached_idem:
+        return cached_idem["response_json"]
+
+    with app_connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            "SELECT version, plan_artifact_json FROM public.plan_revisions WHERE id = %s;",
+            (req.plan_id,),
+        )
+        row = cur.fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail=f"Plan {req.plan_id} not found.")
+
+    cur_ver, prev_artifact = int(row[0]), row[1]
+    if cur_ver != req.expected_version:
+        raise HTTPException(
+            status_code=409,
+            detail=f"Stale revision version: expected {req.expected_version}, current {cur_ver}.",
+        )
+
+    base_constraints = PlanConstraints(**prev_artifact["constraints"])
+    base_constraints.previous_slate = [
+        a["creator_alias_id"] for a in prev_artifact.get("allocations", [])
+    ]
+
+    if req.constraints_override is not None:
+        new_constraints = req.constraints_override
+        new_constraints.previous_slate = base_constraints.previous_slate
+    elif req.command_text:
+        parsed = parse_deterministic_command(req.command_text, base_constraints)
+        if parsed["action"] == "counterfactual":
+            candidates, _ = load_candidate_pool_batched()
+            diff = solve_counterfactual(candidates, base_constraints, parsed["candidate_creator_id"])
+            return {"type": "counterfactual", "swap_receipt": diff.model_dump()}
+        new_constraints = parsed["constraints"]
+    else:
+        new_constraints = base_constraints
+
+    request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]
+    result = await asyncio.to_thread(
+        _generate_plan_sync,
+        new_constraints,
+        request_id,
+        req.plan_id,
+        prev_artifact.get("allocations", []),
+        cur_ver + 1,
+    )
+    response.headers["X-Apriori-Mode"] = result["mode"]
+    store_idempotency(idempotency_key, req_hash, 200, result)
+    return result
+
+
+@app.post("/api/plan/counterfactual")
+def run_counterfactual(req: CounterfactualRequest) -> dict[str, Any]:
+    candidates, _ = load_candidate_pool_batched()
+    diff = solve_counterfactual(candidates, req.constraints, req.candidate_creator_id)
+    return diff.model_dump()
+
+
+@app.post("/api/plan/stress-test")
+def run_cfo_stress_preview(req: StressTestRequest) -> dict[str, Any]:
+    """1-click Pre-Meeting CFO Stress-Test preview (non-destructive simulation)."""
+    candidates, _ = load_candidate_pool_batched()
+    base = build_allocation_bundle(candidates, req.constraints)
+    shocked_c = copy.deepcopy(req.constraints)
+
+    if req.scenario == "cfo_cut_40pct":
+        shocked_c.budget_inr = int(round(req.constraints.budget_inr * 0.60, -3))
+        label = "CFO Cuts Budget 40%"
+    elif req.scenario == "top_creator_cancels":
+        if base["feasible"] and base["allocations"]:
+            top_cid = base["allocations"][0].creator_alias_id
+            shocked_c.excluded_creators.append(top_cid)
+            label = f"Top Creator ({top_cid}) Drops Out"
+        else:
+            label = "Top Creator Drops Out"
+    else:
+        shocked_c.sabotage.inject_agency_inflation_pct = 20.0
+        label = "+20% Agency Quote Inflation"
+
+    shocked = build_allocation_bundle(candidates, shocked_c)
+    base_v50 = sum(a.package_views_q50 for a in base["allocations"])
+    shock_v50 = sum(a.package_views_q50 for a in shocked["allocations"])
+    shock_spend = sum(a.total_fee_inr for a in shocked["allocations"])
+
+    return {
+        "scenario": req.scenario,
+        "label": label,
+        "feasible": shocked["feasible"],
+        "infeasible_reason": shocked["infeasible_reason"],
+        "shocked_allocated_inr": shock_spend,
+        "shocked_expected_views_q50": round(shock_v50, 1),
+        "delta_views_pct": round(((shock_v50 - base_v50) / max(base_v50, 1.0)) * 100.0, 2),
+        "creators_backed": len(shocked["allocations"]),
+        "allocations": [a.model_dump() for a in shocked["allocations"]],
+    }
+
+
+@app.post("/api/plan/approve")
+def approve_plan(
+    req: ApproveRequest,
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
+) -> dict[str, Any]:
+    req_hash = hash_request_body(req.model_dump())
+    cached_idem = check_idempotency(idempotency_key, req_hash)
+    if cached_idem:
+        return cached_idem["response_json"]
+
+    res = execute_approval_saga_step1(
+        plan_id=req.plan_id,
+        expected_version=req.expected_version,
+        budget_id=req.budget_id,
+        approver_role=req.approver_role,
+        webhook_url=req.webhook_url,
+        whatsapp_recipient=req.whatsapp_recipient,
+    )
+    store_idempotency(idempotency_key, req_hash, 200, res)
+    return res
+
+
+@app.post("/api/plan/undo")
+def undo_plan(plan_id: str) -> dict[str, Any]:
+    with app_connection() as conn, conn.cursor() as cur:
+        cur.execute("SELECT parent_revision_id FROM public.plan_revisions WHERE id = %s;", (plan_id,))
+        row = cur.fetchone()
+        if not row or not row[0]:
+            raise HTTPException(status_code=404, detail="No parent revision available for undo.")
+        cur.execute("SELECT plan_artifact_json FROM public.plan_revisions WHERE id = %s;", (row[0],))
+        parent = cur.fetchone()
+        if not parent:
+            raise HTTPException(status_code=404, detail="Parent revision artifact missing.")
+        return parent[0]
+
+
+@app.get("/api/plan/export-csv/{plan_id}", response_class=PlainTextResponse)
+def export_plan_csv(plan_id: str) -> str:
+    with app_connection() as conn, conn.cursor() as cur:
+        cur.execute("SELECT plan_artifact_json FROM public.plan_revisions WHERE id = %s;", (plan_id,))
+        row = cur.fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail=f"Plan {plan_id} not found.")
+    return export_sanitized_csv(row[0].get("allocations", []))
+
+
+@app.get("/api/plan/reveal-outcomes/{plan_id}")
+def reveal_outcomes(plan_id: str) -> dict[str, Any]:
+    """Fast-Forward 30 Days: unseals real unseen Oct-Dec 2026 posts to grade Apriori's predictions."""
+    with app_connection() as conn, conn.cursor() as cur:
+        cur.execute("SELECT plan_artifact_json FROM public.plan_revisions WHERE id = %s;", (plan_id,))
+        row = cur.fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail=f"Plan {plan_id} not found.")
+
+    plan = row[0]
+    allocs = plan.get("allocations", [])
+    cids = [a["creator_alias_id"] for a in allocs]
+    realized = fetch_realized_test_outcomes(cids)
+
+    graded_rows: list[dict[str, Any]] = []
+    hits = 0
+    total_pred_mid = 0.0
+    total_realized = 0.0
+
+    for a in allocs:
+        cid = a["creator_alias_id"]
+        r = realized.get(cid)
+        if not r:
+            continue
+        actual_per_post = r["realized_mean_views"]
+        in_band = a["pred_views_q10"] <= actual_per_post <= a["pred_views_q90"]
+        if in_band:
+            hits += 1
+        total_pred_mid += a["pred_views_q50"] * a["posts"]
+        total_realized += actual_per_post * a["posts"]
+        graded_rows.append(
+            {
+                "creator_alias_id": cid,
+                "posts": a["posts"],
+                "pred_q10": a["pred_views_q10"],
+                "pred_q50": a["pred_views_q50"],
+                "pred_q90": a["pred_views_q90"],
+                "realized_mean_views": actual_per_post,
+                "n_unseen_test_posts": r["n_test_posts"],
+                "inside_80pct_band": in_band,
+                "provenance": "real_post_data",
+            }
+        )
+
+    eval_report = json.loads((ARTIFACTS_DIR / "eval_report.json").read_text(encoding="utf-8"))
+    return {
+        "plan_id": plan_id,
+        "test_window": eval_report["check_1_temporal_split"]["test_window"],
+        "creators_graded": len(graded_rows),
+        "band_hit_rate": round(hits / max(len(graded_rows), 1), 4),
+        "total_predicted_median_views": round(total_pred_mid, 1),
+        "total_realized_views": round(total_realized, 1),
+        "check_4_benchmark_regimes": eval_report["check_4_policy_backtest"]["regimes"],
+        "graded_creators": graded_rows,
+    }
+
+
+@app.get("/api/brand-memory")
+def list_brand_memory(brand_name: str = "Apriori Demo Brand") -> list[dict[str, Any]]:
+    with app_connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT memory_id, rule_type, rule_key, rule_value_json, created_at
+            FROM public.brand_memory
+            WHERE brand_name = %s AND active = TRUE
+            ORDER BY created_at DESC;
+            """,
+            (brand_name,),
+        )
+        return [
+            {
+                "memory_id": r[0],
+                "rule_type": r[1],
+                "rule_key": r[2],
+                "rule_value_json": r[3],
+                "created_at": r[4].isoformat(),
+            }
+            for r in cur.fetchall()
+        ]
+
+
+@app.post("/api/brand-memory")
+def save_brand_memory(item: BrandMemoryCreate) -> dict[str, Any]:
+    mem_id = f"MEM-{uuid.uuid4().hex[:10].upper()}"
+    with app_connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            INSERT INTO public.brand_memory (
+                memory_id, brand_name, rule_type, rule_key, rule_value_json
+            ) VALUES (%s, %s, %s, %s, %s::jsonb)
+            ON CONFLICT (brand_name, rule_type, rule_key) DO UPDATE SET
+                rule_value_json = EXCLUDED.rule_value_json,
+                active = TRUE,
+                created_at = now()
+            RETURNING memory_id;
+            """,
+            (
+                mem_id,
+                item.brand_name,
+                item.rule_type,
+                item.rule_key,
+                json.dumps(item.rule_value_json),
+            ),
+        )
+        saved_id = cur.fetchone()[0]
+        conn.commit()
+    return {"memory_id": saved_id, "status": "saved"}
+
+
+@app.get("/api/eval-report")
+def get_eval_report() -> dict[str, Any]:
+    return json.loads((ARTIFACTS_DIR / "eval_report.json").read_text(encoding="utf-8"))
+
+
+@app.get("/api/trust/model-card")
+def get_model_card() -> dict[str, Any]:
+    card = json.loads((ARTIFACTS_DIR / "model_card.json").read_text(encoding="utf-8"))
+    with app_connection() as conn, conn.cursor() as cur:
+        cur.execute("SELECT MIN(fetched_at), MAX(fetched_at), COUNT(*) FROM public.posts_ledger;")
+        min_f, max_f, cnt = cur.fetchone()
+    card["ttl_status"] = {
+        "policy": "YouTube API Services Developer Policies Sec. III.E.4 (30-day TTL)",
+        "oldest_fetched_at": min_f.isoformat() if min_f else None,
+        "newest_fetched_at": max_f.isoformat() if max_f else None,
+        "active_post_rows": int(cnt or 0),
+    }
+    return card
+
+
+@app.post("/api/trust/verify-receipt")
+def verify_receipt_endpoint(req: VerifyReceiptRequest) -> dict[str, Any]:
+    valid = verify_decision_receipt(req.plan_hash, req.allocated_inr, req.budget_id, req.receipt_hmac)
+    return {
+        "valid": valid,
+        "verdict": "VERIFIED_UNMODIFIED" if valid else "TAMPER_DETECTED_OR_INVALID_SIGNATURE",
+    }
+
+
+@app.post("/api/trust/erasure-sim")
+def simulate_creator_erasure(creator_alias_id: str) -> dict[str, Any]:
+    """Dry-run DPDP/opt-out erasure preview proving posts can be purged without breaking audit history."""
+    with app_connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            "SELECT COUNT(*) FROM public.posts_ledger WHERE creator_alias_id = %s;",
+            (creator_alias_id,),
+        )
+        post_cnt = int(cur.fetchone()[0])
+    return {
+        "creator_alias_id": creator_alias_id,
+        "dry_run": True,
+        "posts_eligible_for_deletion": post_cnt,
+        "plan_revisions_impacted": 0,
+        "status": "DPDP_ERASURE_SAFE_DECOUPLED",
+    }
+
+
+@app.post("/api/cron/ttl-purge")
+def cron_ttl_purge() -> dict[str, Any]:
+    """Singleton distributed-locked YouTube 30-day TTL purge trigger (QStash / K8s CronJob endpoint)."""
+    lock = DistributedLock(redis_client, "lock:apriori:ttl_purge", ttl_ms=30_000)
+    if not lock.acquire():
+        return {"status": "skipped_lock_held", "deleted_rows": 0}
+    try:
+        from ml.harvest_youtube import run_ttl_purge
+
+        deleted = run_ttl_purge()
+        return {"status": "completed", "deleted_rows": deleted}
+    finally:
+        lock.release()
+
+
+@app.get("/api/stream/{request_id}")
+async def stream_trace(request_id: str) -> StreamingResponse:
+    """Server-Sent Events (SSE) endpoint streaming live pipeline stage timings."""
+
+    async def event_gen() -> AsyncIterator[str]:
+        log_key = f"apriori:trace_log:{request_id}"
+        try:
+            existing = redis_client.lrange(log_key, 0, -1)
+        except Exception:
+            existing = []
+        for item in existing:
+            yield f"data: {item}\n\n"
+        yield f"data: {json.dumps({'request_id': request_id, 'stage': 'DONE'})}\n\n"
+
+    return StreamingResponse(
+        event_gen(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )

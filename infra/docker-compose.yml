@@ -54,15 +54,118 @@ services:
       timeout: 3s
       retries: 10
 
-  # Enabled on Day 4 once backend/Dockerfile and API replicas are added:
+  # Enabled on Day 4 (full 7-container app profile behind Nginx :8080):
+  api_1:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: apriori-api-1
+    profiles: ["app"]
+    env_file:
+      - ../.env
+    environment:
+      DB_ADMIN_DSN: postgresql://apriori_admin:apriori_admin_dev@pgbouncer:6432/apriori
+      DB_APP_DSN: postgresql://apriori_app:apriori_app_dev@pgbouncer:6432/apriori
+      DB_ML_RO_DSN: postgresql://apriori_ml_ro:apriori_ml_ro_dev@pgbouncer:6432/apriori
+      REDIS_URL: redis://redis:6379/0
+      EMBEDDED_WORKER: "false"
+      WHATSAPP_SANDBOX_MODE: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pgbouncer:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ../ml/artifacts:/app/ml/artifacts:ro
+      - ../config:/app/config:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  api_2:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: apriori-api-2
+    profiles: ["app"]
+    env_file:
+      - ../.env
+    environment:
+      DB_ADMIN_DSN: postgresql://apriori_admin:apriori_admin_dev@pgbouncer:6432/apriori
+      DB_APP_DSN: postgresql://apriori_app:apriori_app_dev@pgbouncer:6432/apriori
+      DB_ML_RO_DSN: postgresql://apriori_ml_ro:apriori_ml_ro_dev@pgbouncer:6432/apriori
+      REDIS_URL: redis://redis:6379/0
+      EMBEDDED_WORKER: "false"
+      WHATSAPP_SANDBOX_MODE: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pgbouncer:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ../ml/artifacts:/app/ml/artifacts:ro
+      - ../config:/app/config:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  worker:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: apriori-worker
+    profiles: ["app"]
+    command: ["python", "-m", "backend.app.worker"]
+    env_file:
+      - ../.env
+    environment:
+      DB_ADMIN_DSN: postgresql://apriori_admin:apriori_admin_dev@pgbouncer:6432/apriori
+      DB_APP_DSN: postgresql://apriori_app:apriori_app_dev@pgbouncer:6432/apriori
+      DB_ML_RO_DSN: postgresql://apriori_ml_ro:apriori_ml_ro_dev@pgbouncer:6432/apriori
+      REDIS_URL: redis://redis:6379/0
+      WHATSAPP_SANDBOX_MODE: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pgbouncer:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ../ml/artifacts:/app/ml/artifacts:ro
+      - ../config:/app/config:ro
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import os, redis; assert redis.Redis.from_url(os.environ['REDIS_URL']).ping()\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
   nginx:
     image: nginx:alpine
     container_name: apriori-nginx
     profiles: ["app"]
+    depends_on:
+      api_1:
+        condition: service_healthy
+      api_2:
+        condition: service_healthy
     ports:
       - "8080:80"
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
 
 volumes:
   pgdata:

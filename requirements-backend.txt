@@ -1,0 +1,6 @@
+# Day 4 FastAPI Backend, Operations Research & Async Concurrency dependencies
+# Install inside existing .venv: pip install -r requirements-backend.txt
+fastapi>=0.115,<1
+uvicorn[standard]>=0.32,<1
+pydantic>=2.10,<3
+pytest-asyncio>=0.24,<1
