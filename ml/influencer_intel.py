@@ -28,6 +28,7 @@ from ml.conformal import (
     quantile_crossing_rate,
     rearrange_quantiles,
 )
+from ml.lab.duan_cvar import apply_duan_smearing, fit_duan_smearing_factors
 from ml.next_post_forecast import (
     build_hypothetical_campaign_rows,
     extract_treeshap_reason_codes,
@@ -282,6 +283,11 @@ def train_and_persist() -> dict[str, Any]:
         cqr_by_format.setdefault(fmt, cqr)
 
     cal_preds = predict_calibrated_views(models, cqr_by_format, cal_df, feature_cols, vertical_priors)
+    duan_factors = fit_duan_smearing_factors(
+        y_log_cal=cal_df["log_views"].to_numpy(dtype=float),
+        pred_log_q50_cal=np.log1p(np.maximum(cal_preds["views_q50"], 1.0)),
+        groups_cal=cal_fmts,
+    )
     crc = ConformalRiskController(target_risk=0.12).fit(
         y_true_views=cal_df["views"].to_numpy(dtype=float),
         pred_floor_views=cal_preds["views_q10"],
@@ -296,6 +302,7 @@ def train_and_persist() -> dict[str, Any]:
         "cqr_by_format": cqr_by_format,
         "cqr": cqr,
         "crc": crc,
+        "duan_smearing_factors_cal": duan_factors,
         "vertical_priors": vertical_priors,
     }
     raw_bytes = pickle.dumps(bundle)
@@ -317,6 +324,11 @@ def train_and_persist() -> dict[str, Any]:
         scored_from = "hypothetical_campaign_post"
 
     scored = predict_calibrated_views(models, cqr_by_format, hypo_df, feature_cols, vertical_priors)
+    duan_expected = apply_duan_smearing(
+        np.log1p(np.maximum(scored["views_q50"], 1.0)),
+        duan_factors,
+        hypo_df["format_type"].to_numpy(),
+    )
     reason_codes_list = extract_treeshap_reason_codes(models["q50"], hypo_df, feature_cols, top_k=3)
 
     creator_scores: list[dict[str, Any]] = []
@@ -332,6 +344,7 @@ def train_and_persist() -> dict[str, Any]:
             "pred_views_q10": round(float(scored["views_q10"][i]), 1),
             "pred_views_q50": round(pred_mid, 1),
             "pred_views_q90": round(float(scored["views_q90"][i]), 1),
+            "pred_views_duan_mean": round(float(duan_expected[i]), 1),
             "crc_safe_floor_views": round(float(scored["views_q10"][i] * crc.eta), 1),
             "lift_vs_usual_pct": round(lift_pct, 2),
             "log_lift_q50": round(float(scored["log_lift_q50"][i]), 4),
@@ -343,6 +356,7 @@ def train_and_persist() -> dict[str, Any]:
             "organic_niche_mentions_180d": int(row["organic_niche_mentions_180d"]),
             "is_rising_creator": bool(row["is_rising_creator"]),
             "reason_codes": reason_codes_list[i],
+            "shap_drivers": reason_codes_list[i],
             "scored_from": scored_from,
         })
 
@@ -359,6 +373,7 @@ def train_and_persist() -> dict[str, Any]:
         "cqr_q_hat_long": round(cqr_by_format["long"].q_hat, 5),
         "cqr_const_half_width_short": round(cqr_by_format["short"].const_half_width, 5),
         "cqr_const_half_width_long": round(cqr_by_format["long"].const_half_width, 5),
+        "duan_smearing_factors_cal": duan_factors,
         "crc_eta": crc.eta,
         "crc_calibrated_risk_bound": crc.calibrated_empirical_risk,
         "cal_quantile_crossing_rate": quantile_crossing_rate(
