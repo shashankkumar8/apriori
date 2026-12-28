@@ -140,12 +140,15 @@ def build_report(artifacts_dir: Path, out_pdf: Path) -> int:
     card_path = artifacts_dir / "model_card.json"
     _ = card_path
     manifest_path = artifacts_dir / "model_manifest.json"
+    lab_path = ROOT / "frontend" / "public" / "lab_results.json"
 
     if not eval_path.exists():
         raise FileNotFoundError(f"Missing {eval_path}. Run `python -m ml.eval_four_checks` first.")
 
     ev = json.loads(eval_path.read_text(encoding="utf-8"))
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    lab = json.loads(lab_path.read_text(encoding="utf-8")) if lab_path.exists() else {}
+    lab_is_live = "youtube_api_v3" in str(lab.get("data", {}).get("source", ""))
 
     corpus = ev.get("corpus", {})
     c1 = ev.get("check_1_temporal_split", {})
@@ -477,6 +480,19 @@ def build_report(artifacts_dir: Path, out_pdf: Path) -> int:
     story.append(_styled_table(c4_rows, [usable_w * 0.20, usable_w * 0.16, usable_w * 0.15, usable_w * 0.25, usable_w * 0.24]))
     story.append(Spacer(1, 5))
 
+    if lab_is_live:
+        pf = lab.get("portfolio", {})
+        trv = pf.get("total_real_views", {})
+        dfac = pf.get("duan_smearing_factors_cal", {})
+        story.append(Paragraph(
+            f"<b>Duan (1983) Retransformation Smearing + CVaR ({pf.get('windows', 0)} fortnights, cal-fit factors "
+            f"short={dfac.get('short', 'N/A')}x, long={dfac.get('long', 'N/A')}x):</b> "
+            f"CVaR+Duan={_fmt_int(trv.get('cvar_duan'))} | Mean+Duan={_fmt_int(trv.get('mean_only_duan'))} | "
+            f"CVaR(median)={_fmt_int(trv.get('cvar_median'))} | Recent-5 Avg={_fmt_int(trv.get('recent_average'))} | "
+            f"Biggest={_fmt_int(trv.get('biggest_creators'))}.",
+            ParagraphStyle("LabDuanNote", parent=s_body, fontSize=7.8, leading=10.5, spaceAfter=4),
+        ))
+
     story.append(Paragraph("12. Production Systems Verification & Resilience Summary", s_h2))
     story.append(
         Paragraph(
@@ -522,7 +538,9 @@ def build_report(artifacts_dir: Path, out_pdf: Path) -> int:
         "[4] Elmachtoub, A. N., & Grigas, P. (2022). Smart 'Predict, then Optimize'. Management Science, 68(1), 9-26.",
         "[5] Gibbs, I., & Candes, E. (2021). Adaptive Conformal Inference Under Distribution Shift. NeurIPS 2021. arXiv:2106.00170.",
         "[6] Zouzou, Y., & Varol, O. (2023). Unsupervised Detection of Coordinated Fake-Follower Campaigns on Social Media. arXiv:2310.20407.",
-        "[7] YouTube API Services Developer Policies (Sec. III.E.4); ASCI Influencer Advertising Guidelines; Income-tax Act, 2025 (Sec. 393(1)); Promotion & Regulation of Online Gaming Act, 2025 (Sec. 6).",
+        "[7] Duan, N. (1983). Smearing Estimate: A Nonparametric Retransformation Method. JASA, 78(383), 605-610.",
+        "[8] Rockafellar, R. T., & Uryasev, S. (2000). Optimization of Conditional Value-at-Risk. Journal of Risk, 2, 21-41.",
+        "[9] YouTube API Services Developer Policies (Sec. III.E.4); ASCI Influencer Advertising Guidelines; Income-tax Act, 2025 (Sec. 393(1)); Promotion & Regulation of Online Gaming Act, 2025 (Sec. 6).",
     ]
     for r in refs:
         story.append(Paragraph(r, ParagraphStyle("Ref", parent=s_body, fontSize=7.8, leading=10.5, spaceAfter=2.2)))
