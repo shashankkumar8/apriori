@@ -1,0 +1,279 @@
+import React, { useState } from "react";
+import { Bars, ForecastChart, useLab } from "../components/LabCharts";
+
+const PORTFOLIO_LABELS: Record<string, string> = {
+  cvar_duan: "CVaR MILP + Duan (1983) smearing",
+  mean_only_duan: "Mean-only MILP + Duan smearing",
+  cvar_median: "CVaR MILP (median only, uncorrected)",
+  recent_average: "Buy by recent 5-post average",
+  biggest_creators: "Greedy biggest creators (subscribers)",
+};
+
+const PORTFOLIO_ORDER = [
+  "cvar_duan",
+  "mean_only_duan",
+  "cvar_median",
+  "recent_average",
+  "biggest_creators",
+];
+
+export const LabPage: React.FC<{ onNavigate: (p: string) => void }> = ({ onNavigate }) => {
+  const { lab, failed } = useLab();
+  const [who, setWho] = useState(0);
+  const [reveal, setReveal] = useState(false);
+
+  if (failed) {
+    return (
+      <main className="lab">
+        <p className="card">
+          Evidence file missing. Run <code>python -m ml.lab.eval_live_corpus</code> to generate{" "}
+          <code>frontend/public/lab_results.json</code> from the live 2026 Postgres corpus.
+        </p>
+      </main>
+    );
+  }
+  if (!lab) {
+    return (
+      <main className="lab">
+        <p className="mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>
+          Loading real 2026 evaluation evidence…
+        </p>
+      </main>
+    );
+  }
+
+  const ex = lab.examples[who] || lab.examples[0];
+  const g = lab.gain_vs_best_simple;
+  const duanFactors = lab.portfolio.duan_smearing_factors_cal || {};
+  const portfolioKeys = PORTFOLIO_ORDER.filter((k) => k in lab.portfolio.total_real_views);
+  const bestPortfolioKey = portfolioKeys.reduce(
+    (best, k) => (lab.portfolio.total_real_views[k] > lab.portfolio.total_real_views[best] ? k : best),
+    portfolioKeys[0]
+  );
+  const hits = ex ? ex.posts.filter((p) => p.actual >= p.low && p.actual <= p.high).length : 0;
+
+  return (
+    <div className="lab-shell">
+      <main className="lab">
+        <div className="lab-header">
+          <div>
+            <div className="section-label">Unified Real-Corpus Evidence Lab</div>
+            <h1>Tested on unseen 2026 YouTube uploads</h1>
+            <p className="lab-lead">
+              {lab.data.videos.toLocaleString("en-IN")} real public posts across{" "}
+              {lab.data.creators.toLocaleString("en-IN")} anonymized creators ({lab.data.source}).
+              Trained chronologically through {lab.data.train_until || "train split"}, graded strictly on{" "}
+              {lab.data.test.toLocaleString("en-IN")} later unseen posts from {lab.data.test_from || "test split"}.{" "}
+              {lab.data.caveat}
+            </p>
+          </div>
+          <div className="lab-nav-actions">
+            <button className="btn" onClick={() => onNavigate("/")}>Home</button>
+            <button className="btn" onClick={() => onNavigate("/trust")}>Trust Center</button>
+            <button className="btn btn-primary" onClick={() => onNavigate("/plan")}>Open Planner</button>
+          </div>
+        </div>
+
+        <section className="lab-kpis">
+          <div className="card">
+            <div className="section-label">Train / Cal / Test</div>
+            <div className="lab-kpi-val">
+              {lab.data.train.toLocaleString("en-IN")} / {lab.data.cal.toLocaleString("en-IN")} /{" "}
+              {lab.data.test.toLocaleString("en-IN")}
+            </div>
+            <div className="lab-kpi-sub">14-day maturation embargo enforced</div>
+          </div>
+          <div className="card">
+            <div className="section-label">Best Model (Selected on Cal)</div>
+            <div className="lab-kpi-val" style={{ fontSize: 17 }}>{lab.chosen_model}</div>
+            <div className="lab-kpi-sub">
+              {g.pct >= 0 ? "+" : ""}
+              {g.pct.toFixed(2)}% vs {g.baseline} (95% CI [{g.ci95[0]}, {g.ci95[1]}])
+            </div>
+          </div>
+          <div className="card">
+            <div className="section-label">Duan (1983) Smearing (Cal Only)</div>
+            <div className="lab-kpi-val" style={{ fontSize: 17 }}>
+              {Object.entries(duanFactors)
+                .map(([k, v]) => `${k === "__global__" ? "global" : k}: ${v.toFixed(2)}x`)
+                .join(" · ") || "—"}
+            </div>
+            <div className="lab-kpi-sub">Retransforms log-median to expected linear views</div>
+          </div>
+        </section>
+
+        {ex && (
+          <section className="card lab-section">
+            <div className="section-label">Section 1 · Forecast, Then Reality</div>
+            <h2>Per-creator 80% range vs. actual unseen views</h2>
+            <div className="pick">
+              {lab.examples.map((e, i) => (
+                <button
+                  key={e.creator}
+                  className={`btn btn-sm ${i === who ? "btn-primary" : ""}`}
+                  aria-pressed={i === who}
+                  onClick={() => {
+                    setWho(i);
+                    setReveal(false);
+                  }}
+                >
+                  {e.creator}
+                </button>
+              ))}
+              <button className="btn btn-sm btn-ok" onClick={() => setReveal(!reveal)}>
+                {reveal ? "Hide real views" : "Reveal real views"}
+              </button>
+            </div>
+            <ForecastChart posts={ex.posts} reveal={reveal} />
+            <p className="lab-note">
+              Vertical bars show the calibrated 80% interval, dark ticks mark the median estimate, and dots mark real
+              unseen views.
+              {reveal && (
+                <strong>
+                  {" "}
+                  {hits} of {ex.posts.length} posts landed inside the 80% range.
+                </strong>
+              )}
+            </p>
+          </section>
+        )}
+
+        <section className="card lab-section">
+          <div className="section-label">Section 2 · Model Ablation & Rolling Origin</div>
+          <h2>Does learning beat simple trailing baselines?</h2>
+          <p className="lab-note">
+            Log-MAE on unseen test uploads (lower is better). The calibration-selected model is{" "}
+            <strong>
+              {g.pct >= 0 ? `${g.pct.toFixed(2)}% better` : `${Math.abs(g.pct).toFixed(2)}% behind`}
+            </strong>{" "}
+            than the strongest simple rule ({g.baseline}), creator-clustered 95% CI [{g.ci95[0]}, {g.ci95[1]}].
+          </p>
+          <Bars
+            format={(v) => v.toFixed(4)}
+            rows={lab.ablation.map((a) => ({
+              label: a.model,
+              value: a.log_mae,
+              mark: a.model === lab.chosen_model,
+              tone: a.model === lab.chosen_model ? "ok" : "default",
+            }))}
+          />
+          {lab.rolling_origin.length > 0 && (
+            <div className="ledger-wrap" style={{ marginTop: 16 }}>
+              <table className="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Test window from</th>
+                    <th className="num-right">Posts (n)</th>
+                    <th className="num-right">Model Log-MAE</th>
+                    <th className="num-right">Recent 5 Median</th>
+                    <th className="num-right">Recent 5 Mean</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {lab.rolling_origin.map((f) => (
+                    <tr key={f.test_from}>
+                      <td className="mono">{f.test_from}</td>
+                      <td className="num-right mono">{f.n.toLocaleString("en-IN")}</td>
+                      <td className="num-right mono"><strong>{f.model.toFixed(4)}</strong></td>
+                      <td className="num-right mono">{f.recent_median.toFixed(4)}</td>
+                      <td className="num-right mono">{f.recent_average.toFixed(4)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        <section className="card lab-section">
+          <div className="section-label">Section 3 · Conformal Calibration Trio</div>
+          <h2>Is an 80% prediction interval really 80%?</h2>
+          <Bars
+            format={(v) => `${(v * 100).toFixed(1)}%`}
+            rows={Object.entries(lab.calibration).map(([label, c]) => ({
+              label: `${label} (median width ${c.median_width_ratio}x)`,
+              value: c.coverage,
+              tone: Math.abs(c.coverage - 0.8) <= 0.03 ? "ok" : "warn",
+            }))}
+          />
+          <p className="lab-note">
+            Target coverage is 80.0%. Delayed Adaptive Conformal (Gibbs & Candès 2021) updates its miscoverage rate
+            only after each post clears the 14-day maturation embargo.
+          </p>
+        </section>
+
+        <section className="card lab-section">
+          <div className="section-label">Section 4 · Portfolio Optimization & Duan (1983) Retransformation</div>
+          <h2>Total realized views across {lab.portfolio.windows} fortnights</h2>
+          <p className="lab-note">
+            Exponentiating a log-median underestimates expected linear views due to Jensen’s inequality on right-skewed
+            video distributions. Duan (1983) non-parametric smearing estimates the multiplicative mean correction{" "}
+            <strong>strictly on the calibration split</strong> before running Rockafellar–Uryasev CVaR optimization.
+            Highest realized strategy on unseen test fortnights:{" "}
+            <strong>{PORTFOLIO_LABELS[bestPortfolioKey] || bestPortfolioKey}</strong>.
+          </p>
+          <Bars
+            format={(v) => `${(v / 1e6).toFixed(2)}M`}
+            rows={portfolioKeys.map((k) => ({
+              label: PORTFOLIO_LABELS[k] || k,
+              value: lab.portfolio.total_real_views[k],
+              mark: k === "cvar_duan" || k === bestPortfolioKey,
+              tone: k === bestPortfolioKey ? "ok" : k === "cvar_median" ? "warn" : "default",
+            }))}
+          />
+          {lab.portfolio.worst_window_views && (
+            <div className="ledger-wrap" style={{ marginTop: 14 }}>
+              <table className="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Portfolio strategy</th>
+                    <th className="num-right">Total real views</th>
+                    <th className="num-right">Worst fortnight views</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {portfolioKeys.map((k) => (
+                    <tr key={k}>
+                      <td>{PORTFOLIO_LABELS[k] || k}</td>
+                      <td className="num-right mono">
+                        {lab.portfolio.total_real_views[k].toLocaleString("en-IN")}
+                      </td>
+                      <td className="num-right mono">
+                        {(lab.portfolio.worst_window_views?.[k] ?? 0).toLocaleString("en-IN")}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        <section className="card lab-section lab-fail">
+          <div className="section-label" style={{ color: "var(--accent-warn)" }}>
+            Section 5 · Where It Fails (Honest Reporting)
+          </div>
+          <h2>Empirical-Bayes pilot-post update curve & limitations</h2>
+          <p className="lab-note">
+            Testing whether correcting a creator’s forecast using their first <em>k</em> pilot uploads improves
+            accuracy on later uploads (shrinkage <em>k</em>={lab.pilot.shrinkage_k ?? "—"} across{" "}
+            {lab.pilot.creators ?? "—"} creators). Lower Log-MAE is better:
+          </p>
+          <Bars
+            format={(v) => v.toFixed(4)}
+            rows={lab.pilot.curve.map((c) => ({
+              label: `${c.pilots} pilot post${c.pilots === 1 ? "" : "s"}`,
+              value: c.log_mae,
+              tone: c.pilots === 0 ? "ok" : "default",
+            }))}
+          />
+          <p className="lab-note" style={{ marginTop: 12 }}>
+            Known limitations: Creator fees are simulated from follower/view pricing curves until agency quotes are
+            entered; sudden viral breakouts and platform algorithm shifts cannot be predicted solely from prior upload
+            history.
+          </p>
+        </section>
+      </main>
+    </div>
+  );
+};

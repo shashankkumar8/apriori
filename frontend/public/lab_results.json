@@ -1,0 +1,891 @@
+{
+  "data": {
+    "source": "Public YouTube Creator Corpus 2026 (youtube_api_v3)",
+    "videos": 26557,
+    "eligible": 25261,
+    "creators": 178,
+    "train": 10032,
+    "cal": 3469,
+    "test": 11760,
+    "train_until": "2026-08-01",
+    "test_from": "2026-10-01",
+    "caveat": "Real 2026 anonymized public YouTube channels (ordinary + viral uploads, Shorts & Long). Creator fees are simulated."
+  },
+  "chosen_model": "LightGBM, + context",
+  "ablation": [
+    {
+      "model": "Creator's recent average",
+      "log_mae": 1.4861,
+      "within_2x": 0.3253
+    },
+    {
+      "model": "Creator's recent median",
+      "log_mae": 1.3612,
+      "within_2x": 0.3707
+    },
+    {
+      "model": "All-history format median",
+      "log_mae": 1.3284,
+      "within_2x": 0.3835
+    },
+    {
+      "model": "Ridge regression",
+      "log_mae": 1.3008,
+      "within_2x": 0.3746
+    },
+    {
+      "model": "LightGBM, history only",
+      "log_mae": 1.291,
+      "within_2x": 0.3839
+    },
+    {
+      "model": "LightGBM, + context",
+      "log_mae": 1.3121,
+      "within_2x": 0.3794
+    },
+    {
+      "model": "LightGBM, + title and text",
+      "log_mae": 1.3005,
+      "within_2x": 0.382
+    }
+  ],
+  "gain_vs_best_simple": {
+    "baseline": "All-history format median",
+    "pct": 1.23,
+    "ci95": [
+      -0.0128,
+      0.0486
+    ]
+  },
+  "calibration": {
+    "Raw quantile model": {
+      "coverage": 0.7101,
+      "median_width_ratio": 16.78,
+      "weekly": [
+        {
+          "week": "28 Sep",
+          "coverage": 0.72
+        },
+        {
+          "week": "05 Oct",
+          "coverage": 0.749
+        },
+        {
+          "week": "12 Oct",
+          "coverage": 0.756
+        },
+        {
+          "week": "19 Oct",
+          "coverage": 0.758
+        },
+        {
+          "week": "26 Oct",
+          "coverage": 0.765
+        },
+        {
+          "week": "02 Nov",
+          "coverage": 0.731
+        },
+        {
+          "week": "09 Nov",
+          "coverage": 0.698
+        },
+        {
+          "week": "16 Nov",
+          "coverage": 0.729
+        },
+        {
+          "week": "23 Nov",
+          "coverage": 0.743
+        },
+        {
+          "week": "30 Nov",
+          "coverage": 0.692
+        },
+        {
+          "week": "07 Dec",
+          "coverage": 0.678
+        },
+        {
+          "week": "14 Dec",
+          "coverage": 0.696
+        },
+        {
+          "week": "21 Dec",
+          "coverage": 0.6
+        }
+      ]
+    },
+    "Format-stratified Split CQR": {
+      "coverage": 0.7537,
+      "median_width_ratio": 21.76,
+      "weekly": [
+        {
+          "week": "28 Sep",
+          "coverage": 0.768
+        },
+        {
+          "week": "05 Oct",
+          "coverage": 0.782
+        },
+        {
+          "week": "12 Oct",
+          "coverage": 0.803
+        },
+        {
+          "week": "19 Oct",
+          "coverage": 0.803
+        },
+        {
+          "week": "26 Oct",
+          "coverage": 0.817
+        },
+        {
+          "week": "02 Nov",
+          "coverage": 0.776
+        },
+        {
+          "week": "09 Nov",
+          "coverage": 0.743
+        },
+        {
+          "week": "16 Nov",
+          "coverage": 0.767
+        },
+        {
+          "week": "23 Nov",
+          "coverage": 0.781
+        },
+        {
+          "week": "30 Nov",
+          "coverage": 0.735
+        },
+        {
+          "week": "07 Dec",
+          "coverage": 0.724
+        },
+        {
+          "week": "14 Dec",
+          "coverage": 0.741
+        },
+        {
+          "week": "21 Dec",
+          "coverage": 0.644
+        }
+      ]
+    },
+    "Delayed Adaptive Conformal": {
+      "coverage": 0.7401,
+      "median_width_ratio": 99.74,
+      "weekly": [
+        {
+          "week": "28 Sep",
+          "coverage": 0.768
+        },
+        {
+          "week": "05 Oct",
+          "coverage": 0.782
+        },
+        {
+          "week": "12 Oct",
+          "coverage": 0.878
+        },
+        {
+          "week": "19 Oct",
+          "coverage": 0.906
+        },
+        {
+          "week": "26 Oct",
+          "coverage": 0.656
+        },
+        {
+          "week": "02 Nov",
+          "coverage": 0.489
+        },
+        {
+          "week": "09 Nov",
+          "coverage": 0.762
+        },
+        {
+          "week": "16 Nov",
+          "coverage": 0.968
+        },
+        {
+          "week": "23 Nov",
+          "coverage": 0.692
+        },
+        {
+          "week": "30 Nov",
+          "coverage": 0.462
+        },
+        {
+          "week": "07 Dec",
+          "coverage": 0.737
+        },
+        {
+          "week": "14 Dec",
+          "coverage": 0.963
+        },
+        {
+          "week": "21 Dec",
+          "coverage": 0.652
+        }
+      ]
+    }
+  },
+  "rolling_origin": [
+    {
+      "test_from": "2026-06-01",
+      "n": 3928,
+      "model": 0.8387,
+      "recent_median": 0.8801,
+      "recent_average": 1.0007
+    },
+    {
+      "test_from": "2026-08-01",
+      "n": 3548,
+      "model": 0.8494,
+      "recent_median": 0.8918,
+      "recent_average": 0.9781
+    },
+    {
+      "test_from": "2026-10-01",
+      "n": 7108,
+      "model": 1.109,
+      "recent_median": 1.1968,
+      "recent_average": 1.3201
+    }
+  ],
+  "portfolio": {
+    "windows": 7,
+    "budget_inr_simulated": 1000000,
+    "duan_smearing_factors_cal": {
+      "__global__": 2.1554,
+      "long": 2.2402,
+      "short": 2.0638
+    },
+    "total_real_views": {
+      "cvar_duan": 9493308,
+      "mean_only_duan": 9545399,
+      "cvar_median": 9505525,
+      "recent_average": 5944439,
+      "biggest_creators": 1635950
+    },
+    "worst_window_views": {
+      "cvar_duan": 595713,
+      "mean_only_duan": 597514,
+      "cvar_median": 597514,
+      "recent_average": 583388,
+      "biggest_creators": 88604
+    },
+    "per_window": {
+      "cvar_duan": [
+        2871475,
+        1375785,
+        1242241,
+        1696307,
+        956953,
+        754834,
+        595713
+      ],
+      "mean_only_duan": [
+        2871475,
+        1388020,
+        1242241,
+        1735870,
+        956670,
+        753609,
+        597514
+      ],
+      "cvar_median": [
+        2870929,
+        1388020,
+        1242241,
+        1696307,
+        955680,
+        754834,
+        597514
+      ],
+      "recent_average": [
+        1041202,
+        994577,
+        779512,
+        1241504,
+        593009,
+        711247,
+        583388
+      ],
+      "biggest_creators": [
+        209806,
+        175442,
+        535853,
+        371451,
+        127143,
+        127651,
+        88604
+      ]
+    }
+  },
+  "pilot": {
+    "creators": 159,
+    "shrinkage_k": 4.13,
+    "curve": [
+      {
+        "pilots": 0,
+        "log_mae": 1.3315
+      },
+      {
+        "pilots": 1,
+        "log_mae": 1.2646
+      },
+      {
+        "pilots": 2,
+        "log_mae": 1.1983
+      },
+      {
+        "pilots": 3,
+        "log_mae": 1.1563
+      },
+      {
+        "pilots": 4,
+        "log_mae": 1.1171
+      }
+    ]
+  },
+  "examples": [
+    {
+      "creator": "CR-001",
+      "posts": [
+        {
+          "date": "02 Oct",
+          "low": 7339,
+          "mid": 16048,
+          "high": 59177,
+          "actual": 14104
+        },
+        {
+          "date": "02 Oct",
+          "low": 7956,
+          "mid": 19273,
+          "high": 94624,
+          "actual": 10576
+        },
+        {
+          "date": "06 Oct",
+          "low": 6532,
+          "mid": 17625,
+          "high": 74648,
+          "actual": 21151
+        },
+        {
+          "date": "06 Oct",
+          "low": 7871,
+          "mid": 18951,
+          "high": 94624,
+          "actual": 17457
+        },
+        {
+          "date": "08 Oct",
+          "low": 6286,
+          "mid": 16925,
+          "high": 73759,
+          "actual": 63917
+        },
+        {
+          "date": "08 Oct",
+          "low": 7944,
+          "mid": 19273,
+          "high": 104536,
+          "actual": 11533
+        },
+        {
+          "date": "08 Oct",
+          "low": 7832,
+          "mid": 18557,
+          "high": 94624,
+          "actual": 14924
+        },
+        {
+          "date": "09 Oct",
+          "low": 7339,
+          "mid": 15998,
+          "high": 59177,
+          "actual": 26990
+        },
+        {
+          "date": "09 Oct",
+          "low": 7339,
+          "mid": 16032,
+          "high": 60234,
+          "actual": 6513
+        },
+        {
+          "date": "11 Oct",
+          "low": 7514,
+          "mid": 16194,
+          "high": 59900,
+          "actual": 13875
+        },
+        {
+          "date": "12 Oct",
+          "low": 7249,
+          "mid": 15865,
+          "high": 59832,
+          "actual": 16904
+        },
+        {
+          "date": "12 Oct",
+          "low": 7944,
+          "mid": 19273,
+          "high": 104536,
+          "actual": 30559
+        }
+      ]
+    },
+    {
+      "creator": "CR-002",
+      "posts": [
+        {
+          "date": "04 Oct",
+          "low": 21512,
+          "mid": 47761,
+          "high": 250433,
+          "actual": 40443
+        },
+        {
+          "date": "05 Oct",
+          "low": 4671,
+          "mid": 26674,
+          "high": 172915,
+          "actual": 58897
+        },
+        {
+          "date": "07 Oct",
+          "low": 21333,
+          "mid": 44705,
+          "high": 242596,
+          "actual": 35520
+        },
+        {
+          "date": "09 Oct",
+          "low": 6585,
+          "mid": 27925,
+          "high": 166634,
+          "actual": 77002
+        },
+        {
+          "date": "10 Oct",
+          "low": 4671,
+          "mid": 26674,
+          "high": 172915,
+          "actual": 60878
+        },
+        {
+          "date": "12 Oct",
+          "low": 21930,
+          "mid": 50491,
+          "high": 229336,
+          "actual": 31518
+        },
+        {
+          "date": "13 Oct",
+          "low": 6588,
+          "mid": 28308,
+          "high": 165023,
+          "actual": 32183
+        },
+        {
+          "date": "14 Oct",
+          "low": 21512,
+          "mid": 47761,
+          "high": 246412,
+          "actual": 27070
+        },
+        {
+          "date": "15 Oct",
+          "low": 21333,
+          "mid": 45029,
+          "high": 242596,
+          "actual": 46747
+        },
+        {
+          "date": "17 Oct",
+          "low": 5057,
+          "mid": 26674,
+          "high": 172915,
+          "actual": 16909
+        },
+        {
+          "date": "19 Oct",
+          "low": 21930,
+          "mid": 50491,
+          "high": 229336,
+          "actual": 47775
+        },
+        {
+          "date": "20 Oct",
+          "low": 6588,
+          "mid": 28631,
+          "high": 171464,
+          "actual": 240818
+        }
+      ]
+    },
+    {
+      "creator": "CR-003",
+      "posts": [
+        {
+          "date": "31 Oct",
+          "low": 8342,
+          "mid": 114688,
+          "high": 1096878,
+          "actual": 12077
+        },
+        {
+          "date": "31 Oct",
+          "low": 9001,
+          "mid": 132191,
+          "high": 1096420,
+          "actual": 11175
+        },
+        {
+          "date": "31 Oct",
+          "low": 5719,
+          "mid": 111443,
+          "high": 985021,
+          "actual": 5298
+        },
+        {
+          "date": "01 Nov",
+          "low": 9001,
+          "mid": 132191,
+          "high": 1098226,
+          "actual": 3928
+        },
+        {
+          "date": "01 Nov",
+          "low": 8870,
+          "mid": 133227,
+          "high": 1083383,
+          "actual": 4750
+        },
+        {
+          "date": "01 Nov",
+          "low": 9001,
+          "mid": 131978,
+          "high": 1098226,
+          "actual": 14282
+        },
+        {
+          "date": "01 Nov",
+          "low": 7254,
+          "mid": 112721,
+          "high": 985021,
+          "actual": 7873
+        },
+        {
+          "date": "02 Nov",
+          "low": 8342,
+          "mid": 114688,
+          "high": 1096878,
+          "actual": 16572
+        },
+        {
+          "date": "02 Nov",
+          "low": 8885,
+          "mid": 132630,
+          "high": 1105216,
+          "actual": 2559
+        },
+        {
+          "date": "02 Nov",
+          "low": 9001,
+          "mid": 127789,
+          "high": 1098226,
+          "actual": 10638
+        },
+        {
+          "date": "02 Nov",
+          "low": 4729,
+          "mid": 110511,
+          "high": 986426,
+          "actual": 3107
+        },
+        {
+          "date": "02 Nov",
+          "low": 9001,
+          "mid": 133227,
+          "high": 1094754,
+          "actual": 3060
+        }
+      ]
+    },
+    {
+      "creator": "CR-005",
+      "posts": [
+        {
+          "date": "01 Oct",
+          "low": 51600,
+          "mid": 167290,
+          "high": 750547,
+          "actual": 82843
+        },
+        {
+          "date": "02 Oct",
+          "low": 56163,
+          "mid": 177186,
+          "high": 748229,
+          "actual": 189554
+        },
+        {
+          "date": "02 Oct",
+          "low": 57102,
+          "mid": 179096,
+          "high": 779928,
+          "actual": 297122
+        },
+        {
+          "date": "02 Oct",
+          "low": 51600,
+          "mid": 175436,
+          "high": 756759,
+          "actual": 415395
+        },
+        {
+          "date": "03 Oct",
+          "low": 57102,
+          "mid": 178883,
+          "high": 790945,
+          "actual": 112896
+        },
+        {
+          "date": "04 Oct",
+          "low": 56163,
+          "mid": 177186,
+          "high": 748229,
+          "actual": 550872
+        },
+        {
+          "date": "04 Oct",
+          "low": 75850,
+          "mid": 233802,
+          "high": 1024769,
+          "actual": 152519
+        },
+        {
+          "date": "04 Oct",
+          "low": 57102,
+          "mid": 177584,
+          "high": 754888,
+          "actual": 433393
+        },
+        {
+          "date": "04 Oct",
+          "low": 57102,
+          "mid": 179096,
+          "high": 779928,
+          "actual": 482254
+        },
+        {
+          "date": "05 Oct",
+          "low": 55936,
+          "mid": 177176,
+          "high": 761363,
+          "actual": 213110
+        },
+        {
+          "date": "07 Oct",
+          "low": 55936,
+          "mid": 177176,
+          "high": 761363,
+          "actual": 676027
+        },
+        {
+          "date": "07 Oct",
+          "low": 68276,
+          "mid": 223048,
+          "high": 800324,
+          "actual": 647967
+        }
+      ]
+    },
+    {
+      "creator": "CR-006",
+      "posts": [
+        {
+          "date": "02 Oct",
+          "low": 44708,
+          "mid": 117285,
+          "high": 438387,
+          "actual": 156411
+        },
+        {
+          "date": "02 Oct",
+          "low": 27903,
+          "mid": 123707,
+          "high": 384192,
+          "actual": 64752
+        },
+        {
+          "date": "05 Oct",
+          "low": 43831,
+          "mid": 115570,
+          "high": 459953,
+          "actual": 68491
+        },
+        {
+          "date": "06 Oct",
+          "low": 29432,
+          "mid": 128782,
+          "high": 418699,
+          "actual": 110337
+        },
+        {
+          "date": "07 Oct",
+          "low": 43831,
+          "mid": 123999,
+          "high": 500391,
+          "actual": 182997
+        },
+        {
+          "date": "07 Oct",
+          "low": 27997,
+          "mid": 129057,
+          "high": 419293,
+          "actual": 175616
+        },
+        {
+          "date": "08 Oct",
+          "low": 43831,
+          "mid": 114649,
+          "high": 492887,
+          "actual": 150874
+        },
+        {
+          "date": "08 Oct",
+          "low": 28333,
+          "mid": 102771,
+          "high": 347659,
+          "actual": 51776
+        },
+        {
+          "date": "09 Oct",
+          "low": 43831,
+          "mid": 123999,
+          "high": 500391,
+          "actual": 66527
+        },
+        {
+          "date": "09 Oct",
+          "low": 27903,
+          "mid": 122972,
+          "high": 362703,
+          "actual": 54342
+        },
+        {
+          "date": "10 Oct",
+          "low": 27903,
+          "mid": 122972,
+          "high": 362703,
+          "actual": 17488
+        },
+        {
+          "date": "12 Oct",
+          "low": 32240,
+          "mid": 96545,
+          "high": 465407,
+          "actual": 39088
+        }
+      ]
+    },
+    {
+      "creator": "CR-007",
+      "posts": [
+        {
+          "date": "01 Oct",
+          "low": 3474,
+          "mid": 21830,
+          "high": 222102,
+          "actual": 38353
+        },
+        {
+          "date": "03 Oct",
+          "low": 3474,
+          "mid": 21830,
+          "high": 224503,
+          "actual": 28730
+        },
+        {
+          "date": "04 Oct",
+          "low": 3474,
+          "mid": 21830,
+          "high": 211834,
+          "actual": 13197
+        },
+        {
+          "date": "05 Oct",
+          "low": 3474,
+          "mid": 21830,
+          "high": 224503,
+          "actual": 6010
+        },
+        {
+          "date": "06 Oct",
+          "low": 3343,
+          "mid": 20586,
+          "high": 187846,
+          "actual": 27956
+        },
+        {
+          "date": "07 Oct",
+          "low": 3542,
+          "mid": 21347,
+          "high": 196680,
+          "actual": 11855
+        },
+        {
+          "date": "08 Oct",
+          "low": 3222,
+          "mid": 20586,
+          "high": 164574,
+          "actual": 5781
+        },
+        {
+          "date": "09 Oct",
+          "low": 3542,
+          "mid": 21347,
+          "high": 196680,
+          "actual": 10254
+        },
+        {
+          "date": "10 Oct",
+          "low": 46524,
+          "mid": 114028,
+          "high": 621992,
+          "actual": 1089
+        },
+        {
+          "date": "11 Oct",
+          "low": 47901,
+          "mid": 114009,
+          "high": 633028,
+          "actual": 2353
+        },
+        {
+          "date": "12 Oct",
+          "low": 3474,
+          "mid": 21830,
+          "high": 211834,
+          "actual": 128848
+        },
+        {
+          "date": "13 Oct",
+          "low": 3474,
+          "mid": 24001,
+          "high": 211834,
+          "actual": 109228
+        }
+      ]
+    }
+  ]
+}

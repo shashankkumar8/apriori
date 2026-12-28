@@ -78,6 +78,13 @@ export const TopBar: React.FC<TopBarProps> = ({
         )}
 
         <button
+          className="btn btn-ghost"
+          onClick={() => onNavigate("/lab")}
+        >
+          Evidence Lab
+        </button>
+
+        <button
           className={`btn btn-ghost ${route === "/trust" ? "mono" : ""}`}
           onClick={() => onNavigate(route === "/trust" ? "/plan" : "/trust")}
         >

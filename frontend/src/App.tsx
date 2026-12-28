@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { TopBar } from "./components/TopBar";
+import { LabPage } from "./pages/LabPage";
 import { LandingPage } from "./pages/LandingPage";
 import { LegalPage } from "./pages/LegalPages";
 import { TrustPage } from "./pages/TrustPage";
@@ -7,7 +8,7 @@ import { WorkspacePage } from "./pages/WorkspacePage";
 
 function getCurrentPath(): string {
   const p = window.location.pathname;
-  if (p === "/plan" || p === "/trust" || p === "/privacy" || p === "/terms") return p;
+  if (p === "/plan" || p === "/lab" || p === "/trust" || p === "/privacy" || p === "/terms") return p;
   return "/";
 }
 
@@ -43,7 +44,7 @@ export const App: React.FC = () => {
 
   return (
     <>
-      {route !== "/" && <TopBar
+      {route !== "/" && route !== "/lab" && <TopBar
         route={route}
         onNavigate={navigate}
         budgetInr={meta.budgetInr}
@@ -58,6 +59,8 @@ export const App: React.FC = () => {
 
       {route === "/" ? (
         <LandingPage onNavigate={navigate} />
+      ) : route === "/lab" ? (
+        <LabPage onNavigate={navigate} />
       ) : route === "/trust" ? (
         <TrustPage onNavigate={navigate} />
       ) : route === "/privacy" ? (

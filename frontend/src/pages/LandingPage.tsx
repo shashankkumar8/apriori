@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { ForecastChart, useLab } from "../components/LabCharts";
 
 const EXAMPLES = [
   ["Sunscreen", "We are launching a sunscreen for college students and we have ₹10 lakh."],
@@ -12,7 +13,16 @@ export const LandingPage: React.FC<{ onNavigate: (path: string) => void }> = ({ 
   const [brief, setBrief] = useState("");
   const [fee, setFee] = useState(120000);
   const [odd, setOdd] = useState(false);
+  const [reveal, setReveal] = useState(false);
+  const { lab } = useLab();
   const over = fee > CEILING;
+  const heroExample = lab?.examples?.[0]?.posts?.slice(0, 8) || [];
+  const heroHits = heroExample.filter((p) => p.actual >= p.low && p.actual <= p.high).length;
+  const calEntries = lab ? Object.entries(lab.calibration) : [];
+  const cqrEntry =
+    lab?.calibration["Format-stratified Split CQR"] ||
+    lab?.calibration["Raw quantile model"] ||
+    (calEntries[0] ? calEntries[0][1] : null);
 
   const start = (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -30,8 +40,9 @@ export const LandingPage: React.FC<{ onNavigate: (path: string) => void }> = ({ 
         <header className="lp-nav">
           <span className="lp-mark">Apriori</span>
           <nav>
-            <button onClick={() => onNavigate("/trust")}>How we test it</button>
-            <button onClick={() => start()}>Open the planner</button>
+            <button onClick={() => onNavigate("/lab")}>Evidence Lab</button>
+            <button onClick={() => onNavigate("/trust")}>Trust Center</button>
+            <button onClick={() => start()}>Open Planner</button>
           </nav>
         </header>
 
@@ -70,6 +81,58 @@ export const LandingPage: React.FC<{ onNavigate: (path: string) => void }> = ({ 
       </section>
 
       <main>
+        {lab && heroExample.length > 0 && (
+          <section className="lp-proof-band">
+            <div className="lp-proof-copy">
+              <div className="section-label">Live 2026 Evidence · {lab.data.videos.toLocaleString("en-IN")} Real Posts</div>
+              <h2>Forecast first. Then reveal real unseen views.</h2>
+              <p>
+                Graded on {lab.data.test.toLocaleString("en-IN")} later uploads from{" "}
+                {lab.data.creators.toLocaleString("en-IN")} anonymized Indian creators ({lab.data.source}).
+                Click below to drop the actual unseen views onto {lab.examples[0].creator}’s forecast intervals.
+              </p>
+              <div className="lp-numbers">
+                <div>
+                  <strong>{lab.data.test.toLocaleString("en-IN")}</strong>
+                  <span>unseen test uploads</span>
+                </div>
+                <div>
+                  <strong>
+                    {lab.gain_vs_best_simple.pct >= 0 ? "+" : ""}
+                    {lab.gain_vs_best_simple.pct.toFixed(1)}%
+                  </strong>
+                  <span>vs {lab.gain_vs_best_simple.baseline}</span>
+                </div>
+                {cqrEntry && (
+                  <div>
+                    <strong>{(cqrEntry.coverage * 100).toFixed(1)}%</strong>
+                    <span>empirical 80% coverage</span>
+                  </div>
+                )}
+              </div>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 18 }}>
+                <button type="button" className="lp-go" onClick={() => setReveal(!reveal)}>
+                  {reveal ? "Hide real views" : "Reveal real views"}
+                </button>
+                <button type="button" className="lp-toggle" onClick={() => onNavigate("/lab")}>
+                  See full Evidence Lab (incl. failures)
+                </button>
+              </div>
+              {reveal && (
+                <p className="mono" style={{ fontSize: 12, marginTop: 10, color: "var(--green)" }}>
+                  {heroHits} of {heroExample.length} unseen uploads landed inside the calibrated 80% range.
+                </p>
+              )}
+            </div>
+            <figure className="lp-proof-card">
+              <figcaption className="mono">
+                {lab.examples[0].creator} · {heroExample.length} chronological unseen test uploads
+              </figcaption>
+              <ForecastChart posts={heroExample} reveal={reveal} />
+            </figure>
+          </section>
+        )}
+
         <section className="lp-split">
           <h2>Watch the plan change its mind</h2>
           <p>Creator B’s topic is rising. Now suppose B’s engagement looks unusual.</p>
