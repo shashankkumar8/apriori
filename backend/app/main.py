@@ -18,6 +18,7 @@ from typing import Any
 from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, StreamingResponse
+from pydantic import BaseModel
 
 from backend.app.arbiter import build_allocation_bundle, solve_counterfactual, solve_milp_core
 from backend.app.brief import question_if_it_matters, understand_brief
@@ -46,12 +47,21 @@ from backend.app.db import (
     load_candidate_pool_batched,
     load_json_cached,
 )
+from backend.app.ledger import append_ledger_entry_in_tx, verify_ledger_chain
 from backend.app.llm_gateway import (
     CircuitBreaker,
     narrate_plan_with_firewall,
 )
 from backend.app.ops import cors_origins, install, ops_registry, webhook_allowed
 from backend.app.portfolio_sim import crc_eta, simulate_portfolio
+from backend.app.resilience import (
+    BulkheadRejectedError,
+    FeatureFlagStore,
+    adaptive_limiter,
+    approval_bulkhead,
+    llm_bulkhead,
+    milp_bulkhead,
+)
 from backend.app.saga import (
     check_idempotency,
     execute_approval_saga_step1,
@@ -76,6 +86,7 @@ from backend.app.worker import run_worker_cycle
 redis_client = get_redis_client()
 plan_cache = SingleFlightPlanCache(redis_client, ttl_sec=600)
 llm_breaker = CircuitBreaker(redis_client=redis_client)
+feature_flags = FeatureFlagStore(redis_client=redis_client)
 
 
 async def _embedded_worker_loop() -> None:
@@ -122,7 +133,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-install(app, redis_client, circuit_breaker=llm_breaker)
+install(app, redis_client, circuit_breaker=llm_breaker, feature_flags=feature_flags)
 
 
 def _compute_plan_diff(
@@ -171,7 +182,19 @@ def _generate_plan_sync(
     )
 
     t1 = time.perf_counter()
-    bundle = build_allocation_bundle(candidates, constraints)
+    try:
+        with milp_bulkhead.acquire():
+            ops_registry.inc_milp_inflight(1)
+            try:
+                bundle = build_allocation_bundle(candidates, constraints)
+            finally:
+                ops_registry.inc_milp_inflight(-1)
+    except BulkheadRejectedError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=str(exc),
+            headers={"Retry-After": "2"},
+        ) from exc
     alloc_dicts = [a.model_dump() for a in bundle["allocations"]]
     base_selected_ids = {a["creator_alias_id"] for a in alloc_dicts}
 
@@ -275,12 +298,31 @@ def _generate_plan_sync(
 
     t3 = time.perf_counter()
     budget_exhausted = not ops_registry.token_budget_available()
-    force_deg = constraints.sabotage.force_degraded_llm or budget_exhausted
-    narration = narrate_plan_with_firewall(
-        draft,
-        breaker=llm_breaker,
-        force_degraded=force_deg,
-    )
+    llm_flag_off = not feature_flags.is_enabled("llm_narration")
+    force_deg = constraints.sabotage.force_degraded_llm or budget_exhausted or llm_flag_off
+    if force_deg:
+        narration = narrate_plan_with_firewall(
+            draft,
+            breaker=llm_breaker,
+            force_degraded=True,
+        )
+        if llm_flag_off and not constraints.sabotage.force_degraded_llm:
+            narration["fallback_reason"] = "feature_flag_llm_narration_disabled"
+    else:
+        try:
+            with llm_bulkhead.acquire():
+                narration = narrate_plan_with_firewall(
+                    draft,
+                    breaker=llm_breaker,
+                    force_degraded=False,
+                )
+        except BulkheadRejectedError:
+            narration = narrate_plan_with_firewall(
+                draft,
+                breaker=llm_breaker,
+                force_degraded=True,
+            )
+            narration["fallback_reason"] = "llm_bulkhead_saturated"
     if narration.get("model_id"):
         est_tokens = max(120, len(narration["text"]) // 3 + 220)
         ops_registry.record_finops(used_llm=True, estimated_tokens=est_tokens)
@@ -520,6 +562,12 @@ def approve_plan(
     req: ApproveRequest,
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
 ) -> dict[str, Any]:
+    if not feature_flags.is_enabled("approvals_enabled"):
+        raise HTTPException(
+            status_code=503,
+            detail="Approvals temporarily paused by runtime kill switch.",
+            headers={"Retry-After": "10"},
+        )
     if not webhook_allowed(req.webhook_url):
         ops_registry.record_ssrf_blocked()
         raise HTTPException(
@@ -531,14 +579,47 @@ def approve_plan(
     if cached_idem:
         return cached_idem["response_json"]
 
-    res = execute_approval_saga_step1(
-        plan_id=req.plan_id,
-        expected_version=req.expected_version,
-        budget_id=req.budget_id,
-        approver_role=req.approver_role,
-        webhook_url=req.webhook_url,
-        whatsapp_recipient=req.whatsapp_recipient,
-    )
+    try:
+        with approval_bulkhead.acquire():
+            if os.getenv("DEMO_MODE", "false").lower() == "true" and req.budget_id == "BUDGET-DEMO-10L":
+                with app_connection() as conn, conn.cursor() as cur:
+                    cur.execute(
+                        "SELECT total_inr, remaining_inr FROM public.campaign_budgets WHERE id = %s FOR UPDATE;",
+                        (req.budget_id,),
+                    )
+                    b_row = cur.fetchone()
+                    if b_row:
+                        total_inr, rem_inr = int(b_row[0]), int(b_row[1])
+                        delta = total_inr - rem_inr
+                        if delta > 0:
+                            cur.execute(
+                                "UPDATE public.campaign_budgets SET remaining_inr = %s, updated_at = now() WHERE id = %s;",
+                                (total_inr, req.budget_id),
+                            )
+                            append_ledger_entry_in_tx(
+                                cur,
+                                req.budget_id,
+                                "CREDIT_DEMO_RESET",
+                                delta,
+                                total_inr,
+                                plan_id=req.plan_id,
+                                idempotency_key=f"demo-reset:{req.plan_id}:{uuid.uuid4().hex[:8]}",
+                            )
+                        conn.commit()
+            res = execute_approval_saga_step1(
+                plan_id=req.plan_id,
+                expected_version=req.expected_version,
+                budget_id=req.budget_id,
+                approver_role=req.approver_role,
+                webhook_url=req.webhook_url,
+                whatsapp_recipient=req.whatsapp_recipient,
+            )
+    except BulkheadRejectedError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=str(exc),
+            headers={"Retry-After": "2"},
+        ) from exc
     store_idempotency(idempotency_key, req_hash, 200, res)
     return res
 
@@ -679,6 +760,75 @@ def save_brand_memory(item: BrandMemoryCreate) -> dict[str, Any]:
 @app.get("/api/eval-report")
 def get_eval_report() -> dict[str, Any]:
     return load_json_cached(ARTIFACTS_DIR / "eval_report.json")
+
+
+@app.get("/api/admin/flags")
+def get_admin_flags() -> dict[str, bool]:
+    return feature_flags.all_flags()
+
+
+class FlagUpdateRequest(BaseModel):
+    flag: str
+    enabled: bool
+
+
+@app.post("/api/admin/flags")
+def set_admin_flag(payload: FlagUpdateRequest) -> dict[str, bool]:
+    try:
+        return feature_flags.set_flag(payload.flag, payload.enabled)
+    except KeyError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/admin/resilience")
+def get_admin_resilience() -> dict[str, Any]:
+    return {
+        "adaptive_limiter": adaptive_limiter.snapshot(),
+        "bulkheads": {
+            "milp_cpu": milp_bulkhead.snapshot(),
+            "approval_cp": approval_bulkhead.snapshot(),
+            "llm_io": llm_bulkhead.snapshot(),
+        },
+        "flags": feature_flags.all_flags(),
+    }
+
+
+@app.get("/api/trust/ledger-audit/{budget_id}")
+def get_ledger_audit(budget_id: str) -> dict[str, Any]:
+    with app_connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            "SELECT remaining_inr FROM public.campaign_budgets WHERE id = %s;",
+            (budget_id,),
+        )
+        b_row = cur.fetchone()
+        if not b_row:
+            raise HTTPException(status_code=404, detail=f"Budget {budget_id} not found.")
+        expected_remaining = int(b_row[0])
+        cur.execute(
+            """
+            SELECT budget_id, plan_id, entry_type, signed_amount_inr,
+                   balance_after_inr, prev_entry_hash, entry_hash, created_at
+            FROM public.budget_ledger_entries
+            WHERE budget_id = %s
+            ORDER BY entry_id ASC;
+            """,
+            (budget_id,),
+        )
+        entries = [
+            {
+                "budget_id": r[0],
+                "plan_id": r[1],
+                "entry_type": r[2],
+                "signed_amount_inr": int(r[3]),
+                "balance_after_inr": int(r[4]),
+                "prev_entry_hash": r[5],
+                "entry_hash": r[6],
+                "created_at": r[7].isoformat(),
+            }
+            for r in cur.fetchall()
+        ]
+    audit = verify_ledger_chain(entries, expected_remaining)
+    return {"budget_id": budget_id, **audit}
 
 
 @app.get("/api/trust/drift")

@@ -23,6 +23,7 @@ from fastapi import HTTPException
 
 from backend.app.compliance import sign_decision_receipt
 from backend.app.db import app_connection
+from backend.app.ledger import append_ledger_entry_in_tx
 
 
 def hash_request_body(body_dict: dict[str, Any]) -> str:
@@ -205,6 +206,15 @@ def execute_approval_saga_step1(
         cur.execute(
             "UPDATE public.campaign_budgets SET remaining_inr = %s, updated_at = now() WHERE id = %s;",
             (new_remaining, budget_id),
+        )
+        append_ledger_entry_in_tx(
+            cur,
+            budget_id,
+            "DEBIT_COMMIT",
+            -committed_inr,
+            new_remaining,
+            plan_id=plan_id,
+            idempotency_key=event_id,
         )
 
         # Step 3: Transactional Outbox write inside the exact same commit

@@ -15,12 +15,15 @@ def main() -> None:
         "apriori_app": os.environ["APP_DB_PASSWORD"],
         "apriori_ml_ro": os.environ["ML_DB_PASSWORD"],
     }
-    schema = (Path(__file__).resolve().parents[1] / "infra" / "db" / "init.sql").read_text(encoding="utf-8")
+    db_dir = Path(__file__).resolve().parents[1] / "infra" / "db"
+    schema = (db_dir / "init.sql").read_text(encoding="utf-8")
+    ledger_mig = (db_dir / "02_ledger_migration.sql").read_text(encoding="utf-8")
     with psycopg.connect(os.environ["DB_ADMIN_DSN"], autocommit=True, prepare_threshold=None) as conn:
         conn.execute(schema)
+        conn.execute(ledger_mig)
         for role, password in passwords.items():
             conn.execute(sql.SQL("ALTER ROLE {} PASSWORD {}").format(sql.Identifier(role), sql.Literal(password)))
-    print("[OK] schema applied and role passwords rotated")
+    print("[OK] schema + double-entry ledger migration applied and role passwords rotated")
 
 
 if __name__ == "__main__":

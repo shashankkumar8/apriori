@@ -30,9 +30,16 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
 
 from backend.app.db import app_connection
+from backend.app.resilience import (
+    adaptive_limiter,
+    approval_bulkhead,
+    classify_route_priority,
+    llm_bulkhead,
+    milp_bulkhead,
+)
 
 ARTIFACTS = Path(__file__).resolve().parents[2] / "ml" / "artifacts"
-ADMIN_PATHS = ("/api/cron/", "/metrics")
+ADMIN_PATHS = ("/api/cron/", "/metrics", "/api/admin/")
 SEC_BUCKETS = (0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 30.0)
 
 
@@ -201,9 +208,17 @@ class OpsRegistry:
             tot_finops = self.llm_bypassed_total + self.llm_calls_total
             zero_tok_ratio = (self.llm_bypassed_total / tot_finops) if tot_finops else 1.0
             cb_open = 1 if circuit_breaker_state == "OPEN" else 0
+            lim_snap = adaptive_limiter.snapshot()
             lines.extend([
                 f"apriori_inflight_requests {self.inflight}",
                 f"apriori_milp_inflight {self.milp_inflight}",
+                f"apriori_adaptive_concurrency_limit {lim_snap['dynamic_limit']}",
+                f'apriori_adaptive_shed_total{{priority="P0"}} {lim_snap["shed_total"]["P0"]}',
+                f'apriori_adaptive_shed_total{{priority="P1"}} {lim_snap["shed_total"]["P1"]}',
+                f'apriori_adaptive_shed_total{{priority="P2"}} {lim_snap["shed_total"]["P2"]}',
+                f'apriori_bulkhead_rejected_total{{pool="milp_cpu"}} {milp_bulkhead.snapshot()["rejected_total"]}',
+                f'apriori_bulkhead_rejected_total{{pool="approval_cp"}} {approval_bulkhead.snapshot()["rejected_total"]}',
+                f'apriori_bulkhead_rejected_total{{pool="llm_io"}} {llm_bulkhead.snapshot()["rejected_total"]}',
                 f'apriori_cache_events_total{{result="hit"}} {self.cache_hits}',
                 f'apriori_cache_events_total{{result="miss"}} {self.cache_misses}',
                 f"apriori_rate_limited_total {self.rate_limited_total}",
@@ -246,20 +261,40 @@ def evaluate_readiness(
     return (200 if ok else 503), {"ready": ok, "checks": checks}
 
 
-def install(app: FastAPI, redis_client: Any, circuit_breaker: Any = None) -> None:
-    """Installs security middleware, rate limiter, traceparent logging, /healthz, /ready(z), and /metrics."""
+def install(
+    app: FastAPI,
+    redis_client: Any,
+    circuit_breaker: Any = None,
+    feature_flags: Any = None,
+) -> None:
+    """Installs security middleware, rate limiter, adaptive concurrency, kill switches, traceparent, /healthz, /ready(z), and /metrics."""
 
     @app.middleware("http")
     async def guard(request: Request, call_next: Any):
         path = request.url.path
         trace_id, traceparent = parse_or_create_traceparent(request.headers.get("traceparent"))
 
-        # 1. Admin authentication on /api/cron/* and /metrics
+        # 1. Admin authentication on /api/cron/*, /metrics, and /api/admin/*
         if path.startswith(ADMIN_PATHS):
             token = os.getenv("ADMIN_TOKEN", "")
             sent = request.headers.get("x-admin-token", "")
             if not token or not secrets.compare_digest(sent.encode(), token.encode()):
                 return JSONResponse({"detail": "Admin token required."}, status_code=401)
+
+        # 1b. Runtime maintenance_read_only kill switch (blocks non-admin POST mutations)
+        if (
+            feature_flags is not None
+            and request.method == "POST"
+            and path.startswith("/api/")
+            and not path.startswith("/api/admin/")
+            and not path.startswith("/api/cron/")
+            and feature_flags.is_enabled("maintenance_read_only")
+        ):
+            return JSONResponse(
+                {"detail": "Service temporarily in read-only maintenance mode."},
+                status_code=503,
+                headers={"Retry-After": "10"},
+            )
 
         # 2. Per-IP POST rate limiting (Redis with in-process fallback when Redis is unreachable)
         if request.method == "POST" and path.startswith("/api/"):
@@ -279,14 +314,26 @@ def install(app: FastAPI, redis_client: Any, circuit_breaker: Any = None) -> Non
                     headers={"Retry-After": "60"},
                 )
 
+        # 3. Priority-aware AIMD adaptive concurrency & load shedding (Uber Cinnamon pattern)
+        admitted = adaptive_limiter.try_admit(classify_route_priority(path))
+        if not admitted.allowed:
+            return JSONResponse(
+                {"detail": f"Server busy ({admitted.reason}). Retry shortly."},
+                status_code=503,
+                headers={"Retry-After": "2"},
+            )
+
         ops_registry.inc_inflight(1)
         start = time.perf_counter()
+        status_code = 500
         try:
             response = await call_next(request)
+            status_code = response.status_code
         finally:
+            took = time.perf_counter() - start
             ops_registry.inc_inflight(-1)
+            adaptive_limiter.release(took * 1000.0, is_server_error=status_code >= 500)
 
-        took = time.perf_counter() - start
         ops_registry.record_http(request.method, path, response.status_code, took)
 
         response.headers["traceparent"] = traceparent

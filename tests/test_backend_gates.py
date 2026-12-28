@@ -360,7 +360,13 @@ def test_prompt_security_numeric_firewall_and_circuit_breaker() -> None:
 def test_live_db_n_plus_one_concurrency_and_saga_dlq() -> None:
     """Integration gate against live Postgres + PgBouncer + Redis (skips only if DB unreachable)."""
     from backend.app.cache import get_redis_client
-    from backend.app.db import QueryBudgetCounter, app_connection, load_candidate_pool_batched
+    from backend.app.db import (
+        QueryBudgetCounter,
+        app_connection,
+        get_admin_dsn,
+        load_candidate_pool_batched,
+    )
+    from backend.app.ledger import append_ledger_entry_in_tx, verify_ledger_chain
     from backend.app.main import _generate_plan_sync
     from backend.app.saga import execute_approval_saga_step1
 
@@ -381,6 +387,9 @@ def test_live_db_n_plus_one_concurrency_and_saga_dlq() -> None:
             "INSERT INTO public.campaign_budgets (id, brand_name, total_inr, remaining_inr) "
             "VALUES (%s, 'RaceTest', 1000000, 1000000);",
             (test_bid,),
+        )
+        append_ledger_entry_in_tx(
+            cur, test_bid, "CREDIT_INIT", 1_000_000, 1_000_000, idempotency_key=f"genesis:{test_bid}"
         )
         conn.commit()
 
@@ -415,6 +424,27 @@ def test_live_db_n_plus_one_concurrency_and_saga_dlq() -> None:
         outcomes = asyncio.run(_race())
         assert outcomes.count("OK") == 1, f"Expected exactly 1 approval winner, got {outcomes}"
         assert outcomes.count("ERR:409") == 4, f"Expected 4 optimistic CAS 409s, got {outcomes}"
+
+        with app_connection() as conn, conn.cursor() as cur:
+            cur.execute("SELECT remaining_inr FROM public.campaign_budgets WHERE id = %s;", (test_bid,))
+            rem_after = int(cur.fetchone()[0])
+            cur.execute(
+                "SELECT budget_id, plan_id, entry_type, signed_amount_inr, balance_after_inr, "
+                "prev_entry_hash, entry_hash FROM public.budget_ledger_entries "
+                "WHERE budget_id = %s ORDER BY entry_id ASC;",
+                (test_bid,),
+            )
+            l_rows = [
+                {
+                    "budget_id": r[0], "plan_id": r[1], "entry_type": r[2],
+                    "signed_amount_inr": int(r[3]), "balance_after_inr": int(r[4]),
+                    "prev_entry_hash": r[5], "entry_hash": r[6],
+                }
+                for r in cur.fetchall()
+            ]
+        assert len(l_rows) == 2 and l_rows[0]["entry_type"] == "CREDIT_INIT" and l_rows[1]["entry_type"] == "DEBIT_COMMIT"
+        assert l_rows[1]["balance_after_inr"] == rem_after
+        assert verify_ledger_chain(l_rows, expected_remaining_inr=rem_after)["valid"] is True
 
         r_client = get_redis_client()
         # Fetch this test's exact outbox payload so the DLQ failure-injection test never
@@ -476,5 +506,8 @@ def test_live_db_n_plus_one_concurrency_and_saga_dlq() -> None:
                 (test_bid,),
             )
             cur.execute("DELETE FROM public.plan_revisions WHERE budget_id = %s;", (test_bid,))
+            conn.commit()
+        with app_connection(get_admin_dsn()) as conn, conn.cursor() as cur:
+            cur.execute("DELETE FROM public.budget_ledger_entries WHERE budget_id = %s;", (test_bid,))
             cur.execute("DELETE FROM public.campaign_budgets WHERE id = %s;", (test_bid,))
             conn.commit()
