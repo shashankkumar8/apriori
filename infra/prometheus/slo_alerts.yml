@@ -1,0 +1,78 @@
+# Google SRE Multi-Window, Multi-Burn-Rate Error-Budget Alerting Rules
+# Target Availability SLO: 99.9% over 30 days (error budget = 0.001 = 43.2 min/month)
+# Fast-burn page: 14.4x over 1h AND 5m (consumes 2% of 30d budget in 1h; fast reset via 5m window)
+# Medium-burn page: 6x over 6h AND 30m (consumes 5% of 30d budget in 6h)
+# Slow-burn ticket: 1x over 3d AND 6h (consumes 10% of 30d budget in 3d)
+
+groups:
+  - name: apriori_cuj_slo_recording_rules
+    interval: 30s
+    rules:
+      - record: apriori:sli_error_ratio:rate5m
+        expr: |
+          sum(rate(apriori_http_errors_5xx_total[5m]))
+          / clamp_min(sum(rate(apriori_http_requests_total[5m])), 1e-9)
+
+      - record: apriori:sli_error_ratio:rate30m
+        expr: |
+          sum(rate(apriori_http_errors_5xx_total[30m]))
+          / clamp_min(sum(rate(apriori_http_requests_total[30m])), 1e-9)
+
+      - record: apriori:sli_error_ratio:rate1h
+        expr: |
+          sum(rate(apriori_http_errors_5xx_total[1h]))
+          / clamp_min(sum(rate(apriori_http_requests_total[1h])), 1e-9)
+
+      - record: apriori:sli_error_ratio:rate6h
+        expr: |
+          sum(rate(apriori_http_errors_5xx_total[6h]))
+          / clamp_min(sum(rate(apriori_http_requests_total[6h])), 1e-9)
+
+      - record: apriori:sli_error_ratio:rate3d
+        expr: |
+          sum(rate(apriori_http_errors_5xx_total[3d]))
+          / clamp_min(sum(rate(apriori_http_requests_total[3d])), 1e-9)
+
+  - name: apriori_cuj_slo_burn_alerts
+    rules:
+      - alert: AprioriErrorBudgetFastBurn
+        expr: |
+          apriori:sli_error_ratio:rate1h > (14.4 * 0.001)
+          and apriori:sli_error_ratio:rate5m > (14.4 * 0.001)
+        for: 2m
+        labels:
+          severity: page
+          cuj: pre_spend_planning
+        annotations:
+          summary: "Apriori burning 99.9% SLO error budget at >=14.4x (2% spent in 1h)"
+
+      - alert: AprioriErrorBudgetMediumBurn
+        expr: |
+          apriori:sli_error_ratio:rate6h > (6 * 0.001)
+          and apriori:sli_error_ratio:rate30m > (6 * 0.001)
+        for: 5m
+        labels:
+          severity: page
+          cuj: pre_spend_planning
+        annotations:
+          summary: "Apriori burning 99.9% SLO error budget at >=6x (5% spent in 6h)"
+
+      - alert: AprioriErrorBudgetSlowBurn
+        expr: |
+          apriori:sli_error_ratio:rate3d > (1 * 0.001)
+          and apriori:sli_error_ratio:rate6h > (1 * 0.001)
+        for: 15m
+        labels:
+          severity: ticket
+          cuj: pre_spend_planning
+        annotations:
+          summary: "Apriori slow error-budget erosion (>=1x over 3d)"
+
+      - alert: AprioriCircuitBreakerDegraded
+        expr: apriori_llm_circuit_breaker_open == 1
+        for: 5m
+        labels:
+          severity: warning
+          cuj: llm_narration
+        annotations:
+          summary: "LLM circuit breaker OPEN >5m; deterministic DEGRADED_MODE serving traffic"

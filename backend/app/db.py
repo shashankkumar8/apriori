@@ -9,14 +9,16 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from pathlib import Path
 from typing import Any
 
 import psycopg
 import yaml
 from dotenv import load_dotenv
+from psycopg_pool import ConnectionPool
 
 ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
@@ -49,13 +51,45 @@ class QueryBudgetCounter:
         self.statements.append(sql.strip().splitlines()[0][:80])
 
 
+_pools: dict[str, ConnectionPool] = {}
+_pool_lock = threading.Lock()
+
+
+def _pool(dsn: str) -> ConnectionPool:
+    with _pool_lock:
+        if dsn not in _pools:
+            _pools[dsn] = ConnectionPool(
+                dsn,
+                min_size=1,
+                max_size=int(os.getenv("DB_POOL_MAX", "10")),
+                timeout=5,
+                kwargs={"prepare_threshold": None},
+                check=ConnectionPool.check_connection,
+                open=True,
+            )
+        return _pools[dsn]
+
+
+def close_pools() -> None:
+    """Closes all open psycopg3 connection pools cleanly during FastAPI lifespan shutdown."""
+    with _pool_lock:
+        pools = list(_pools.values())
+        _pools.clear()
+    for p in pools:
+        with suppress(Exception):
+            p.close()
+
+
 @contextmanager
 def app_connection(dsn: str | None = None) -> Iterator[psycopg.Connection[Any]]:
-    conn = psycopg.connect(dsn or get_app_dsn(), prepare_threshold=None)
+    pool = _pool(dsn or get_app_dsn())
+    conn = pool.getconn()
     try:
         yield conn
     finally:
-        conn.close()
+        with suppress(Exception):
+            conn.rollback()  # no-op after commit; never leak an open transaction
+        pool.putconn(conn)
 
 
 _JSON_CACHE: dict[Path, tuple[int, Any]] = {}

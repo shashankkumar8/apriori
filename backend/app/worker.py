@@ -22,6 +22,7 @@ import httpx
 from backend.app.cache import DistributedLock, get_redis_client
 from backend.app.compliance import scrub_sensitive_for_dlq, sign_webhook_headers
 from backend.app.db import app_connection
+from backend.app.slo_burn import inbox_already_processed, record_inbox_processed
 
 STREAM_KEY = "apriori:outbox:stream"
 DLQ_STREAM_KEY = "apriori:dlq"
@@ -123,28 +124,39 @@ def dispatch_event_channels(
     headers = {"Content-Type": "application/json", **sign_webhook_headers(body_bytes)}
 
     webhook_ok = False
-    for attempt in range(1, max_attempts + 1):
-        try:
-            if force_fail_channel == "webhook":
-                raise httpx.ConnectError("Simulated webhook failure")
-            if webhook_url and webhook_url.startswith("http"):
-                with httpx.Client(
-                    timeout=httpx.Timeout(connect=2.0, read=5.0, write=3.0, pool=3.0)
-                ) as client:
-                    resp = client.post(webhook_url, content=body_bytes, headers=headers)
-                    resp.raise_for_status()
-                    code = resp.status_code
-            else:
-                code = 200
-            _record_delivery_attempt(event_id, "webhook", attempt, "SUCCEEDED", code)
+    with app_connection() as conn, conn.cursor() as cur:
+        if inbox_already_processed(cur, event_id, GROUP_NAME, "webhook"):
             webhook_ok = True
-            results["webhook"] = "SUCCEEDED"
-            break
-        except Exception as exc:
-            _record_delivery_attempt(event_id, "webhook", attempt, "FAILED", None, str(exc)[:200])
-            if attempt == max_attempts:
-                _persist_dlq(event_id, "webhook", payload, str(exc), r_client)
-                results["webhook"] = "DLQ"
+            results["webhook"] = "ALREADY_PROCESSED"
+    if not webhook_ok:
+        for attempt in range(1, max_attempts + 1):
+            try:
+                if force_fail_channel == "webhook":
+                    raise httpx.ConnectError("Simulated webhook failure")
+                if webhook_url and webhook_url.startswith("http"):
+                    with httpx.Client(
+                        timeout=httpx.Timeout(connect=2.0, read=5.0, write=3.0, pool=3.0)
+                    ) as client:
+                        resp = client.post(webhook_url, content=body_bytes, headers=headers)
+                        resp.raise_for_status()
+                        code = resp.status_code
+                else:
+                    code = 200
+                _record_delivery_attempt(event_id, "webhook", attempt, "SUCCEEDED", code)
+                with app_connection() as conn, conn.cursor() as cur:
+                    record_inbox_processed(cur, event_id, GROUP_NAME, "webhook", "DISPATCHED")
+                    conn.commit()
+                webhook_ok = True
+                results["webhook"] = "SUCCEEDED"
+                break
+            except Exception as exc:
+                _record_delivery_attempt(event_id, "webhook", attempt, "FAILED", None, str(exc)[:200])
+                if attempt == max_attempts:
+                    _persist_dlq(event_id, "webhook", payload, str(exc), r_client)
+                    with app_connection() as conn, conn.cursor() as cur:
+                        record_inbox_processed(cur, event_id, GROUP_NAME, "webhook", "DLQ")
+                        conn.commit()
+                    results["webhook"] = "DLQ"
 
     sandbox_mode = os.getenv("WHATSAPP_SANDBOX_MODE", "true").lower() == "true"
     wa_token = os.getenv("META_WHATSAPP_TOKEN", "").strip()
@@ -158,38 +170,49 @@ def dispatch_event_channels(
     )
 
     wa_ok = False
-    for attempt in range(1, max_attempts + 1):
-        try:
-            if force_fail_channel == "whatsapp_graph":
-                raise httpx.ConnectError("Simulated WhatsApp Graph API failure")
-            if not sandbox_mode and wa_token and wa_phone_id:
-                url = f"https://graph.facebook.com/v21.0/{wa_phone_id}/messages"
-                with httpx.Client(
-                    timeout=httpx.Timeout(connect=2.0, read=5.0, write=3.0, pool=3.0)
-                ) as client:
-                    resp = client.post(
-                        url,
-                        headers={
-                            "Authorization": f"Bearer {wa_token}",
-                            "Content-Type": "application/json",
-                        },
-                        json=wa_payload,
-                    )
-                    resp.raise_for_status()
-                    code = resp.status_code
-            else:
-                code = 200
-            _record_delivery_attempt(event_id, "whatsapp_graph", attempt, "SUCCEEDED", code)
+    with app_connection() as conn, conn.cursor() as cur:
+        if inbox_already_processed(cur, event_id, GROUP_NAME, "whatsapp_graph"):
             wa_ok = True
-            results["whatsapp_graph"] = "SUCCEEDED"
-            break
-        except Exception as exc:
-            _record_delivery_attempt(
-                event_id, "whatsapp_graph", attempt, "FAILED", None, str(exc)[:200]
-            )
-            if attempt == max_attempts:
-                _persist_dlq(event_id, "whatsapp_graph", payload, str(exc), r_client)
-                results["whatsapp_graph"] = "DLQ"
+            results["whatsapp_graph"] = "ALREADY_PROCESSED"
+    if not wa_ok:
+        for attempt in range(1, max_attempts + 1):
+            try:
+                if force_fail_channel == "whatsapp_graph":
+                    raise httpx.ConnectError("Simulated WhatsApp Graph API failure")
+                if not sandbox_mode and wa_token and wa_phone_id:
+                    url = f"https://graph.facebook.com/v21.0/{wa_phone_id}/messages"
+                    with httpx.Client(
+                        timeout=httpx.Timeout(connect=2.0, read=5.0, write=3.0, pool=3.0)
+                    ) as client:
+                        resp = client.post(
+                            url,
+                            headers={
+                                "Authorization": f"Bearer {wa_token}",
+                                "Content-Type": "application/json",
+                            },
+                            json=wa_payload,
+                        )
+                        resp.raise_for_status()
+                        code = resp.status_code
+                else:
+                    code = 200
+                _record_delivery_attempt(event_id, "whatsapp_graph", attempt, "SUCCEEDED", code)
+                with app_connection() as conn, conn.cursor() as cur:
+                    record_inbox_processed(cur, event_id, GROUP_NAME, "whatsapp_graph", "DISPATCHED")
+                    conn.commit()
+                wa_ok = True
+                results["whatsapp_graph"] = "SUCCEEDED"
+                break
+            except Exception as exc:
+                _record_delivery_attempt(
+                    event_id, "whatsapp_graph", attempt, "FAILED", None, str(exc)[:200]
+                )
+                if attempt == max_attempts:
+                    _persist_dlq(event_id, "whatsapp_graph", payload, str(exc), r_client)
+                    with app_connection() as conn, conn.cursor() as cur:
+                        record_inbox_processed(cur, event_id, GROUP_NAME, "whatsapp_graph", "DLQ")
+                        conn.commit()
+                    results["whatsapp_graph"] = "DLQ"
 
     if webhook_ok and wa_ok:
         with app_connection() as conn, conn.cursor() as cur:

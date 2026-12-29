@@ -1,0 +1,39 @@
+# Whole app with one command:   docker compose -f infra/docker-compose.full.yml up --build
+# Loads SYNTHETIC demo data (creators and numbers are not real). For real data run the harvest instead.
+x-env: &env
+  DB_APP_DSN: postgresql://apriori_app:apriori_app_dev@postgres:5432/apriori
+  DB_ADMIN_DSN: postgresql://apriori_admin:apriori_admin_dev@postgres:5432/apriori
+  DB_ML_RO_DSN: postgresql://apriori_ml_ro:apriori_ml_ro_dev@postgres:5432/apriori
+  REDIS_URL: redis://redis:6379/0
+  APRIORI_USE_MINILM: "false"
+  EMBEDDED_WORKER: "true"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment: {POSTGRES_DB: apriori, POSTGRES_USER: apriori_admin, POSTGRES_PASSWORD: apriori_admin_dev}
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+      - ./db/02_ledger_migration.sql:/docker-entrypoint-initdb.d/02_ledger_migration.sql:ro
+      - ./db/03_inbox_migration.sql:/docker-entrypoint-initdb.d/03_inbox_migration.sql:ro
+      - ./db/04_accounts_migration.sql:/docker-entrypoint-initdb.d/04_accounts_migration.sql:ro
+      - pg:/var/lib/postgresql/data
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U apriori_admin -d apriori"], interval: 5s, retries: 20}
+  redis:
+    image: redis:7-alpine
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 20}
+  api:
+    build: {context: .., dockerfile: backend/Dockerfile}
+    environment: *env
+    depends_on: {postgres: {condition: service_healthy}, redis: {condition: service_healthy}}
+    volumes: ["artifacts:/app/ml/artifacts"]
+    command: >
+      sh -c "test -f ml/artifacts/creator_intel_scores.json ||
+             (python -m ml.harvest_youtube --smoke-seed && python -m ml.feature_store && python -m ml.trend_scout &&
+              python -m ml.influencer_intel && python -m ml.campaign_auditor) &&
+             uvicorn backend.app.main:app --host 0.0.0.0 --port 8000"
+  web:
+    build: {context: ../frontend, dockerfile: ../infra/Dockerfile.web, additional_contexts: {infra: .}}
+    ports: ["8080:80"]
+    depends_on: [api]
+volumes: {pg: {}, artifacts: {}}

@@ -37,6 +37,7 @@ from backend.app.resilience import (
     llm_bulkhead,
     milp_bulkhead,
 )
+from backend.app.slo_burn import slo_burn_tracker
 
 ARTIFACTS = Path(__file__).resolve().parents[2] / "ml" / "artifacts"
 ADMIN_PATHS = ("/api/cron/", "/metrics", "/api/admin/")
@@ -335,7 +336,10 @@ def install(
             adaptive_limiter.release(took * 1000.0, is_server_error=status_code >= 500)
 
         ops_registry.record_http(request.method, path, response.status_code, took)
+        slo_burn_tracker.record(response.status_code)
 
+        req_id = request.headers.get("X-Request-ID") or trace_id[:16]
+        response.headers["X-Request-ID"] = req_id
         response.headers["traceparent"] = traceparent
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"

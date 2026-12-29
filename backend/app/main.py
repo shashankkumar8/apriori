@@ -21,6 +21,8 @@ from fastapi.responses import PlainTextResponse, StreamingResponse
 from pydantic import BaseModel
 
 from backend.app.arbiter import build_allocation_bundle, solve_counterfactual, solve_milp_core
+from backend.app.auth import claim, require_access
+from backend.app.auth import router as auth_router
 from backend.app.brief import question_if_it_matters, understand_brief
 from backend.app.brief_parser import (
     generate_shadow_verified_clarifying_pills,
@@ -43,6 +45,7 @@ from backend.app.db import (
     ARTIFACTS_DIR,
     QueryBudgetCounter,
     app_connection,
+    close_pools,
     fetch_realized_test_outcomes,
     load_candidate_pool_batched,
     load_json_cached,
@@ -80,6 +83,7 @@ from backend.app.schemas import (
     StressTestRequest,
     VerifyReceiptRequest,
 )
+from backend.app.slo_burn import slo_burn_tracker
 from backend.app.tax_india import compute_portfolio_cfo_cashflow
 from backend.app.worker import run_worker_cycle
 
@@ -116,6 +120,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         ops_registry.mark_draining()
         if task:
             task.cancel()
+        close_pools()
         with suppress(ValueError, OSError):
             signal.signal(signal.SIGTERM, prev_handler)
 
@@ -134,6 +139,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 install(app, redis_client, circuit_breaker=llm_breaker, feature_flags=feature_flags)
+app.include_router(auth_router)
 
 
 def _compute_plan_diff(
@@ -434,6 +440,7 @@ async def create_plan(
         await asyncio.to_thread(persist_draft_revision, result)
     response.headers["X-Apriori-Mode"] = result["mode"]
     response.headers["X-Apriori-Cache"] = "HIT" if cache_hit else "MISS"
+    await asyncio.to_thread(claim, result["plan_id"], request)
     store_idempotency(idempotency_key, req_hash, 200, result)
     return result
 
@@ -450,6 +457,7 @@ async def reoptimize_plan(
     if cached_idem:
         return cached_idem["response_json"]
 
+    require_access(req.plan_id, request)
     with app_connection() as conn, conn.cursor() as cur:
         cur.execute(
             "SELECT version, plan_artifact_json FROM public.plan_revisions WHERE id = %s;",
@@ -507,6 +515,7 @@ async def reoptimize_plan(
         parser_source,
     )
     response.headers["X-Apriori-Mode"] = result["mode"]
+    await asyncio.to_thread(claim, result["plan_id"], request)
     store_idempotency(idempotency_key, req_hash, 200, result)
     return result
 
@@ -560,6 +569,7 @@ def run_cfo_stress_preview(req: StressTestRequest) -> dict[str, Any]:
 @app.post("/api/plan/approve")
 def approve_plan(
     req: ApproveRequest,
+    request: Request,
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
 ) -> dict[str, Any]:
     if not feature_flags.is_enabled("approvals_enabled"):
@@ -574,6 +584,7 @@ def approve_plan(
             status_code=422,
             detail="Webhook URL blocked by outbound HTTPS allowlist (SSRF protection).",
         )
+    require_access(req.plan_id, request)
     req_hash = hash_request_body(req.model_dump())
     cached_idem = check_idempotency(idempotency_key, req_hash)
     if cached_idem:
@@ -625,7 +636,8 @@ def approve_plan(
 
 
 @app.post("/api/plan/undo")
-def undo_plan(plan_id: str) -> dict[str, Any]:
+def undo_plan(plan_id: str, request: Request) -> dict[str, Any]:
+    require_access(plan_id, request)
     with app_connection() as conn, conn.cursor() as cur:
         cur.execute("SELECT parent_revision_id FROM public.plan_revisions WHERE id = %s;", (plan_id,))
         row = cur.fetchone()
@@ -639,7 +651,8 @@ def undo_plan(plan_id: str) -> dict[str, Any]:
 
 
 @app.get("/api/plan/export-csv/{plan_id}", response_class=PlainTextResponse)
-def export_plan_csv(plan_id: str) -> str:
+def export_plan_csv(plan_id: str, request: Request) -> str:
+    require_access(plan_id, request)
     with app_connection() as conn, conn.cursor() as cur:
         cur.execute("SELECT plan_artifact_json FROM public.plan_revisions WHERE id = %s;", (plan_id,))
         row = cur.fetchone()
@@ -649,8 +662,9 @@ def export_plan_csv(plan_id: str) -> str:
 
 
 @app.get("/api/plan/reveal-outcomes/{plan_id}")
-def reveal_outcomes(plan_id: str) -> dict[str, Any]:
+def reveal_outcomes(plan_id: str, request: Request) -> dict[str, Any]:
     """Fast-Forward 30 Days: unseals real unseen Oct-Dec 2026 posts to grade Apriori's predictions."""
+    require_access(plan_id, request)
     with app_connection() as conn, conn.cursor() as cur:
         cur.execute("SELECT plan_artifact_json FROM public.plan_revisions WHERE id = %s;", (plan_id,))
         row = cur.fetchone()
@@ -778,6 +792,11 @@ def set_admin_flag(payload: FlagUpdateRequest) -> dict[str, bool]:
         return feature_flags.set_flag(payload.flag, payload.enabled)
     except KeyError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/admin/slo-status")
+def get_admin_slo_status() -> dict[str, Any]:
+    return slo_burn_tracker.evaluate()
 
 
 @app.get("/api/admin/resilience")

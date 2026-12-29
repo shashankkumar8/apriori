@@ -1,0 +1,270 @@
+{
+  "generated_at_utc": "2026-12-29T11:44:07.260024+00:00",
+  "claim_hygiene": {
+    "corpus_source": "youtube_api_v3",
+    "is_smoke_seed_only": false,
+    "dataset_sha256": "6f0ea6ce42dead31df28ad42dd05759ae3dd8449f3b996d313194125278e56dd",
+    "post_count": 26557,
+    "creator_count": 178,
+    "statutory_tax_and_legal_note": "All Indian Income-tax Act 2025 Sec. 393(1) TDS, 18% GST, ASCI, and Online Gaming Act outputs are illustrative operational guardrails only \u2014 confirm with a qualified CA/legal counsel.",
+    "pricing_note": "Default creator fees are simulated across 3 transparent regimes until overridden inline."
+  },
+  "check_1_temporal_split": {
+    "train_window": "2026-01-01T00:00:00Z .. 2026-08-01T23:59:59Z",
+    "cal_window": "2026-08-02T00:00:00Z .. 2026-09-16T23:59:59Z",
+    "test_window": "2026-10-01T00:00:00Z .. 2026-12-15T23:59:59Z",
+    "maturation_embargo_days": 14,
+    "history_frozen_at": "2026-09-16T23:59:59Z",
+    "n_test_posts": 11760,
+    "leakage_ablation": {
+      "lag_only_log_mae": 1.3046,
+      "plus_static_subscribers_log_mae": 1.3049,
+      "snapshot_scraped_at": "2026-12-27 07:51:21.184685+00:00",
+      "disclosure": "Primary Influencer Intel excludes current_subscribers completely via DB role quarantine (apriori_ml_ro REVOKE on audit_leaky). Static subscriber counts are reported here solely as a transparent post-hoc snapshot ablation."
+    }
+  },
+  "check_2_dual_baselines": {
+    "influencer_intel": {
+      "log_mae": 1.3046,
+      "wape": 0.8989,
+      "lift_direction_accuracy": 0.6297,
+      "pinball_q10": 0.4484,
+      "pinball_q50": 0.6523,
+      "pinball_q90": 0.4039
+    },
+    "baseline_recent5_mean": {
+      "log_mae": 1.4861,
+      "wape": 1.172,
+      "lift_direction_accuracy": 0.3464,
+      "mae_improvement_pct": 12.22
+    },
+    "baseline_recent5_median": {
+      "log_mae": 1.3612,
+      "wape": 1.0582,
+      "lift_direction_accuracy": 0.3471,
+      "mae_improvement_pct": 4.16
+    },
+    "baseline_rolling_median": {
+      "log_mae": 1.3284,
+      "wape": 0.9401,
+      "mae_improvement_pct": 1.79
+    },
+    "strongest_baseline": "baseline_rolling_median",
+    "gain_vs_strongest_log_mae_ci95": [
+      0.0105,
+      0.0371
+    ],
+    "baseline_zero_shot_llm": {
+      "status": "COMPLETED",
+      "model_id": "gemini-2.5-flash",
+      "temperature": 0.0,
+      "n_completed": 200,
+      "log_mae": 1.3907,
+      "wape": 1.4191,
+      "lift_direction_accuracy": 0.565,
+      "cache_path": "C:\\Users\\LENOVO\\Downloads\\apriori\\ml\\artifacts\\llm_baseline_200.json"
+    }
+  },
+  "check_3_calibration": {
+    "nominal_target_coverage": 0.8,
+    "empirical_coverage": 0.8372,
+    "quantile_crossing_rate": 0.0,
+    "mean_winkler_score_log": 8.5228,
+    "constant_conformal_winkler_log": 7.1135,
+    "pfva_vs_constant_conformal": -0.1981,
+    "crc_portfolio_eta": 1.0,
+    "slice_diagnostics": {
+      "slices": [
+        {
+          "slice": "college_lifestyle|long",
+          "n_posts": 920,
+          "empirical_coverage": 0.8696,
+          "abs_gap": 0.0696,
+          "status": "OK"
+        },
+        {
+          "slice": "college_lifestyle|short",
+          "n_posts": 628,
+          "empirical_coverage": 0.6831,
+          "abs_gap": 0.1169,
+          "status": "OK"
+        },
+        {
+          "slice": "fitness_nutrition|long",
+          "n_posts": 827,
+          "empirical_coverage": 0.7969,
+          "abs_gap": 0.0031,
+          "status": "OK"
+        },
+        {
+          "slice": "fitness_nutrition|short",
+          "n_posts": 917,
+          "empirical_coverage": 0.7732,
+          "abs_gap": 0.0268,
+          "status": "OK"
+        },
+        {
+          "slice": "food_beverages|long",
+          "n_posts": 1743,
+          "empirical_coverage": 0.8216,
+          "abs_gap": 0.0216,
+          "status": "OK"
+        },
+        {
+          "slice": "food_beverages|short",
+          "n_posts": 842,
+          "empirical_coverage": 0.772,
+          "abs_gap": 0.028,
+          "status": "OK"
+        },
+        {
+          "slice": "skincare_beauty|long",
+          "n_posts": 1204,
+          "empirical_coverage": 0.7882,
+          "abs_gap": 0.0118,
+          "status": "OK"
+        },
+        {
+          "slice": "skincare_beauty|short",
+          "n_posts": 953,
+          "empirical_coverage": 0.7335,
+          "abs_gap": 0.0665,
+          "status": "OK"
+        },
+        {
+          "slice": "tech_gadgets|long",
+          "n_posts": 3041,
+          "empirical_coverage": 0.9566,
+          "abs_gap": 0.1566,
+          "status": "OK"
+        },
+        {
+          "slice": "tech_gadgets|short",
+          "n_posts": 685,
+          "empirical_coverage": 0.8905,
+          "abs_gap": 0.0905,
+          "status": "OK"
+        }
+      ],
+      "mean_cov_gap": 0.0591,
+      "worst_cov_gap": 0.1566,
+      "worst_slice": {
+        "slice": "tech_gadgets|long",
+        "n_posts": 3041,
+        "empirical_coverage": 0.9566,
+        "abs_gap": 0.1566,
+        "status": "OK"
+      }
+    }
+  },
+  "check_4_policy_backtest": {
+    "pricing_provenance": "simulated_price",
+    "prior_assumptions_disclosure": {
+      "diminishing_returns": {
+        "1": 1.0,
+        "2": 1.85,
+        "3": 2.55
+      },
+      "posture_lambda": {
+        "protect_floor": 0.25,
+        "balanced": 0.65,
+        "chase_upside": 0.9
+      },
+      "support_multiplier": {
+        "high_support": 1.0,
+        "shrunk_prior": 0.92,
+        "extrapolated_format": 0.7
+      },
+      "note": "Diminishing-returns factors, risk-posture weights, and audit gamma penalties are configurable prior policy assumptions \u2014 not empirically fitted from private revenue data. Decision Regret vs 1-post Oracle compares apples-to-apples 1-post knapsack portfolios."
+    },
+    "regimes": {
+      "linear_followers": {
+        "budget_inr": 1000000,
+        "oracle_hindsight_views": 2482112.5,
+        "apriori_realized_views": 2508001.7,
+        "apriori_1post_knapsack_views": 2156439.1,
+        "spo_weighted_realized_views": 2106194.4,
+        "rolling_baseline_realized_views": 2156439.1,
+        "most_followed_realized_views": 124246.0,
+        "most_followed_policy": "greedy_current_subscribers_desc",
+        "apriori_lift_vs_most_followed_pct": 1918.58,
+        "apriori_lift_ci95_low_pct": 406.27,
+        "apriori_lift_ci95_high_pct": 13834.25,
+        "apriori_1post_lift_vs_most_followed_pct": 1635.62,
+        "apriori_1post_ci95_low_pct": 390.51,
+        "apriori_1post_ci95_high_pct": 11298.41,
+        "apriori_decision_regret_pct": 13.12,
+        "spo_decision_regret_pct": 15.15,
+        "most_followed_decision_regret_pct": 94.99,
+        "apriori_creators_backed": 6,
+        "apriori_total_posts": 14,
+        "most_followed_creators_backed": 4
+      },
+      "sublinear_f075": {
+        "budget_inr": 1000000,
+        "oracle_hindsight_views": 1802591.5,
+        "apriori_realized_views": 1454125.8,
+        "apriori_1post_knapsack_views": 1602525.3,
+        "spo_weighted_realized_views": 1602525.3,
+        "rolling_baseline_realized_views": 1602525.3,
+        "most_followed_realized_views": 409419.4,
+        "most_followed_policy": "greedy_current_subscribers_desc",
+        "apriori_lift_vs_most_followed_pct": 255.17,
+        "apriori_lift_ci95_low_pct": -1.76,
+        "apriori_lift_ci95_high_pct": 2005.38,
+        "apriori_1post_lift_vs_most_followed_pct": 291.41,
+        "apriori_1post_ci95_low_pct": 8.87,
+        "apriori_1post_ci95_high_pct": 2174.44,
+        "apriori_decision_regret_pct": 11.1,
+        "spo_decision_regret_pct": 11.1,
+        "most_followed_decision_regret_pct": 77.29,
+        "apriori_creators_backed": 5,
+        "apriori_total_posts": 8,
+        "most_followed_creators_backed": 5
+      },
+      "views_cpm": {
+        "budget_inr": 1000000,
+        "oracle_hindsight_views": 18082462.2,
+        "apriori_realized_views": 11041254.8,
+        "apriori_1post_knapsack_views": 10779200.6,
+        "spo_weighted_realized_views": 11524964.0,
+        "rolling_baseline_realized_views": 12014171.4,
+        "most_followed_realized_views": 8164210.0,
+        "most_followed_policy": "greedy_current_subscribers_desc",
+        "apriori_lift_vs_most_followed_pct": 35.24,
+        "apriori_lift_ci95_low_pct": -49.34,
+        "apriori_lift_ci95_high_pct": 210.94,
+        "apriori_1post_lift_vs_most_followed_pct": 32.03,
+        "apriori_1post_ci95_low_pct": -56.1,
+        "apriori_1post_ci95_high_pct": 225.39,
+        "apriori_decision_regret_pct": 40.39,
+        "spo_decision_regret_pct": 36.26,
+        "most_followed_decision_regret_pct": 54.85,
+        "apriori_creators_backed": 9,
+        "apriori_total_posts": 18,
+        "most_followed_creators_backed": 20
+      }
+    }
+  },
+  "drift_monitor": {
+    "overall_status": "retrain",
+    "max_feature_psi": 0.7909,
+    "feature_status": {
+      "fmt_median_log_views": "watch",
+      "fmt_mad_log_views": "retrain",
+      "ewma3_delta": "retrain",
+      "duration_sec": "stable",
+      "log_duration_sec": "stable",
+      "sponsor_density_60d": "watch",
+      "days_since_prev_upload": "retrain",
+      "target_log_lift": "retrain"
+    }
+  },
+  "unified_lab_portfolio": {
+    "cvar_duan": 9493308,
+    "mean_only_duan": 9545399,
+    "cvar_median": 9505525,
+    "recent_average": 5944439,
+    "biggest_creators": 1635950
+  }
+}

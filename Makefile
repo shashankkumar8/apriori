@@ -1,10 +1,16 @@
-.PHONY: up down unit-test smoke-seed harvest purge-expired test lint
+.PHONY: up down demo unit-test smoke-seed harvest purge-expired test lint
 
 up:
 	docker compose -f infra/docker-compose.yml up -d postgres pgbouncer redis
 
 down:
 	docker compose -f infra/docker-compose.yml down
+
+demo:
+	docker compose -f infra/docker-compose.demo.yml up -d --build
+	@echo "Checking http://localhost:8080/ready ..."
+	curl -fsS http://localhost:8080/ready
+	@echo "\nDemo live: http://localhost:8080/healthz | http://localhost:8080/ready | UI: cd frontend && npm run dev"
 
 unit-test:
 	pytest -v tests/test_unit_day1.py
@@ -22,4 +28,4 @@ test:
 	pytest -vv tests/
 
 lint:
-	ruff check ml/ tests/
+	ruff check ml/ backend/ tests/ scripts/
