@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29T11:44:07.260024+00:00",
+  "generated_at_utc": "2026-12-29T11:59:41.019829+00:00",
   "claim_hygiene": {
     "corpus_source": "youtube_api_v3",
     "is_smoke_seed_only": false,
@@ -261,6 +261,7 @@
     }
   },
   "unified_lab_portfolio": {
+    "blend": 6042523,
     "cvar_duan": 9493308,
     "mean_only_duan": 9545399,
     "cvar_median": 9505525,

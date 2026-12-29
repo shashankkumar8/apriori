@@ -64,6 +64,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
 
   const [revealData, setRevealData] = useState<RevealOutcomesResponse | null>(null);
   const [briefModalOpen, setBriefModalOpen] = useState(false);
+  const [dataSource, setDataSource] = useState<string | null>(null);
 
   const pushbackInputRef = useRef<HTMLInputElement>(null);
   const startedRef = useRef(false);
@@ -160,6 +161,12 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
+    fetch("/health")
+      .then((r) => r.json())
+      .then((h) => {
+        if (h?.data_source) setDataSource(String(h.data_source));
+      })
+      .catch(() => {});
     refreshMemory();
     const typed = sessionStorage.getItem("apriori.brief");
     if (typed) {
@@ -328,6 +335,14 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
               </div>
             )}
           </section>
+        )}
+
+        {dataSource === "smoke_seed" && (
+          <div className="degraded-strip">
+            <div>
+              <strong>Synthetic Demo Data Active:</strong> Loaded corpus is <code>smoke_seed</code>. Creators and views are synthetic for demonstration only.
+            </div>
+          </div>
         )}
 
         {error && (
@@ -639,21 +654,28 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
             </div>
             {/* Deal Desk (Quote Checker + Bulk Rate Card + Purchase-Request CSV + Saved Campaigns) above page footer */}
             {plan.allocations.length > 0 && (
-              <DealDesk
-                key={plan.plan_id}
-                plan={plan}
-                onRates={(rates) =>
-                  applyReoptimization({
-                    constraints_override: {
-                      ...plan.constraints,
-                      price_overrides_inr: {
-                        ...plan.constraints.price_overrides_inr,
-                        ...rates,
-                      },
-                    },
-                  })
-                }
-              />
+              <details className="card tools" style={{ marginTop: 16 }}>
+                <summary className="section-label" style={{ cursor: "pointer", marginBottom: 0 }}>
+                  Negotiate, export and track (Deal Desk &amp; Bulk Rate Card)
+                </summary>
+                <div style={{ marginTop: 12 }}>
+                  <DealDesk
+                    key={plan.plan_id}
+                    plan={plan}
+                    onRates={(rates) =>
+                      applyReoptimization({
+                        constraints_override: {
+                          ...plan.constraints,
+                          price_overrides_inr: {
+                            ...plan.constraints.price_overrides_inr,
+                            ...rates,
+                          },
+                        },
+                      })
+                    }
+                  />
+                </div>
+              </details>
             )}
           </>
         )}

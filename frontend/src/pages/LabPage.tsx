@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Bars, ForecastChart, useLab } from "../components/LabCharts";
 
 const PORTFOLIO_LABELS: Record<string, string> = {
+  blend: "Gamma expected-views blend",
   cvar_duan: "CVaR MILP + Duan (1983) smearing",
   mean_only_duan: "Mean-only MILP + Duan smearing",
   cvar_median: "CVaR MILP (median only, uncorrected)",
@@ -10,8 +11,9 @@ const PORTFOLIO_LABELS: Record<string, string> = {
 };
 
 const PORTFOLIO_ORDER = [
-  "cvar_duan",
+  "blend",
   "mean_only_duan",
+  "cvar_duan",
   "cvar_median",
   "recent_average",
   "biggest_creators",
@@ -157,6 +159,17 @@ export const LabPage: React.FC<{ onNavigate: (p: string) => void }> = ({ onNavig
               tone: a.model === lab.chosen_model ? "ok" : "default",
             }))}
           />
+          {lab.llm_baseline?.status === "COMPLETED" && (
+            <p className="lab-note" style={{ marginTop: 10 }}>
+              <strong>Zero-shot LLM baseline (COMPLETED):</strong>{" "}
+              {lab.llm_baseline.model} on n={lab.llm_baseline.n} stratified unseen test posts scored Log-MAE{" "}
+              <span className="mono">{lab.llm_baseline.log_mae}</span>
+              {lab.llm_baseline.lift_direction_accuracy != null
+                ? ` (${(lab.llm_baseline.lift_direction_accuracy * 100).toFixed(1)}% lift-dir)`
+                : ""}{" "}
+              vs. our model at <span className="mono">{lab.llm_baseline.our_log_mae_same_videos}</span>.
+            </p>
+          )}
           {lab.rolling_origin.length > 0 && (
             <div className="ledger-wrap" style={{ marginTop: 16 }}>
               <table className="ledger-table">

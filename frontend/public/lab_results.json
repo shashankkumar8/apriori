@@ -265,6 +265,7 @@
       "short": 2.0638
     },
     "total_real_views": {
+      "blend": 6042523,
       "cvar_duan": 9493308,
       "mean_only_duan": 9545399,
       "cvar_median": 9505525,
@@ -272,6 +273,7 @@
       "biggest_creators": 1635950
     },
     "worst_window_views": {
+      "blend": 583388,
       "cvar_duan": 595713,
       "mean_only_duan": 597514,
       "cvar_median": 597514,
@@ -279,6 +281,15 @@
       "biggest_creators": 88604
     },
     "per_window": {
+      "blend": [
+        1060854,
+        993612,
+        779512,
+        1241504,
+        672406,
+        711247,
+        583388
+      ],
       "cvar_duan": [
         2871475,
         1375785,
@@ -325,6 +336,16 @@
         88604
       ]
     }
+  },
+  "llm_baseline": {
+    "status": "COMPLETED",
+    "model": "gemini-2.5-flash",
+    "temperature": 0.0,
+    "n": 200,
+    "log_mae": 1.3907,
+    "wape": 1.4191,
+    "lift_direction_accuracy": 0.565,
+    "our_log_mae_same_videos": 1.3046
   },
   "pilot": {
     "creators": 159,

@@ -188,12 +188,59 @@ def _fetch_rates_and_meta() -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
     return rates, meta
 
 
+def _expected_views_gamma_blend(train: pd.DataFrame, frame: pd.DataFrame, cols: list[str]) -> np.ndarray:
+    """Gamma-loss expected ratio model blended 50/50 with causal trailing-5 arithmetic mean."""
+    params = {
+        "objective": "gamma",
+        "learning_rate": 0.02,
+        "num_leaves": 7,
+        "min_data_in_leaf": 200,
+        "lambda_l2": 10.0,
+        "verbose": -1,
+        "seed": 42,
+        "num_threads": 1,
+        "deterministic": True,
+    }
+    recent_tr = np.maximum(np.expm1(train["recent5_mean_log_views"].to_numpy(float)), 1.0)
+    ratio = np.clip(train["views"].to_numpy(float) / recent_tr, 0.05, 8.0)
+    model = lgb.train(params, lgb.Dataset(train[cols], ratio), num_boost_round=300)
+    recent_fr = np.maximum(np.expm1(frame["recent5_mean_log_views"].to_numpy(float)), 1.0)
+    return recent_fr * (1.0 + np.clip(model.predict(frame[cols]), 0.05, 8.0)) / 2.0
+
+
+def _load_completed_llm_baseline(y_test: np.ndarray, our_pred_log: np.ndarray) -> dict[str, Any]:
+    """Reuses the completed cached 200-post real-corpus Gemini baseline from eval_report.json (zero extra spend)."""
+    eval_path = ARTIFACTS / "eval_report.json"
+    if not eval_path.exists():
+        return {"status": "NOT_RUN", "n": 0}
+    ev = json.loads(eval_path.read_text(encoding="utf-8"))
+    llm = ev.get("check_2_dual_baselines", {}).get("baseline_zero_shot_llm", {})
+    if llm.get("status") != "COMPLETED":
+        return {"status": str(llm.get("status", "NOT_RUN")), "n": int(llm.get("n_completed", 0) or 0)}
+    ml_metrics = ev.get("check_2_dual_baselines", {}).get("influencer_intel", {})
+    return {
+        "status": "COMPLETED",
+        "model": str(llm.get("model_id", "gemini-2.5-flash")),
+        "temperature": float(llm.get("temperature", 0.0)),
+        "n": int(llm.get("n_completed", 200)),
+        "log_mae": round(float(llm["log_mae"]), 4),
+        "wape": round(float(llm["wape"]), 4) if llm.get("wape") is not None else None,
+        "lift_direction_accuracy": (
+            round(float(llm["lift_direction_accuracy"]), 4)
+            if llm.get("lift_direction_accuracy") is not None
+            else None
+        ),
+        "our_log_mae_same_videos": round(float(ml_metrics.get("log_mae", _mae(y_test, our_pred_log))), 4),
+    }
+
+
 def _portfolio_backtest_with_duan(
     cal: pd.DataFrame,
     q_cal: np.ndarray,
     test: pd.DataFrame,
     q_test: np.ndarray,
     rates: dict[str, dict[str, Any]],
+    gamma_blend_test: np.ndarray | None = None,
 ) -> dict[str, Any]:
     """
     Fortnightly portfolio backtest comparing Duan-corrected expected views CVaR vs. median-only CVaR
@@ -206,7 +253,7 @@ def _portfolio_backtest_with_duan(
     )
 
     budget = 1_000_000.0
-    keys = ("cvar_duan", "mean_only_duan", "cvar_median", "recent_average", "biggest_creators")
+    keys = ("blend", "cvar_duan", "mean_only_duan", "cvar_median", "recent_average", "biggest_creators")
     rows: dict[str, list[float]] = {k: [] for k in keys}
 
     frame = test.copy()
@@ -214,6 +261,11 @@ def _portfolio_backtest_with_duan(
     frame["q1"] = q_test[:, 1]
     frame["q2"] = q_test[:, 2]
     frame["duan_mean"] = apply_duan_smearing(q_test[:, 1], duan_factors, frame["format_type"].to_numpy())
+    frame["gamma_blend"] = (
+        np.asarray(gamma_blend_test, dtype=float)
+        if gamma_blend_test is not None
+        else frame["duan_mean"].to_numpy(dtype=float)
+    )
     frame["pub_naive"] = frame["published_at"].dt.tz_convert(None)
 
     for _, win in frame.groupby(pd.Grouper(key="pub_naive", freq="14D")):
@@ -242,6 +294,9 @@ def _portfolio_backtest_with_duan(
                 rem -= price[idx]
 
         picks = {
+            "blend": solve_rockafellar_uryasev_cvar(
+                pool["gamma_blend"].to_numpy(dtype=float)[None, :], price, budget, lam=0.0
+            ),
             "cvar_duan": solve_rockafellar_uryasev_cvar(sim_duan, price, budget, lam=0.35),
             "mean_only_duan": solve_rockafellar_uryasev_cvar(duan_exp[None, :], price, budget, lam=0.0),
             "cvar_median": solve_rockafellar_uryasev_cvar(sim_med, price, budget, lam=0.35),
@@ -417,9 +472,16 @@ def main() -> None:
                 ],
             })
 
+    gamma_blend_test = _expected_views_gamma_blend(train, test, cols)
     portfolio = _portfolio_backtest_with_duan(
-        cal, q_cal, test, np.stack([cqr_lo, q_test[:, 1], cqr_hi], axis=1), rates
+        cal,
+        q_cal,
+        test,
+        np.stack([cqr_lo, q_test[:, 1], cqr_hi], axis=1),
+        rates,
+        gamma_blend_test=gamma_blend_test,
     )
+    llm_baseline = _load_completed_llm_baseline(y_test, q_test[:, 1])
     pilot = _pilot_update(cal, q_cal, test, q_test)
 
     result = {
@@ -441,6 +503,7 @@ def main() -> None:
         "calibration": calibration,
         "rolling_origin": folds,
         "portfolio": portfolio,
+        "llm_baseline": llm_baseline,
         "pilot": pilot,
         "examples": examples,
     }

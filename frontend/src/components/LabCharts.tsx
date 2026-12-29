@@ -36,6 +36,15 @@ export interface LabResults {
     total_real_views: Record<string, number>;
     worst_window_views?: Record<string, number>;
   };
+  llm_baseline?: {
+    status: string;
+    model?: string;
+    n?: number;
+    log_mae?: number;
+    wape?: number | null;
+    lift_direction_accuracy?: number | null;
+    our_log_mae_same_videos?: number;
+  };
   pilot: { creators?: number; shrinkage_k?: number; curve: { pilots: number; log_mae: number }[] };
   examples: { creator: string; posts: LabPost[] }[];
 }
