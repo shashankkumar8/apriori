@@ -19,6 +19,7 @@ interface RightDrawerProps {
   onApprovePilot: (creatorId: string) => void;
   onSwapToRunnerUp: (creatorId: string) => void;
   onUpdateGovernanceControls: (toggles: AgentToggles, sabotage: SabotageConfig) => void;
+  onOpenRedTeam?: () => void;
 }
 
 export const RightDrawer: React.FC<RightDrawerProps> = ({
@@ -30,6 +31,7 @@ export const RightDrawer: React.FC<RightDrawerProps> = ({
   onApprovePilot,
   onSwapToRunnerUp,
   onUpdateGovernanceControls,
+  onOpenRedTeam,
 }) => {
   const [cfCreator, setCfCreator] = useState("CR-019");
   const [cfResult, setCfResult] = useState<SwapReceiptDiff | null>(null);
@@ -444,6 +446,14 @@ export const RightDrawer: React.FC<RightDrawerProps> = ({
                 Force Cold Re-Solve
               </button>
             </div>
+
+            {onOpenRedTeam && (
+              <div style={{ marginBottom: 16 }}>
+                <button className="btn btn-primary btn-sm" style={{ width: "100%" }} onClick={onOpenRedTeam}>
+                  Run 15s Red-Team Proof
+                </button>
+              </div>
+            )}
 
             <div className="section-label">Verified 4-Check Benchmark (Live API)</div>
             {!evalReport ? (

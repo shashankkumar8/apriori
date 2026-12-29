@@ -113,6 +113,37 @@ export const BoardroomBriefModal: React.FC<BoardroomBriefModalProps> = ({
         </table>
 
         <div className="section-label">Mandatory Statutory & Brand-Safety Guardrails</div>
+        {plan.compliance_addendum.asci_preflight && (
+          <div
+            style={{
+              padding: "10px 12px",
+              marginBottom: 12,
+              borderRadius: 3,
+              border: "1px solid var(--border-hairline)",
+              borderLeft: `3px solid ${
+                plan.compliance_addendum.asci_preflight.status === "BLOCKED"
+                  ? "var(--accent-danger)"
+                  : plan.compliance_addendum.asci_preflight.status === "REVIEW_REQUIRED"
+                    ? "var(--accent-warn)"
+                    : "var(--accent-ok)"
+              }`,
+              background: "var(--bg-paper)",
+              fontSize: 12,
+            }}
+          >
+            <div className="mono" style={{ fontSize: 11, fontWeight: 600, marginBottom: 4 }}>
+              ASCI PRE-FLIGHT: {plan.compliance_addendum.asci_preflight.status}
+            </div>
+            {plan.compliance_addendum.asci_preflight.findings.map((f, i) => (
+              <div key={`${f.code}-${i}`} style={{ marginBottom: 4 }}>
+                <strong>[{f.severity.toUpperCase()}] {f.title}:</strong> {f.action}
+              </div>
+            ))}
+            <div style={{ fontSize: 10.5, color: "var(--ink-muted)", marginTop: 4 }}>
+              {plan.compliance_addendum.asci_preflight.disclaimer}
+            </div>
+          </div>
+        )}
         <ul style={{ margin: "0 0 14px", paddingLeft: 18, fontSize: 12, color: "var(--ink-secondary)" }}>
           {plan.compliance_addendum.claim_guardrails.map((g, i) => (
             <li key={i} style={{ marginBottom: 4 }}>{g}</li>

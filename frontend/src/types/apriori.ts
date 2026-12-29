@@ -178,10 +178,25 @@ export interface AttributionLock {
   disclosure_mandate: string;
 }
 
+export interface AsciPreflightFinding {
+  code: string;
+  severity: "pass" | "info" | "warn" | "block";
+  title: string;
+  action: string;
+}
+
+export interface AsciPreflight {
+  status: "CLEAR" | "REVIEW_REQUIRED" | "BLOCKED";
+  findings: AsciPreflightFinding[];
+  disclaimer: string;
+  provenance?: string;
+}
+
 export interface ComplianceAddendum {
   asci_required_labels: string[];
   claim_guardrails: string[];
   attribution_locks: AttributionLock[];
+  asci_preflight?: AsciPreflight;
 }
 
 export interface PlanDiff {

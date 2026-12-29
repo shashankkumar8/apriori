@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
+import { ActionLoopPanel } from "../components/ActionLoopPanel";
 import { AllocationLedger } from "../components/AllocationLedger";
 import { BoardroomBriefModal } from "../components/BoardroomBriefModal";
 import { BriefIntake } from "../components/BriefIntake";
 import { DealDesk } from "../components/DealDesk";
 import { OutcomeRevealModal } from "../components/OutcomeRevealModal";
+import { RedTeamModal } from "../components/RedTeamModal";
 import { DrawerTab, RightDrawer } from "../components/RightDrawer";
 import { SpendSplit } from "../components/SpendSplit";
 import {
@@ -64,6 +66,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
 
   const [revealData, setRevealData] = useState<RevealOutcomesResponse | null>(null);
   const [briefModalOpen, setBriefModalOpen] = useState(false);
+  const [redTeamOpen, setRedTeamOpen] = useState(false);
   const [dataSource, setDataSource] = useState<string | null>(null);
 
   const pushbackInputRef = useRef<HTMLInputElement>(null);
@@ -674,6 +677,9 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                       })
                     }
                   />
+                  <div style={{ marginTop: 16, borderTop: "1px solid var(--border-hairline)", paddingTop: 14 }}>
+                    <ActionLoopPanel key={`act-${plan.plan_id}`} plan={plan} />
+                  </div>
                 </div>
               </details>
             )}
@@ -702,6 +708,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
           onApprovePilot={handleApprovePilot}
           onSwapToRunnerUp={handleExcludeCreator}
           onUpdateGovernanceControls={handleGovernanceControls}
+          onOpenRedTeam={() => setRedTeamOpen(true)}
         />
       )}
 
@@ -744,6 +751,14 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
           onApproved={(appr) => {
             setPlan({ ...plan, status: appr.status, version: appr.version, receipt_hmac: appr.receipt_hmac });
           }}
+        />
+      )}
+
+      {plan && (
+        <RedTeamModal
+          plan={plan}
+          open={redTeamOpen}
+          onClose={() => setRedTeamOpen(false)}
         />
       )}
     </div>
