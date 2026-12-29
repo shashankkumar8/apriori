@@ -465,3 +465,17 @@
   .lp-nav nav, .lp-actions { flex-wrap: wrap; }
   .lp-nav button { padding: 9px; }
 }
+
+.campaign-summary {background:linear-gradient(125deg,#082f2b,#154c41);color:white;border-radius:18px;padding:clamp(18px,3vw,36px);margin-bottom:16px}
+.campaign-summary h1 {font:400 clamp(30px,3.6vw,50px)/1.06 Georgia,serif;margin:14px 0;letter-spacing:-.035em;color:white}
+.campaign-summary p {font-size:17px;color:white;line-height:1.55}
+.campaign-summary small {color:#d1e8df;font:13px/1.5 system-ui}
+.campaign-summary .picks {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:10px;margin:22px 0}
+.picks>div {display:grid;gap:6px;background:#ffffff10;border:1px solid #ffffff35;padding:14px;border-radius:12px}
+.picks strong {font-size:19px;color:#d2ffa3}
+.picks progress {width:100%;height:8px;accent-color:#c4f59c}
+.campaign-actions {display:flex;gap:10px;flex-wrap:wrap}
+.campaign-actions button {border:1px solid #ffffff65;border-radius:8px;padding:11px 14px;background:transparent;color:white;cursor:pointer}
+.campaign-actions button:last-child,.campaign-actions button:hover {background:#cbfa94;color:#092d26}
+.brief-editor summary,.planning-note {padding:14px 16px;margin-bottom:12px;background:#ecf4eb;color:#13382e;border-radius:10px;cursor:pointer;font-weight:600}
+.change-note {border-left:3px solid #bafa92;padding-left:12px}

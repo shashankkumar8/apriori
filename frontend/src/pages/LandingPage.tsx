@@ -44,10 +44,10 @@ export const LandingPage: React.FC<{ onNavigate: (path: string) => void }> = ({ 
         <div className="lp-hero">
           <div>
             <div className="campaign-label">CREATOR CAMPAIGNS / YOUTUBE</div>
-            <h1>Who earns a place in your budget?</h1>
-            <p>Describe the launch. Get a shortlist, a price ceiling and a range of likely views for each creator.</p>
+            <h1>Which creators should you hire?</h1>
+            <p>Enter your product, audience and budget. See who to hire, how many posts to buy and what each post could deliver.</p>
             <form onSubmit={start}>
-              <label htmlFor="lp-brief">Your campaign, in a sentence or two</label>
+              <label htmlFor="lp-brief">Campaign brief ? Use a fictional example. Gemini may process this text.</label>
               <textarea id="lp-brief" rows={3} value={brief} placeholder={EXAMPLES[0][1]} maxLength={2000}
                 onChange={(e) => setBrief(e.target.value)} />
               <div className="lp-actions">

@@ -62,6 +62,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
   const [brandMemory, setBrandMemory] = useState<BrandMemoryItem[]>([]);
 
   const [drawerTab, setDrawerTab] = useState<DrawerTab>("tribunal");
+  const [prior, setPrior] = useState<PlanArtifact | null>(null);
   const [pushbackText, setPushbackText] = useState("");
   const [inlineCounterfactual, setInlineCounterfactual] = useState<SwapReceiptDiff | null>(null);
 
@@ -87,6 +88,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
     setTraceEvents([]);
     try {
       const { plan: nextPlan, cacheHeader } = await createPlan(nextConstraints);
+      setPrior(null);
       setPlan(nextPlan);
       setCacheTag(cacheHeader);
       onPlanStateSync({
@@ -122,6 +124,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
         setInlineCounterfactual(res.swap_receipt);
       } else {
         const nextPlan = res as PlanArtifact;
+        setPrior(plan);
         setPlan(nextPlan);
         setCacheTag("REOPT");
         onPlanStateSync({
@@ -147,6 +150,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
     setLoading(true);
     try {
       const prev = await undoPlan(plan.plan_id);
+      setPrior(null);
       setPlan(prev);
       onPlanStateSync({
         budgetInr: prev.constraints.budget_inr,
@@ -299,6 +303,34 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
   return (
     <div className="workspace-shell">
       <main className="memo-column">
+        {loading && <div role="status" className="planning-note">Comparing creator forecasts and checking what fits your budget...</div>}
+        {plan && !plan.infeasible_reason && plan.allocations.length > 0 && (
+          <section className="campaign-summary" aria-live="polite">
+            <small>YOUR YOUTUBE PLAN / REVISION {plan.version}</small>
+            <h1>Book {plan.allocations.reduce((n,a)=>n+a.posts,0)} posts with {plan.allocations.length} creators</h1>
+            <p>Spend <b>{formatInr(plan.allocated_inr)}</b> of {formatInr(plan.constraints.budget_inr)} for a median forecast of <b>{formatViews(plan.total_views_q50)} views</b>.</p>
+            <small>Estimated range {formatViews(plan.total_views_q10)} to {formatViews(plan.total_views_q90)} views. Fees are simulated unless edited.</small>
+            {prior && plan.version > prior.version && <p className="change-note">
+              Previous spend {formatInr(prior.allocated_inr)}. Median views changed from {formatViews(prior.total_views_q50)} to {formatViews(plan.total_views_q50)}.
+            </p>}
+            <div className="picks">
+              {plan.allocations.map(a=><div key={a.creator_alias_id}>
+                <b>{a.creator_alias_id}</b>
+                <span>{a.posts} {a.format_type} {a.posts===1?"post":"posts"}</span>
+                <strong>{formatInr(a.total_fee_inr)}</strong>
+                <progress value={a.total_fee_inr} max={plan.constraints.budget_inr}/>
+                <small>{formatViews(a.pred_views_q50)} views per post</small>
+              </div>)}
+            </div>
+            <div className="campaign-actions">
+              <button disabled={loading} onClick={()=>document.querySelector(".ledger-table")?.scrollIntoView({block:"center"})}>Compare fees and forecasts</button>
+              {plan.constraints.budget_inr>600000 && <button disabled={loading} onClick={()=>applyReoptimization({command_text:"Cut budget to 6 lakh"})}>Try a 6 lakh budget</button>}
+              <button disabled={loading} onClick={()=>setBriefModalOpen(true)}>Review for approval</button>
+            </div>
+          </section>
+        )}
+        <details key={plan?.plan_id || "empty"} open={!plan || !!plan.infeasible_reason} className="brief-editor">
+          <summary>Edit campaign brief and budget</summary>
         <BriefIntake
           constraints={plan?.constraints || DEFAULT_CONSTRAINTS}
           loading={loading}
@@ -306,6 +338,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
           onSubmitBrief={runInitialOrNewPlan}
         />
 
+        </details>
         {plan?.understanding && (
           <section className="card understood" aria-live="polite">
             <div className="section-label">How I read your brief ({plan.understanding.source})</div>
@@ -359,7 +392,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
         {plan?.mode === "DEGRADED_MODE" && (
           <div className="degraded-strip">
             <div>
-              <strong>DEGRADED_MODE Active:</strong> LLM narration bypassed ({plan.fallback_reason || "offline deterministic mode"}). All LightGBM forecasts, Split-CQR bands, and linearized MILP calculations remain 100% live and locked.
+              <strong>Using the offline explanation.</strong> Your plan still uses the trained forecasts and budget optimizer.
             </div>
             <span className="mono" style={{ fontSize: 11 }}>Firewall: {plan.firewall_verdict}</span>
           </div>
@@ -368,7 +401,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
         {plan && (
           <>
             {/* Millisecond Live Execution Trace Strip */}
-            <div className="trace-strip" aria-label="Execution Trace">
+            {lens === "math" && <div className="trace-strip" aria-label="Execution Trace">
               <span>Signals {plan.timings_ms.db_hydrate_ms ?? 0}ms</span>
               <span className="trace-sep">/</span>
               <span>MILP & CQR {plan.timings_ms.milp_arbiter_ms ?? 0}ms</span>
@@ -386,13 +419,13 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                   <span style={{ color: "var(--accent-ok)" }}>SSE {traceEvents.length} events</span>
                 </>
               )}
-            </div>
+            </div>}
 
             {/* Executive Verdict Card */}
             <section className="card">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap" }}>
                 <div style={{ maxWidth: 680 }}>
-                  <div className="section-label">Executive Allocation Verdict</div>
+                  <div className="section-label">Why this mix</div>
                   <p style={{ margin: 0, fontSize: 14, color: "var(--ink-primary)" }}>
                     {plan.executive_narration}
                   </p>
@@ -432,7 +465,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                     </div>
                   </div>
                   <div>
-                    <div className="verdict-metric-label">80% Portfolio Band (Monte Carlo, 2,000 draws, rho=0.25)</div>
+                    <div className="verdict-metric-label">Estimated views (4,000 simulations)</div>
                     <div className="verdict-metric-val" style={{ fontSize: 18 }}>
                       {formatViews(plan.total_views_q10)} - {formatViews(plan.total_views_q90)}
                     </div>
@@ -441,7 +474,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                     </div>
                   </div>
                   <div>
-                    <div className="verdict-metric-label">CRC Safe Floor</div>
+                    <div className="verdict-metric-label">Downside estimate</div>
                     <div className="verdict-metric-val">{formatViews(plan.crc_safe_floor_views)}</div>
                     <div className="verdict-metric-sub">Budget-weighted downside bound</div>
                   </div>
