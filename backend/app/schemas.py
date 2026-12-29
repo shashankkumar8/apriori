@@ -206,6 +206,7 @@ class PlanArtifact(BaseModel):
     parser_source: str = "explicit_form"
     assumption_pills: list[dict[str, Any]] = Field(default_factory=list)
     portfolio_simulation: dict[str, Any] = Field(default_factory=dict)
+    regret_certificate_pct: float | None = None
     opportunity_cost: list[str]
     falsification_triggers: list[str]
     cfo_cashflow: dict[str, Any]

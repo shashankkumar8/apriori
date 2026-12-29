@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27T18:14:34.337208+00:00",
+  "generated_at_utc": "2026-12-29T12:30:12.395208+00:00",
   "corpus": {
     "corpus_version": "yt_v1_20261227",
     "corpus_source": "youtube_api_v3",
@@ -10,7 +10,7 @@
   },
   "is_smoke_seed_only": false,
   "model_manifest": {
-    "model_artifact_sha256": "2513f847ef638c7be12750c170f6e85eb68011d101c0f79cc56af5b3b58d23e5",
+    "model_artifact_sha256": "8941d19630779055d418b6f63d1bc2e2b63b9f771e424649f57c2b9f69543cc3",
     "feature_schema_ver": "v1.0.0",
     "n_train_rows": 10032,
     "n_cal_rows": 3469,
@@ -20,6 +20,11 @@
     "cqr_q_hat_long": 0.05719,
     "cqr_const_half_width_short": 1.29778,
     "cqr_const_half_width_long": 1.35599,
+    "duan_smearing_factors_cal": {
+      "__global__": 2.2592,
+      "long": 2.4216,
+      "short": 1.9848
+    },
     "crc_eta": 1.0,
     "crc_calibrated_risk_bound": 0.0185,
     "cal_quantile_crossing_rate": 0.0
@@ -174,6 +179,14 @@
   },
   "check_4_policy_backtest": {
     "pricing_provenance": "simulated_price",
+    "decision_regret_conformal_cert": {
+      "method": "Decision-Regret Split Conformal Certificate (arXiv:2612.30058)",
+      "confidence_level": 0.8,
+      "n_cal_markets": 120,
+      "median_cal_regret_pct": 0.98,
+      "certified_regret_upper_bound_pct": 5.94,
+      "statement": "At 80% finite-sample confidence (exchangeable markets), portfolio Decision Regret vs. hindsight oracle is bounded <= 5.9%."
+    },
     "prior_assumptions_disclosure": {
       "diminishing_returns": {
         "1": 1.0,

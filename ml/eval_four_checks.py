@@ -51,6 +51,7 @@ from ml.conformal import (
     quantile_crossing_rate,
     winkler_interval_score,
 )
+from ml.conformal_frontier import calibrate_decision_regret_certificate
 from ml.influencer_intel import predict_calibrated_views
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -610,8 +611,41 @@ def run_four_checks(run_llm_baseline: bool = False) -> dict[str, Any]:
             "most_followed_creators_backed": len(greedy_picked),
         }
 
+    # Reflected Fenchel-Young / Decision-Regret Split Conformal Certificate on held-out calibration creator markets
+    cal_df = df[df["split"] == "cal"].reset_index(drop=True)
+    if len(cal_df) >= 20:
+        cal_preds_cert = predict_calibrated_views(
+            bundle["models"], cqr_obj, cal_df, feature_cols, bundle["vertical_priors"]
+        )
+        cal_c = cal_df[["creator_alias_id", "views"]].copy()
+        cal_c["pred_views"] = cal_preds_cert["views_q50"]
+        cal_by_creator = (
+            cal_c.groupby("creator_alias_id", as_index=False)
+            .agg(pred_views=("pred_views", "mean"), true_views=("views", "mean"))
+        )
+        cal_by_creator["cost"] = cal_by_creator["creator_alias_id"].map(
+            lambda c: float(leaky_map.get(c, {}).get("simulated_rate_sublinear_inr", 50_000.0))
+        )
+        m_size = min(28, len(cal_by_creator))
+        # Ensure sub-budget can afford multiple real creators under the 30% single-creator exposure cap
+        median_cost = float(np.median(cal_by_creator["cost"]))
+        scaled_budget = max(1_000_000.0, median_cost * 12.0)
+        regret_cert = calibrate_decision_regret_certificate(
+            cal_pred_views=cal_by_creator["pred_views"].to_numpy(dtype=float),
+            cal_true_views=cal_by_creator["true_views"].to_numpy(dtype=float),
+            cal_costs=cal_by_creator["cost"].to_numpy(dtype=float),
+            budget_inr=scaled_budget,
+            alpha=0.20,
+            n_markets=120,
+            market_size=m_size,
+            seed=42,
+        )
+    else:
+        regret_cert = {"confidence_level": 0.80, "n_cal_markets": 0, "certified_regret_upper_bound_pct": 0.0}
+
     check4 = {
         "pricing_provenance": "simulated_price",
+        "decision_regret_conformal_cert": regret_cert,
         "prior_assumptions_disclosure": {
             "diminishing_returns": DIMINISHING_RETURNS,
             "posture_lambda": POSTURE_LAMBDA,

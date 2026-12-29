@@ -95,6 +95,7 @@ from backend.app.schemas import (
 from backend.app.slo_burn import slo_burn_tracker
 from backend.app.tax_india import compute_portfolio_cfo_cashflow
 from backend.app.worker import run_worker_cycle
+from ml.conformal_frontier import solve_conformal_robust_satisficing
 
 redis_client = get_redis_client()
 plan_cache = SingleFlightPlanCache(redis_client, ttl_sec=600)
@@ -304,6 +305,21 @@ def _generate_plan_sync(
             f"({round(sim['portfolio_views_q10']):,} views, 4,000 draws, rho=0.25) across active uploads."
         )
 
+    regret_cert_pct: float | None = None
+    eval_path_cert = ARTIFACTS_DIR / "eval_report.json"
+    if eval_path_cert.exists():
+        try:
+            ev_c = load_json_cached(eval_path_cert)
+            val = (
+                ev_c.get("check_4_policy_backtest", {})
+                .get("decision_regret_conformal_cert", {})
+                .get("certified_regret_upper_bound_pct")
+            )
+            if val is not None:
+                regret_cert_pct = float(val)
+        except Exception:
+            regret_cert_pct = None
+
     plan_id = f"PLN-{uuid.uuid4().hex[:10].upper()}"
     draft = {
         "plan_id": plan_id,
@@ -321,6 +337,7 @@ def _generate_plan_sync(
         "total_views_q90": sim["portfolio_views_q90"],
         "crc_safe_floor_views": round(sim["portfolio_views_q10"] * crc_eta(), 1),
         "portfolio_simulation": sim,
+        "regret_certificate_pct": regret_cert_pct,
         "allocations": alloc_dicts,
         "tribunal_rulings": [r.model_dump() for r in bundle["tribunal_rulings"]],
         "efficiency_knee": [k.model_dump() for k in bundle["efficiency_knee"]],
@@ -472,6 +489,20 @@ async def create_plan(
     ops_registry.record_cache(cache_hit)
     if cache_hit:
         ops_registry.record_finops(used_llm=False)
+        fresh_cert = result.get("regret_certificate_pct")
+        ev_c_path = ARTIFACTS_DIR / "eval_report.json"
+        if ev_c_path.exists():
+            try:
+                val = (
+                    load_json_cached(ev_c_path)
+                    .get("check_4_policy_backtest", {})
+                    .get("decision_regret_conformal_cert", {})
+                    .get("certified_regret_upper_bound_pct")
+                )
+                if val is not None:
+                    fresh_cert = float(val)
+            except Exception:
+                pass
         # The maths is cached; the decision record is not. Each caller gets a fresh draft.
         result = {
             **result,
@@ -480,6 +511,7 @@ async def create_plan(
             "status": "DRAFT",
             "receipt_hmac": None,
             "request_id": request_id,
+            "regret_certificate_pct": fresh_cert,
         }
         result["plan_hash"] = compute_plan_hash(result)
         await asyncio.to_thread(persist_draft_revision, result)
@@ -914,6 +946,30 @@ def reconcile_plan_actuals(
     if not row:
         raise HTTPException(status_code=404, detail=f"Plan {plan_id} not found.")
     return reconcile_actual_views(row[0], req.actual_views_by_creator)
+
+
+class SatisficeRequest(BaseModel):
+    constraints: PlanConstraints
+    target_views_tau: float
+
+
+@app.post("/api/plan/satisfice")
+def satisfice_plan(req: SatisficeRequest) -> dict[str, Any]:
+    candidates, _ = load_candidate_pool_batched()
+    try:
+        with milp_bulkhead.acquire():
+            return solve_conformal_robust_satisficing(
+                candidates,
+                target_views_tau=float(req.target_views_tau),
+                budget_inr=float(req.constraints.budget_inr),
+                max_creator_share=float(req.constraints.max_creator_share),
+                pricing_regime=req.constraints.pricing_regime,
+                verticals=req.constraints.verticals or ([req.constraints.vertical] if req.constraints.vertical else None),
+            )
+    except BulkheadRejectedError as exc:
+        raise HTTPException(
+            status_code=503, detail=str(exc), headers={"Retry-After": "2"}
+        ) from exc
 
 
 @app.post("/api/trust/red-team")

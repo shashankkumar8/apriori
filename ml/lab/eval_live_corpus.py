@@ -38,6 +38,10 @@ import yaml
 from dotenv import load_dotenv
 from sklearn.linear_model import Ridge
 
+from ml.conformal_frontier import (
+    estimate_delay_to_memory_diagnostic,
+    run_tau_daci_phase_decomposed,
+)
 from ml.lab.duan_cvar import (
     apply_duan_smearing,
     fit_duan_smearing_factors,
@@ -401,7 +405,23 @@ def main() -> None:
     )
 
     # Calibration trio: Raw Quantile vs Format-Stratified Split CQR vs Delayed Adaptive Conformal
+    # Plus 2026 frontier: Delay-to-Memory ratio r = tau / L and Phase-Decomposed tau-DACI
+    cal_sorted = cal.sort_values("published_at").reset_index(drop=True)
+    cal_res_ordered = cal_sorted["log_views"].to_numpy(float) - _predict_q(_models, cal_sorted, cols)[:, 1]
+    embargo_days = int(cfg["corpus"]["maturation_embargo_days"])
+    d2m_diag = estimate_delay_to_memory_diagnostic(cal_res_ordered, delay_steps_tau=embargo_days)
+
     cal_scores = np.maximum(q_cal[:, 0] - cal["log_views"].to_numpy(float), cal["log_views"].to_numpy(float) - q_cal[:, 2])
+    test_scores = np.maximum(q_test[:, 0] - y_test, y_test - q_test[:, 2])
+    tau_daci_res = run_tau_daci_phase_decomposed(
+        cal_scores,
+        test_scores,
+        q_test[:, 0],
+        q_test[:, 2],
+        delay_tau=embargo_days,
+        target_alpha=0.20,
+    )
+
     fmt_cal = cal["format_type"].to_numpy()
     fmt_test = test["format_type"].to_numpy()
     global_off = _cqr_offset(cal_scores, 0.20)
@@ -415,8 +435,9 @@ def main() -> None:
         "Raw quantile model": (q_test[:, 0], q_test[:, 2]),
         "Format-stratified Split CQR": (q_test[:, 0] - test_offs, q_test[:, 2] + test_offs),
         "Delayed Adaptive Conformal": _delayed_adaptive_conformal(
-            cal_scores, test, q_test, embargo_days=int(cfg["corpus"]["maturation_embargo_days"])
+            cal_scores, test, q_test, embargo_days=embargo_days
         ),
+        "Phase-Decomposed tau-DACI": (tau_daci_res["lo"], tau_daci_res["hi"]),
     }
 
     week_s = test["published_at"].dt.tz_convert(None).dt.to_period("W").dt.start_time.dt.strftime("%d %b")
@@ -501,6 +522,12 @@ def main() -> None:
         "ablation": ablation,
         "gain_vs_best_simple": {"baseline": strongest, "pct": gain_pct, "ci95": gain_ci},
         "calibration": calibration,
+        "delay_to_memory_diagnostic": d2m_diag,
+        "tau_daci_summary": {
+            "delay_tau": tau_daci_res["delay_tau"],
+            "empirical_coverage": tau_daci_res["empirical_coverage"],
+            "final_mean_alpha": tau_daci_res["final_mean_alpha"],
+        },
         "rolling_origin": folds,
         "portfolio": portfolio,
         "llm_baseline": llm_baseline,
@@ -512,6 +539,14 @@ def main() -> None:
     print(f"[OK] Wrote unified 2026 real-corpus lab evidence -> {OUT_PATH}")
     print(f"  Gain vs {strongest}: {gain_pct:+.2f}% (95% CI {gain_ci})")
     print(f"  Portfolio total real views ({portfolio['windows']} fortnights): {portfolio['total_real_views']}")
+    print(
+        f"  Delay-to-Memory: ar1_phi={d2m_diag['ar1_phi']} | L={d2m_diag['memory_length_L_days']}d | "
+        f"r={d2m_diag['delay_to_memory_r']} ({d2m_diag['recommended_calibration']})"
+    )
+    print(
+        f"  Phase-Decomposed tau-DACI: cov={tau_daci_res['empirical_coverage']:.4f} | "
+        f"final_mean_alpha={tau_daci_res['final_mean_alpha']:.4f}"
+    )
 
 
 if __name__ == "__main__":
