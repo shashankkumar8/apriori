@@ -1,3 +1,7 @@
+[Launch React + FastAPI](https://apriori-studio.onrender.com) | [Source](https://github.com/shashankkumar8/apriori) | [Two-minute demo](deliverables/Apriori_demo.mp4) | [Docker setup and roadmap](docs/RELEASE_ROADMAP.md)
+
+The public studio uses the real frozen forecast outputs with live optimization, simulated prices and sandbox approvals. Allow time for the free service to wake up. Use fictional briefs. The shared demo database resets on restart.
+
 # Apriori — Pre-Spend Creator Capital Allocation Co-Pilot
 
 [Try the portable planner](https://apriori-campaign-desk.onrender.com) · [Offline setup and evaluation](START_HERE.md)

@@ -53,6 +53,22 @@ def audit_before_package(allow_smoke: bool = False) -> list[Path]:
     if not EVAL_PATH.exists():
         raise RuntimeError(f"Missing {EVAL_PATH}. Run ml.eval_four_checks first.")
     ev = json.loads(EVAL_PATH.read_text(encoding="utf-8"))
+    if not allow_smoke:
+        def artifact(path: str):
+            return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+        serving = artifact("reports/serving.json")
+        replay = artifact("reports/fair_replay.json")
+        manifest = artifact("ml/artifacts/model_manifest.json")
+        card = artifact("ml/artifacts/model_card.json")
+        if manifest["model_artifact_sha256"] != card["model_artifact_sha256"]:
+            raise RuntimeError("Model card differs from the frozen model manifest.")
+        if not ev["corpus"]["dataset_sha256"] == serving["meta"]["dataset_sha256"] == replay["dataset"]:
+            raise RuntimeError("Evaluation, rates and comparison refer to different datasets.")
+        prices = {row["creator_alias_id"] for row in serving["rates"]}
+        scores = artifact("ml/artifacts/creator_intel_scores.json")
+        if any(row["creator_alias_id"] not in prices for row in scores):
+            raise RuntimeError("Missing simulated rate for a scored creator.")
     if not allow_smoke and ev.get("is_smoke_seed_only", True):
         raise RuntimeError("Submission blocked: eval_report.json is still on smoke_seed, not youtube_api_v3.")
     if float(ev.get("check_3_calibration", {}).get("quantile_crossing_rate", 1.0)) != 0.0:
