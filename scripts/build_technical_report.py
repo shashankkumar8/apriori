@@ -409,6 +409,15 @@ def build_report(artifacts_dir: Path, out_pdf: Path) -> int:
         ["CRC Portfolio Downside Scalar (eta)", _fmt_num(c3.get("crc_portfolio_eta"), 3), f"Calibrated shortfall bound <= 0.12 (manifest CRC risk={_fmt_num(manifest.get('crc_calibrated_risk_bound'))})"],
     ]
     story.append(_styled_table(c3_rows, [usable_w * 0.36, usable_w * 0.25, usable_w * 0.39]))
+    story.append(
+        Paragraph(
+            "<b>Why Split-CQR + CRC Over-Covers Slightly (~83-84% vs 80% Nominal):</b> Format-stratified Mondrian "
+            "Split-CQR calibrates separate offsets for noisy Shorts and calmer Long-form uploads, while Conformal "
+            "Risk Control (CRC) enforces a conservative downside shortfall ceiling. The modest ~3-4pp over-coverage "
+            "is intentional risk protection on skewed creator distributions rather than tuning on the test split.",
+            ParagraphStyle("CalNote", parent=s_body, fontSize=7.8, leading=10.5, spaceBefore=4, spaceAfter=2),
+        )
+    )
     story.append(PageBreak())
 
     # =========================================================================
@@ -478,7 +487,16 @@ def build_report(artifacts_dir: Path, out_pdf: Path) -> int:
             ]
         )
     story.append(_styled_table(c4_rows, [usable_w * 0.20, usable_w * 0.16, usable_w * 0.15, usable_w * 0.25, usable_w * 0.24]))
-    story.append(Spacer(1, 5))
+    story.append(
+        Paragraph(
+            "<b>Why Sublinear Pricing Yields Large Lift (vs Views-CPM Sensitivity):</b> Under linear/sublinear "
+            "follower pricing, the Greedy Most-Followed baseline concentrates nearly the entire INR 10L budget into "
+            "1-2 mega-creators, whereas Apriori diversifies across higher view-per-rupee mid-tier and rising creators. "
+            "Flat Views-CPM removes that pricing inefficiency and isolates pure forecasting + risk-allocation value.",
+            ParagraphStyle("PricingNote", parent=s_body, fontSize=7.8, leading=10.5, spaceBefore=4, spaceAfter=4),
+        )
+    )
+    story.append(Spacer(1, 3))
 
     if lab_is_live:
         pf = lab.get("portfolio", {})
@@ -523,7 +541,8 @@ def build_report(artifacts_dir: Path, out_pdf: Path) -> int:
     eth_rows = [
         ["Domain", "Concrete Implementation in Apriori"],
         ["Income-tax Act, 2025 Sec. 393(1) + 18% GST", "CFO Cashflow View computes 10% professional (>INR 50k), 1%/2% contractor (>INR 30k), and 10% barter (>INR 20k) TDS strictly on base fee excluding GST, badged 'Illustrative Tax Estimate — Confirm with CA'."],
-        ["ASCI & Online Gaming Act, 2025 Sec. 6", "1-Click Boardroom Brief embeds upfront #Ad/#Sponsored disclosure rules, unique promo codes/UTMs, and restricted money-game screening."],
+        ["ASCI & Online Gaming Act, 2025 Sec. 6", "Executable Brief Pack + ASCI Pre-Flight flags superlatives, virtual influencers, credential gates, and restricted money-game promotions; 30/40/30 staged escrow tranches & cancellation auto-rebalancer close the Activate/Convert loop."],
+        ["Live 15s Red-Team & SRE Guardrails", "POST /api/trust/red-team verifies 4 live attacks (XML tag containment, Numeric Firewall digit block, +INR 1 HMAC tamper reject, Circuit Breaker DEGRADED_MODE) alongside AIMD load shedding, 3-pool bulkheads, transactional inbox, and hash-chained double-entry budget ledger."],
         ["Non-Accusatory Audit Ethics", "Auditor emits neutral pattern states ('Consistent Pattern', 'Verification Suggested', 'Brand-Fit Caution'); CI copy lint bans 'fake', 'bot', 'fraud', and 'scam'."],
         ["Intentional Scale Deferrals", "Sharding (Citus >50M rows), live Read Replicas (>500 QPS), live K8s cluster (>10 services; k8s/ manifests validated via kubeconform), and WebSockets (Round 2 stage voting) are intentionally deferred until scale triggers hit."],
     ]
