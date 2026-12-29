@@ -3,4 +3,11 @@
 **/__pycache__
 **/.env
 data
-ml/artifacts
+ml/artifacts/*
+!ml/artifacts/*.json
+.git
+.venv
+**/*.pkl
+**/*.parquet
+.local_blocklist.json
+config/seed_channels.txt

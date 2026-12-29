@@ -1,0 +1,2422 @@
+{
+  "rates": [
+    {
+      "creator_alias_id": "CR-001",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 1230000,
+      "simulated_rate_linear_inr": 517000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-002",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 220000,
+      "simulated_rate_linear_inr": 92000,
+      "simulated_rate_sublinear_inr": 152000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-003",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 606000,
+      "simulated_rate_linear_inr": 255000,
+      "simulated_rate_sublinear_inr": 326000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-004",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 415000,
+      "simulated_rate_linear_inr": 174000,
+      "simulated_rate_sublinear_inr": 245000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-005",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 5250000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 63000
+    },
+    {
+      "creator_alias_id": "CR-006",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 707000,
+      "simulated_rate_linear_inr": 297000,
+      "simulated_rate_sublinear_inr": 366000,
+      "simulated_rate_cpm_inr": 27000
+    },
+    {
+      "creator_alias_id": "CR-007",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 255000,
+      "simulated_rate_linear_inr": 107000,
+      "simulated_rate_sublinear_inr": 170000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-008",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 21700,
+      "simulated_rate_linear_inr": 18000,
+      "simulated_rate_sublinear_inr": 27000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-009",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 140000,
+      "simulated_rate_linear_inr": 59000,
+      "simulated_rate_sublinear_inr": 109000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-010",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 274000,
+      "simulated_rate_linear_inr": 115000,
+      "simulated_rate_sublinear_inr": 180000,
+      "simulated_rate_cpm_inr": 230000
+    },
+    {
+      "creator_alias_id": "CR-011",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 2460000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-012",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 8700000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 80000
+    },
+    {
+      "creator_alias_id": "CR-013",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 109000,
+      "simulated_rate_linear_inr": 46000,
+      "simulated_rate_sublinear_inr": 90000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-014",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 3510000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 22000
+    },
+    {
+      "creator_alias_id": "CR-015",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 288000,
+      "simulated_rate_linear_inr": 121000,
+      "simulated_rate_sublinear_inr": 186000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-016",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 1840000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 68000
+    },
+    {
+      "creator_alias_id": "CR-017",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 4950000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-018",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 6660000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 53000
+    },
+    {
+      "creator_alias_id": "CR-019",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 2040000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 28000
+    },
+    {
+      "creator_alias_id": "CR-020",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 133000,
+      "simulated_rate_linear_inr": 56000,
+      "simulated_rate_sublinear_inr": 104000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-021",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 8060000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 550000
+    },
+    {
+      "creator_alias_id": "CR-022",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 802000,
+      "simulated_rate_linear_inr": 337000,
+      "simulated_rate_sublinear_inr": 402000,
+      "simulated_rate_cpm_inr": 85000
+    },
+    {
+      "creator_alias_id": "CR-023",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 302000,
+      "simulated_rate_linear_inr": 127000,
+      "simulated_rate_sublinear_inr": 193000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-024",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 735000,
+      "simulated_rate_linear_inr": 309000,
+      "simulated_rate_sublinear_inr": 377000,
+      "simulated_rate_cpm_inr": 116000
+    },
+    {
+      "creator_alias_id": "CR-025",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 917000,
+      "simulated_rate_linear_inr": 385000,
+      "simulated_rate_sublinear_inr": 444000,
+      "simulated_rate_cpm_inr": 40000
+    },
+    {
+      "creator_alias_id": "CR-026",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 3400000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 28000
+    },
+    {
+      "creator_alias_id": "CR-027",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 794000,
+      "simulated_rate_linear_inr": 333000,
+      "simulated_rate_sublinear_inr": 399000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-028",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 4800000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 66000
+    },
+    {
+      "creator_alias_id": "CR-030",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 3060000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 153000
+    },
+    {
+      "creator_alias_id": "CR-031",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 261000,
+      "simulated_rate_linear_inr": 110000,
+      "simulated_rate_sublinear_inr": 173000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-032",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 6720000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-033",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 2700000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-034",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 2010000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-035",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 820000,
+      "simulated_rate_linear_inr": 344000,
+      "simulated_rate_sublinear_inr": 409000,
+      "simulated_rate_cpm_inr": 69000
+    },
+    {
+      "creator_alias_id": "CR-036",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 1160000,
+      "simulated_rate_linear_inr": 487000,
+      "simulated_rate_sublinear_inr": 530000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-037",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 7210000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-038",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 13200,
+      "simulated_rate_linear_inr": 18000,
+      "simulated_rate_sublinear_inr": 18000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-039",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 8260000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 48000
+    },
+    {
+      "creator_alias_id": "CR-040",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 7200000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 47000
+    },
+    {
+      "creator_alias_id": "CR-041",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 1720000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 37000
+    },
+    {
+      "creator_alias_id": "CR-042",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 1470000,
+      "simulated_rate_linear_inr": 617000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 67000
+    },
+    {
+      "creator_alias_id": "CR-043",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 2340000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 32000
+    },
+    {
+      "creator_alias_id": "CR-044",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 6170000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 30000
+    },
+    {
+      "creator_alias_id": "CR-045",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 296000,
+      "simulated_rate_linear_inr": 124000,
+      "simulated_rate_sublinear_inr": 190000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-046",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 265000,
+      "simulated_rate_linear_inr": 111000,
+      "simulated_rate_sublinear_inr": 175000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-047",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 2680000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 550000
+    },
+    {
+      "creator_alias_id": "CR-048",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 4580000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 59000
+    },
+    {
+      "creator_alias_id": "CR-049",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 985000,
+      "simulated_rate_linear_inr": 414000,
+      "simulated_rate_sublinear_inr": 469000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-050",
+      "vertical": "skincare_beauty",
+      "current_subscribers": 156000,
+      "simulated_rate_linear_inr": 66000,
+      "simulated_rate_sublinear_inr": 118000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-051",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 23700000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 39000
+    },
+    {
+      "creator_alias_id": "CR-052",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 10600,
+      "simulated_rate_linear_inr": 18000,
+      "simulated_rate_sublinear_inr": 18000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-053",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 208000,
+      "simulated_rate_linear_inr": 87000,
+      "simulated_rate_sublinear_inr": 146000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-054",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 4540000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 86000
+    },
+    {
+      "creator_alias_id": "CR-055",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 5000000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 75000
+    },
+    {
+      "creator_alias_id": "CR-056",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 14600,
+      "simulated_rate_linear_inr": 18000,
+      "simulated_rate_sublinear_inr": 20000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-057",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 15500000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 48000
+    },
+    {
+      "creator_alias_id": "CR-058",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 216000,
+      "simulated_rate_linear_inr": 91000,
+      "simulated_rate_sublinear_inr": 150000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-059",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 10000000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 70000
+    },
+    {
+      "creator_alias_id": "CR-060",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 23200000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 550000
+    },
+    {
+      "creator_alias_id": "CR-061",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 14900,
+      "simulated_rate_linear_inr": 18000,
+      "simulated_rate_sublinear_inr": 20000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-062",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 5810000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 103000
+    },
+    {
+      "creator_alias_id": "CR-063",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 4520000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-064",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 317000,
+      "simulated_rate_linear_inr": 133000,
+      "simulated_rate_sublinear_inr": 200000,
+      "simulated_rate_cpm_inr": 30000
+    },
+    {
+      "creator_alias_id": "CR-065",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 195000,
+      "simulated_rate_linear_inr": 82000,
+      "simulated_rate_sublinear_inr": 139000,
+      "simulated_rate_cpm_inr": 80000
+    },
+    {
+      "creator_alias_id": "CR-066",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 59000,
+      "simulated_rate_linear_inr": 25000,
+      "simulated_rate_sublinear_inr": 57000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-067",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 2900000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-068",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 111000,
+      "simulated_rate_linear_inr": 47000,
+      "simulated_rate_sublinear_inr": 91000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-069",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 29000,
+      "simulated_rate_linear_inr": 18000,
+      "simulated_rate_sublinear_inr": 33000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-070",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 29500,
+      "simulated_rate_linear_inr": 18000,
+      "simulated_rate_sublinear_inr": 34000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-071",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 1060000,
+      "simulated_rate_linear_inr": 445000,
+      "simulated_rate_sublinear_inr": 496000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-072",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 5240000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 151000
+    },
+    {
+      "creator_alias_id": "CR-073",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 1590000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 49000
+    },
+    {
+      "creator_alias_id": "CR-074",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 4170000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-075",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 4350000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 30000
+    },
+    {
+      "creator_alias_id": "CR-076",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 15600000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 150000
+    },
+    {
+      "creator_alias_id": "CR-077",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 959000,
+      "simulated_rate_linear_inr": 403000,
+      "simulated_rate_sublinear_inr": 460000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-078",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 1340000,
+      "simulated_rate_linear_inr": 563000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-079",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 20600000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-080",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 157000,
+      "simulated_rate_linear_inr": 66000,
+      "simulated_rate_sublinear_inr": 118000,
+      "simulated_rate_cpm_inr": 20000
+    },
+    {
+      "creator_alias_id": "CR-081",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 727000,
+      "simulated_rate_linear_inr": 305000,
+      "simulated_rate_sublinear_inr": 373000,
+      "simulated_rate_cpm_inr": 127000
+    },
+    {
+      "creator_alias_id": "CR-082",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 70700,
+      "simulated_rate_linear_inr": 30000,
+      "simulated_rate_sublinear_inr": 65000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-083",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 3010000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-084",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 570000,
+      "simulated_rate_linear_inr": 239000,
+      "simulated_rate_sublinear_inr": 311000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-085",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 40500,
+      "simulated_rate_linear_inr": 18000,
+      "simulated_rate_sublinear_inr": 43000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-086",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 1080000,
+      "simulated_rate_linear_inr": 454000,
+      "simulated_rate_sublinear_inr": 503000,
+      "simulated_rate_cpm_inr": 23000
+    },
+    {
+      "creator_alias_id": "CR-087",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 1960000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 550000
+    },
+    {
+      "creator_alias_id": "CR-088",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 1020000,
+      "simulated_rate_linear_inr": 428000,
+      "simulated_rate_sublinear_inr": 481000,
+      "simulated_rate_cpm_inr": 98000
+    },
+    {
+      "creator_alias_id": "CR-089",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 1400000,
+      "simulated_rate_linear_inr": 588000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-090",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 7500000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-091",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 4870000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 550000
+    },
+    {
+      "creator_alias_id": "CR-092",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 3580000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 550000
+    },
+    {
+      "creator_alias_id": "CR-093",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 12000000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-094",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 1550000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-095",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 3330000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 39000
+    },
+    {
+      "creator_alias_id": "CR-096",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 979000,
+      "simulated_rate_linear_inr": 411000,
+      "simulated_rate_sublinear_inr": 467000,
+      "simulated_rate_cpm_inr": 361000
+    },
+    {
+      "creator_alias_id": "CR-097",
+      "vertical": "college_lifestyle",
+      "current_subscribers": 24000,
+      "simulated_rate_linear_inr": 18000,
+      "simulated_rate_sublinear_inr": 29000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-098",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 7830000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 286000
+    },
+    {
+      "creator_alias_id": "CR-099",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 3320000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-100",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 1090000,
+      "simulated_rate_linear_inr": 458000,
+      "simulated_rate_sublinear_inr": 506000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-101",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 47400,
+      "simulated_rate_linear_inr": 20000,
+      "simulated_rate_sublinear_inr": 48000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-102",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 1070000,
+      "simulated_rate_linear_inr": 449000,
+      "simulated_rate_sublinear_inr": 499000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-103",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 1580000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 51000
+    },
+    {
+      "creator_alias_id": "CR-104",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 2950000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 30000
+    },
+    {
+      "creator_alias_id": "CR-105",
+      "vertical": "food_beverages",
+      "current_subscribers": 128000,
+      "simulated_rate_linear_inr": 54000,
+      "simulated_rate_sublinear_inr": 102000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-106",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 1560000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 59000
+    },
+    {
+      "creator_alias_id": "CR-107",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 4880000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-108",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 16600,
+      "simulated_rate_linear_inr": 18000,
+      "simulated_rate_sublinear_inr": 22000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-109",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 3820000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 77000
+    },
+    {
+      "creator_alias_id": "CR-110",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 37500000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 550000
+    },
+    {
+      "creator_alias_id": "CR-111",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 4590000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 40000
+    },
+    {
+      "creator_alias_id": "CR-112",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 5030000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 201000
+    },
+    {
+      "creator_alias_id": "CR-113",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 718000,
+      "simulated_rate_linear_inr": 302000,
+      "simulated_rate_sublinear_inr": 370000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-114",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 645000,
+      "simulated_rate_linear_inr": 271000,
+      "simulated_rate_sublinear_inr": 341000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-115",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 2080000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-116",
+      "vertical": "food_beverages",
+      "current_subscribers": 8040000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-117",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 855000,
+      "simulated_rate_linear_inr": 359000,
+      "simulated_rate_sublinear_inr": 422000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-118",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 113000,
+      "simulated_rate_linear_inr": 47000,
+      "simulated_rate_sublinear_inr": 92000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-119",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 1180000,
+      "simulated_rate_linear_inr": 496000,
+      "simulated_rate_sublinear_inr": 537000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-120",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 1220000,
+      "simulated_rate_linear_inr": 512000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-121",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 8080000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-122",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 2190000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 34000
+    },
+    {
+      "creator_alias_id": "CR-123",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 7550000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-124",
+      "vertical": "food_beverages",
+      "current_subscribers": 3740000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 40000
+    },
+    {
+      "creator_alias_id": "CR-125",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 2680000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 25000
+    },
+    {
+      "creator_alias_id": "CR-126",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 5220000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 23000
+    },
+    {
+      "creator_alias_id": "CR-127",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 5770000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 154000
+    },
+    {
+      "creator_alias_id": "CR-128",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 9440000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 89000
+    },
+    {
+      "creator_alias_id": "CR-129",
+      "vertical": "food_beverages",
+      "current_subscribers": 3080000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 73000
+    },
+    {
+      "creator_alias_id": "CR-130",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 323000,
+      "simulated_rate_linear_inr": 136000,
+      "simulated_rate_sublinear_inr": 203000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-131",
+      "vertical": "food_beverages",
+      "current_subscribers": 8040000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 20000
+    },
+    {
+      "creator_alias_id": "CR-132",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 3090000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 31000
+    },
+    {
+      "creator_alias_id": "CR-133",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 4270000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 231000
+    },
+    {
+      "creator_alias_id": "CR-134",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 21500000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 550000
+    },
+    {
+      "creator_alias_id": "CR-135",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 4870000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 22000
+    },
+    {
+      "creator_alias_id": "CR-136",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 12500000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 217000
+    },
+    {
+      "creator_alias_id": "CR-137",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 3120000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-138",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 175000,
+      "simulated_rate_linear_inr": 74000,
+      "simulated_rate_sublinear_inr": 128000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-139",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 1250000,
+      "simulated_rate_linear_inr": 525000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 115000
+    },
+    {
+      "creator_alias_id": "CR-140",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 2240000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 49000
+    },
+    {
+      "creator_alias_id": "CR-141",
+      "vertical": "food_beverages",
+      "current_subscribers": 1170000,
+      "simulated_rate_linear_inr": 491000,
+      "simulated_rate_sublinear_inr": 534000,
+      "simulated_rate_cpm_inr": 37000
+    },
+    {
+      "creator_alias_id": "CR-142",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 1170000,
+      "simulated_rate_linear_inr": 491000,
+      "simulated_rate_sublinear_inr": 534000,
+      "simulated_rate_cpm_inr": 41000
+    },
+    {
+      "creator_alias_id": "CR-143",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 1820000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-144",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 1070000,
+      "simulated_rate_linear_inr": 449000,
+      "simulated_rate_sublinear_inr": 499000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-145",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 3540000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 59000
+    },
+    {
+      "creator_alias_id": "CR-146",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 951000,
+      "simulated_rate_linear_inr": 399000,
+      "simulated_rate_sublinear_inr": 457000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-147",
+      "vertical": "tech_gadgets",
+      "current_subscribers": 1690000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 92000
+    },
+    {
+      "creator_alias_id": "CR-148",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 229000,
+      "simulated_rate_linear_inr": 96000,
+      "simulated_rate_sublinear_inr": 157000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-150",
+      "vertical": "fitness_nutrition",
+      "current_subscribers": 904000,
+      "simulated_rate_linear_inr": 380000,
+      "simulated_rate_sublinear_inr": 440000,
+      "simulated_rate_cpm_inr": 55000
+    },
+    {
+      "creator_alias_id": "CR-151",
+      "vertical": "food_beverages",
+      "current_subscribers": 2300000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 49000
+    },
+    {
+      "creator_alias_id": "CR-152",
+      "vertical": "food_beverages",
+      "current_subscribers": 72200,
+      "simulated_rate_linear_inr": 30000,
+      "simulated_rate_sublinear_inr": 66000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-153",
+      "vertical": "food_beverages",
+      "current_subscribers": 759000,
+      "simulated_rate_linear_inr": 319000,
+      "simulated_rate_sublinear_inr": 386000,
+      "simulated_rate_cpm_inr": 47000
+    },
+    {
+      "creator_alias_id": "CR-154",
+      "vertical": "food_beverages",
+      "current_subscribers": 564000,
+      "simulated_rate_linear_inr": 237000,
+      "simulated_rate_sublinear_inr": 309000,
+      "simulated_rate_cpm_inr": 111000
+    },
+    {
+      "creator_alias_id": "CR-155",
+      "vertical": "food_beverages",
+      "current_subscribers": 12200000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 21000
+    },
+    {
+      "creator_alias_id": "CR-156",
+      "vertical": "food_beverages",
+      "current_subscribers": 2700000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-157",
+      "vertical": "food_beverages",
+      "current_subscribers": 1410000,
+      "simulated_rate_linear_inr": 592000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 35000
+    },
+    {
+      "creator_alias_id": "CR-158",
+      "vertical": "food_beverages",
+      "current_subscribers": 3590000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-159",
+      "vertical": "food_beverages",
+      "current_subscribers": 1700000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 77000
+    },
+    {
+      "creator_alias_id": "CR-160",
+      "vertical": "food_beverages",
+      "current_subscribers": 1490000,
+      "simulated_rate_linear_inr": 626000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 55000
+    },
+    {
+      "creator_alias_id": "CR-161",
+      "vertical": "food_beverages",
+      "current_subscribers": 1110000,
+      "simulated_rate_linear_inr": 466000,
+      "simulated_rate_sublinear_inr": 513000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-162",
+      "vertical": "food_beverages",
+      "current_subscribers": 2110000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 59000
+    },
+    {
+      "creator_alias_id": "CR-163",
+      "vertical": "food_beverages",
+      "current_subscribers": 1790000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 69000
+    },
+    {
+      "creator_alias_id": "CR-164",
+      "vertical": "food_beverages",
+      "current_subscribers": 138000,
+      "simulated_rate_linear_inr": 58000,
+      "simulated_rate_sublinear_inr": 107000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-165",
+      "vertical": "food_beverages",
+      "current_subscribers": 5310000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 278000
+    },
+    {
+      "creator_alias_id": "CR-166",
+      "vertical": "food_beverages",
+      "current_subscribers": 720000,
+      "simulated_rate_linear_inr": 302000,
+      "simulated_rate_sublinear_inr": 371000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-167",
+      "vertical": "food_beverages",
+      "current_subscribers": 912000,
+      "simulated_rate_linear_inr": 383000,
+      "simulated_rate_sublinear_inr": 443000,
+      "simulated_rate_cpm_inr": 76000
+    },
+    {
+      "creator_alias_id": "CR-168",
+      "vertical": "food_beverages",
+      "current_subscribers": 1160000,
+      "simulated_rate_linear_inr": 487000,
+      "simulated_rate_sublinear_inr": 530000,
+      "simulated_rate_cpm_inr": 53000
+    },
+    {
+      "creator_alias_id": "CR-169",
+      "vertical": "food_beverages",
+      "current_subscribers": 882000,
+      "simulated_rate_linear_inr": 370000,
+      "simulated_rate_sublinear_inr": 432000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-170",
+      "vertical": "food_beverages",
+      "current_subscribers": 497000,
+      "simulated_rate_linear_inr": 209000,
+      "simulated_rate_sublinear_inr": 281000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-171",
+      "vertical": "food_beverages",
+      "current_subscribers": 9090000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 24000
+    },
+    {
+      "creator_alias_id": "CR-172",
+      "vertical": "food_beverages",
+      "current_subscribers": 2310000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 32000
+    },
+    {
+      "creator_alias_id": "CR-173",
+      "vertical": "food_beverages",
+      "current_subscribers": 398000,
+      "simulated_rate_linear_inr": 167000,
+      "simulated_rate_sublinear_inr": 238000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-174",
+      "vertical": "food_beverages",
+      "current_subscribers": 102000,
+      "simulated_rate_linear_inr": 43000,
+      "simulated_rate_sublinear_inr": 86000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-175",
+      "vertical": "food_beverages",
+      "current_subscribers": 1480000,
+      "simulated_rate_linear_inr": 622000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 297000
+    },
+    {
+      "creator_alias_id": "CR-176",
+      "vertical": "food_beverages",
+      "current_subscribers": 6270000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 47000
+    },
+    {
+      "creator_alias_id": "CR-177",
+      "vertical": "food_beverages",
+      "current_subscribers": 575000,
+      "simulated_rate_linear_inr": 242000,
+      "simulated_rate_sublinear_inr": 313000,
+      "simulated_rate_cpm_inr": 29000
+    },
+    {
+      "creator_alias_id": "CR-178",
+      "vertical": "food_beverages",
+      "current_subscribers": 3010000,
+      "simulated_rate_linear_inr": 650000,
+      "simulated_rate_sublinear_inr": 550000,
+      "simulated_rate_cpm_inr": 120000
+    },
+    {
+      "creator_alias_id": "CR-179",
+      "vertical": "food_beverages",
+      "current_subscribers": 114000,
+      "simulated_rate_linear_inr": 48000,
+      "simulated_rate_sublinear_inr": 93000,
+      "simulated_rate_cpm_inr": 18000
+    },
+    {
+      "creator_alias_id": "CR-180",
+      "vertical": "food_beverages",
+      "current_subscribers": 940000,
+      "simulated_rate_linear_inr": 395000,
+      "simulated_rate_sublinear_inr": 453000,
+      "simulated_rate_cpm_inr": 53000
+    }
+  ],
+  "outcomes": {
+    "CR-001": {
+      "n_test_posts": 128,
+      "realized_mean_views": 40629.6,
+      "realized_median_views": 16323.5,
+      "realized_mean_likes": 522.4
+    },
+    "CR-002": {
+      "n_test_posts": 37,
+      "realized_mean_views": 200828.6,
+      "realized_median_views": 43344.0,
+      "realized_mean_likes": 4181.1
+    },
+    "CR-003": {
+      "n_test_posts": 166,
+      "realized_mean_views": 6389.8,
+      "realized_median_views": 4813.5,
+      "realized_mean_likes": 125.2
+    },
+    "CR-005": {
+      "n_test_posts": 128,
+      "realized_mean_views": 378778.0,
+      "realized_median_views": 217958.5,
+      "realized_mean_likes": 15079.6
+    },
+    "CR-006": {
+      "n_test_posts": 78,
+      "realized_mean_views": 104670.4,
+      "realized_median_views": 67509.0,
+      "realized_mean_likes": 1433.1
+    },
+    "CR-007": {
+      "n_test_posts": 72,
+      "realized_mean_views": 129651.9,
+      "realized_median_views": 17583.0,
+      "realized_mean_likes": 611.9
+    },
+    "CR-008": {
+      "n_test_posts": 55,
+      "realized_mean_views": 1825.2,
+      "realized_median_views": 1158.0,
+      "realized_mean_likes": 0.0
+    },
+    "CR-010": {
+      "n_test_posts": 42,
+      "realized_mean_views": 697655.4,
+      "realized_median_views": 589611.5,
+      "realized_mean_likes": 25514.4
+    },
+    "CR-012": {
+      "n_test_posts": 53,
+      "realized_mean_views": 430773.8,
+      "realized_median_views": 237138.0,
+      "realized_mean_likes": 8337.4
+    },
+    "CR-013": {
+      "n_test_posts": 84,
+      "realized_mean_views": 16764.9,
+      "realized_median_views": 1651.5,
+      "realized_mean_likes": 178.0
+    },
+    "CR-014": {
+      "n_test_posts": 38,
+      "realized_mean_views": 110896.8,
+      "realized_median_views": 72532.5,
+      "realized_mean_likes": 1007.7
+    },
+    "CR-015": {
+      "n_test_posts": 2,
+      "realized_mean_views": 17740.0,
+      "realized_median_views": 17740.0,
+      "realized_mean_likes": 462.0
+    },
+    "CR-016": {
+      "n_test_posts": 61,
+      "realized_mean_views": 446653.9,
+      "realized_median_views": 183013.0,
+      "realized_mean_likes": 6670.9
+    },
+    "CR-018": {
+      "n_test_posts": 52,
+      "realized_mean_views": 750234.0,
+      "realized_median_views": 286836.5,
+      "realized_mean_likes": 7510.7
+    },
+    "CR-019": {
+      "n_test_posts": 35,
+      "realized_mean_views": 173384.7,
+      "realized_median_views": 105418.0,
+      "realized_mean_likes": 1221.5
+    },
+    "CR-020": {
+      "n_test_posts": 60,
+      "realized_mean_views": 14347.5,
+      "realized_median_views": 10466.5,
+      "realized_mean_likes": 275.5
+    },
+    "CR-021": {
+      "n_test_posts": 24,
+      "realized_mean_views": 1832249.0,
+      "realized_median_views": 1515551.0,
+      "realized_mean_likes": 48983.8
+    },
+    "CR-022": {
+      "n_test_posts": 15,
+      "realized_mean_views": 225001.0,
+      "realized_median_views": 148189.0,
+      "realized_mean_likes": 2229.7
+    },
+    "CR-023": {
+      "n_test_posts": 57,
+      "realized_mean_views": 68360.3,
+      "realized_median_views": 60727.0,
+      "realized_mean_likes": 1212.0
+    },
+    "CR-024": {
+      "n_test_posts": 21,
+      "realized_mean_views": 417652.8,
+      "realized_median_views": 352882.0,
+      "realized_mean_likes": 10590.8
+    },
+    "CR-025": {
+      "n_test_posts": 21,
+      "realized_mean_views": 240044.2,
+      "realized_median_views": 141080.0,
+      "realized_mean_likes": 4911.7
+    },
+    "CR-026": {
+      "n_test_posts": 58,
+      "realized_mean_views": 131984.5,
+      "realized_median_views": 64124.5,
+      "realized_mean_likes": 2264.2
+    },
+    "CR-027": {
+      "n_test_posts": 177,
+      "realized_mean_views": 1337.1,
+      "realized_median_views": 434.0,
+      "realized_mean_likes": 5.7
+    },
+    "CR-028": {
+      "n_test_posts": 24,
+      "realized_mean_views": 1280482.0,
+      "realized_median_views": 315410.0,
+      "realized_mean_likes": 14231.6
+    },
+    "CR-030": {
+      "n_test_posts": 21,
+      "realized_mean_views": 1214418.1,
+      "realized_median_views": 1037578.0,
+      "realized_mean_likes": 23424.5
+    },
+    "CR-031": {
+      "n_test_posts": 43,
+      "realized_mean_views": 57096.1,
+      "realized_median_views": 1371.0,
+      "realized_mean_likes": 44.8
+    },
+    "CR-032": {
+      "n_test_posts": 55,
+      "realized_mean_views": 88316.2,
+      "realized_median_views": 32178.0,
+      "realized_mean_likes": 1477.8
+    },
+    "CR-033": {
+      "n_test_posts": 157,
+      "realized_mean_views": 29294.3,
+      "realized_median_views": 3135.0,
+      "realized_mean_likes": 311.7
+    },
+    "CR-035": {
+      "n_test_posts": 34,
+      "realized_mean_views": 362480.1,
+      "realized_median_views": 205616.0,
+      "realized_mean_likes": 5733.4
+    },
+    "CR-036": {
+      "n_test_posts": 4,
+      "realized_mean_views": 4030.2,
+      "realized_median_views": 4001.0,
+      "realized_mean_likes": 139.2
+    },
+    "CR-037": {
+      "n_test_posts": 73,
+      "realized_mean_views": 73271.0,
+      "realized_median_views": 31933.0,
+      "realized_mean_likes": 2597.6
+    },
+    "CR-038": {
+      "n_test_posts": 56,
+      "realized_mean_views": 6466.5,
+      "realized_median_views": 920.0,
+      "realized_mean_likes": 34.9
+    },
+    "CR-039": {
+      "n_test_posts": 3,
+      "realized_mean_views": 1606204.3,
+      "realized_median_views": 1315722.0,
+      "realized_mean_likes": 15732.7
+    },
+    "CR-040": {
+      "n_test_posts": 100,
+      "realized_mean_views": 366977.1,
+      "realized_median_views": 155899.0,
+      "realized_mean_likes": 7124.4
+    },
+    "CR-041": {
+      "n_test_posts": 55,
+      "realized_mean_views": 322327.3,
+      "realized_median_views": 99840.0,
+      "realized_mean_likes": 4533.3
+    },
+    "CR-042": {
+      "n_test_posts": 177,
+      "realized_mean_views": 569632.3,
+      "realized_median_views": 246894.0,
+      "realized_mean_likes": 24991.2
+    },
+    "CR-043": {
+      "n_test_posts": 11,
+      "realized_mean_views": 220707.5,
+      "realized_median_views": 166869.0,
+      "realized_mean_likes": 3835.5
+    },
+    "CR-044": {
+      "n_test_posts": 45,
+      "realized_mean_views": 264059.1,
+      "realized_median_views": 118230.0,
+      "realized_mean_likes": 2350.8
+    },
+    "CR-045": {
+      "n_test_posts": 39,
+      "realized_mean_views": 7962.6,
+      "realized_median_views": 3977.0,
+      "realized_mean_likes": 128.6
+    },
+    "CR-046": {
+      "n_test_posts": 25,
+      "realized_mean_views": 288493.4,
+      "realized_median_views": 75548.0,
+      "realized_mean_likes": 8999.9
+    },
+    "CR-047": {
+      "n_test_posts": 55,
+      "realized_mean_views": 4780954.9,
+      "realized_median_views": 3179885.0,
+      "realized_mean_likes": 126480.8
+    },
+    "CR-048": {
+      "n_test_posts": 12,
+      "realized_mean_views": 339805.7,
+      "realized_median_views": 232721.0,
+      "realized_mean_likes": 4641.5
+    },
+    "CR-049": {
+      "n_test_posts": 185,
+      "realized_mean_views": 83632.6,
+      "realized_median_views": 32980.0,
+      "realized_mean_likes": 3379.7
+    },
+    "CR-050": {
+      "n_test_posts": 27,
+      "realized_mean_views": 2058.7,
+      "realized_median_views": 1795.0,
+      "realized_mean_likes": 30.3
+    },
+    "CR-051": {
+      "n_test_posts": 80,
+      "realized_mean_views": 281250.5,
+      "realized_median_views": 139454.0,
+      "realized_mean_likes": 3785.9
+    },
+    "CR-052": {
+      "n_test_posts": 14,
+      "realized_mean_views": 1982.1,
+      "realized_median_views": 1380.5,
+      "realized_mean_likes": 1.6
+    },
+    "CR-053": {
+      "n_test_posts": 79,
+      "realized_mean_views": 156801.2,
+      "realized_median_views": 26158.0,
+      "realized_mean_likes": 4257.2
+    },
+    "CR-054": {
+      "n_test_posts": 136,
+      "realized_mean_views": 427973.4,
+      "realized_median_views": 301874.5,
+      "realized_mean_likes": 14158.3
+    },
+    "CR-055": {
+      "n_test_posts": 87,
+      "realized_mean_views": 356645.6,
+      "realized_median_views": 316572.0,
+      "realized_mean_likes": 14957.6
+    },
+    "CR-057": {
+      "n_test_posts": 154,
+      "realized_mean_views": 256928.0,
+      "realized_median_views": 187726.5,
+      "realized_mean_likes": 4239.5
+    },
+    "CR-058": {
+      "n_test_posts": 73,
+      "realized_mean_views": 173969.3,
+      "realized_median_views": 22064.0,
+      "realized_mean_likes": 4743.8
+    },
+    "CR-059": {
+      "n_test_posts": 24,
+      "realized_mean_views": 440976.8,
+      "realized_median_views": 301833.5,
+      "realized_mean_likes": 9601.6
+    },
+    "CR-060": {
+      "n_test_posts": 16,
+      "realized_mean_views": 13453158.1,
+      "realized_median_views": 10110799.0,
+      "realized_mean_likes": 243657.1
+    },
+    "CR-061": {
+      "n_test_posts": 8,
+      "realized_mean_views": 6801.0,
+      "realized_median_views": 82.0,
+      "realized_mean_likes": 2.9
+    },
+    "CR-062": {
+      "n_test_posts": 70,
+      "realized_mean_views": 728468.6,
+      "realized_median_views": 393542.5,
+      "realized_mean_likes": 13685.8
+    },
+    "CR-063": {
+      "n_test_posts": 91,
+      "realized_mean_views": 37692.5,
+      "realized_median_views": 16185.0,
+      "realized_mean_likes": 493.3
+    },
+    "CR-064": {
+      "n_test_posts": 58,
+      "realized_mean_views": 330559.3,
+      "realized_median_views": 93171.0,
+      "realized_mean_likes": 7250.3
+    },
+    "CR-065": {
+      "n_test_posts": 43,
+      "realized_mean_views": 224116.1,
+      "realized_median_views": 182717.0,
+      "realized_mean_likes": 4699.0
+    },
+    "CR-067": {
+      "n_test_posts": 190,
+      "realized_mean_views": 120452.4,
+      "realized_median_views": 54448.5,
+      "realized_mean_likes": 3464.2
+    },
+    "CR-068": {
+      "n_test_posts": 11,
+      "realized_mean_views": 129128.1,
+      "realized_median_views": 83695.0,
+      "realized_mean_likes": 3210.6
+    },
+    "CR-069": {
+      "n_test_posts": 18,
+      "realized_mean_views": 1101.3,
+      "realized_median_views": 792.5,
+      "realized_mean_likes": 15.6
+    },
+    "CR-070": {
+      "n_test_posts": 152,
+      "realized_mean_views": 5258.5,
+      "realized_median_views": 3288.0,
+      "realized_mean_likes": 59.5
+    },
+    "CR-072": {
+      "n_test_posts": 111,
+      "realized_mean_views": 705023.8,
+      "realized_median_views": 543626.0,
+      "realized_mean_likes": 13744.8
+    },
+    "CR-073": {
+      "n_test_posts": 8,
+      "realized_mean_views": 458336.8,
+      "realized_median_views": 144107.5,
+      "realized_mean_likes": 16898.6
+    },
+    "CR-074": {
+      "n_test_posts": 119,
+      "realized_mean_views": 9654.0,
+      "realized_median_views": 3988.0,
+      "realized_mean_likes": 69.9
+    },
+    "CR-075": {
+      "n_test_posts": 171,
+      "realized_mean_views": 222532.3,
+      "realized_median_views": 109989.0,
+      "realized_mean_likes": 8829.5
+    },
+    "CR-076": {
+      "n_test_posts": 58,
+      "realized_mean_views": 1217014.4,
+      "realized_median_views": 650103.5,
+      "realized_mean_likes": 10690.2
+    },
+    "CR-077": {
+      "n_test_posts": 15,
+      "realized_mean_views": 62451.6,
+      "realized_median_views": 44689.0,
+      "realized_mean_likes": 2281.7
+    },
+    "CR-078": {
+      "n_test_posts": 80,
+      "realized_mean_views": 6340.5,
+      "realized_median_views": 3119.0,
+      "realized_mean_likes": 56.6
+    },
+    "CR-079": {
+      "n_test_posts": 74,
+      "realized_mean_views": 139583.8,
+      "realized_median_views": 21880.0,
+      "realized_mean_likes": 1548.7
+    },
+    "CR-080": {
+      "n_test_posts": 42,
+      "realized_mean_views": 79932.1,
+      "realized_median_views": 70294.0,
+      "realized_mean_likes": 1380.6
+    },
+    "CR-081": {
+      "n_test_posts": 15,
+      "realized_mean_views": 944356.3,
+      "realized_median_views": 424327.0,
+      "realized_mean_likes": 26419.6
+    },
+    "CR-082": {
+      "n_test_posts": 8,
+      "realized_mean_views": 19173.8,
+      "realized_median_views": 12214.5,
+      "realized_mean_likes": 0.0
+    },
+    "CR-083": {
+      "n_test_posts": 157,
+      "realized_mean_views": 75437.0,
+      "realized_median_views": 70486.0,
+      "realized_mean_likes": 1233.9
+    },
+    "CR-084": {
+      "n_test_posts": 54,
+      "realized_mean_views": 73257.2,
+      "realized_median_views": 41206.5,
+      "realized_mean_likes": 676.1
+    },
+    "CR-085": {
+      "n_test_posts": 72,
+      "realized_mean_views": 498.7,
+      "realized_median_views": 181.0,
+      "realized_mean_likes": 1.1
+    },
+    "CR-086": {
+      "n_test_posts": 11,
+      "realized_mean_views": 93704.4,
+      "realized_median_views": 71418.0,
+      "realized_mean_likes": 2528.1
+    },
+    "CR-088": {
+      "n_test_posts": 5,
+      "realized_mean_views": 326177.8,
+      "realized_median_views": 307976.0,
+      "realized_mean_likes": 9209.2
+    },
+    "CR-089": {
+      "n_test_posts": 120,
+      "realized_mean_views": 40517.3,
+      "realized_median_views": 27227.0,
+      "realized_mean_likes": 932.3
+    },
+    "CR-090": {
+      "n_test_posts": 176,
+      "realized_mean_views": 53435.7,
+      "realized_median_views": 39321.5,
+      "realized_mean_likes": 1620.0
+    },
+    "CR-091": {
+      "n_test_posts": 1,
+      "realized_mean_views": 4360911.0,
+      "realized_median_views": 4360911.0,
+      "realized_mean_likes": 166696.0
+    },
+    "CR-093": {
+      "n_test_posts": 21,
+      "realized_mean_views": 235385.4,
+      "realized_median_views": 201485.0,
+      "realized_mean_likes": 2679.6
+    },
+    "CR-094": {
+      "n_test_posts": 35,
+      "realized_mean_views": 192503.0,
+      "realized_median_views": 44035.0,
+      "realized_mean_likes": 598.5
+    },
+    "CR-095": {
+      "n_test_posts": 6,
+      "realized_mean_views": 195606.2,
+      "realized_median_views": 151302.5,
+      "realized_mean_likes": 1368.7
+    },
+    "CR-096": {
+      "n_test_posts": 32,
+      "realized_mean_views": 1671579.6,
+      "realized_median_views": 1142527.0,
+      "realized_mean_likes": 43578.1
+    },
+    "CR-097": {
+      "n_test_posts": 17,
+      "realized_mean_views": 41791.6,
+      "realized_median_views": 13972.0,
+      "realized_mean_likes": 604.5
+    },
+    "CR-098": {
+      "n_test_posts": 151,
+      "realized_mean_views": 1710803.8,
+      "realized_median_views": 1154408.0,
+      "realized_mean_likes": 36273.3
+    },
+    "CR-099": {
+      "n_test_posts": 23,
+      "realized_mean_views": 11796.1,
+      "realized_median_views": 11417.0,
+      "realized_mean_likes": 50.2
+    },
+    "CR-100": {
+      "n_test_posts": 55,
+      "realized_mean_views": 54105.3,
+      "realized_median_views": 23418.0,
+      "realized_mean_likes": 381.1
+    },
+    "CR-101": {
+      "n_test_posts": 42,
+      "realized_mean_views": 493.1,
+      "realized_median_views": 225.5,
+      "realized_mean_likes": 7.5
+    },
+    "CR-102": {
+      "n_test_posts": 44,
+      "realized_mean_views": 12016.5,
+      "realized_median_views": 4062.0,
+      "realized_mean_likes": 256.7
+    },
+    "CR-103": {
+      "n_test_posts": 94,
+      "realized_mean_views": 218458.3,
+      "realized_median_views": 156230.0,
+      "realized_mean_likes": 7072.1
+    },
+    "CR-104": {
+      "n_test_posts": 13,
+      "realized_mean_views": 649291.5,
+      "realized_median_views": 115160.0,
+      "realized_mean_likes": 17917.5
+    },
+    "CR-105": {
+      "n_test_posts": 84,
+      "realized_mean_views": 33730.2,
+      "realized_median_views": 4878.5,
+      "realized_mean_likes": 1006.8
+    },
+    "CR-106": {
+      "n_test_posts": 48,
+      "realized_mean_views": 161323.9,
+      "realized_median_views": 106988.0,
+      "realized_mean_likes": 6445.3
+    },
+    "CR-107": {
+      "n_test_posts": 170,
+      "realized_mean_views": 21287.5,
+      "realized_median_views": 9290.5,
+      "realized_mean_likes": 315.4
+    },
+    "CR-108": {
+      "n_test_posts": 1,
+      "realized_mean_views": 29.0,
+      "realized_median_views": 29.0,
+      "realized_mean_likes": 1.0
+    },
+    "CR-110": {
+      "n_test_posts": 75,
+      "realized_mean_views": 8640664.3,
+      "realized_median_views": 4310353.0,
+      "realized_mean_likes": 165190.1
+    },
+    "CR-111": {
+      "n_test_posts": 66,
+      "realized_mean_views": 204290.5,
+      "realized_median_views": 152951.5,
+      "realized_mean_likes": 2839.0
+    },
+    "CR-112": {
+      "n_test_posts": 56,
+      "realized_mean_views": 756935.5,
+      "realized_median_views": 417060.5,
+      "realized_mean_likes": 14572.8
+    },
+    "CR-113": {
+      "n_test_posts": 134,
+      "realized_mean_views": 55198.4,
+      "realized_median_views": 22910.5,
+      "realized_mean_likes": 10.6
+    },
+    "CR-114": {
+      "n_test_posts": 23,
+      "realized_mean_views": 9721.0,
+      "realized_median_views": 2644.0,
+      "realized_mean_likes": 98.5
+    },
+    "CR-115": {
+      "n_test_posts": 12,
+      "realized_mean_views": 78019.2,
+      "realized_median_views": 43235.0,
+      "realized_mean_likes": 1499.8
+    },
+    "CR-116": {
+      "n_test_posts": 144,
+      "realized_mean_views": 43909.5,
+      "realized_median_views": 10653.5,
+      "realized_mean_likes": 260.4
+    },
+    "CR-117": {
+      "n_test_posts": 16,
+      "realized_mean_views": 87661.7,
+      "realized_median_views": 26341.0,
+      "realized_mean_likes": 583.1
+    },
+    "CR-118": {
+      "n_test_posts": 2,
+      "realized_mean_views": 4680.0,
+      "realized_median_views": 4680.0,
+      "realized_mean_likes": 163.0
+    },
+    "CR-119": {
+      "n_test_posts": 35,
+      "realized_mean_views": 129460.8,
+      "realized_median_views": 11524.0,
+      "realized_mean_likes": 1776.8
+    },
+    "CR-120": {
+      "n_test_posts": 133,
+      "realized_mean_views": 66472.7,
+      "realized_median_views": 36102.0,
+      "realized_mean_likes": 1250.2
+    },
+    "CR-121": {
+      "n_test_posts": 152,
+      "realized_mean_views": 51200.1,
+      "realized_median_views": 21852.5,
+      "realized_mean_likes": 456.7
+    },
+    "CR-122": {
+      "n_test_posts": 26,
+      "realized_mean_views": 180674.7,
+      "realized_median_views": 165735.0,
+      "realized_mean_likes": 4845.6
+    },
+    "CR-123": {
+      "n_test_posts": 23,
+      "realized_mean_views": 41083.6,
+      "realized_median_views": 34883.0,
+      "realized_mean_likes": 570.1
+    },
+    "CR-124": {
+      "n_test_posts": 67,
+      "realized_mean_views": 565007.3,
+      "realized_median_views": 118471.0,
+      "realized_mean_likes": 9980.3
+    },
+    "CR-125": {
+      "n_test_posts": 75,
+      "realized_mean_views": 225630.0,
+      "realized_median_views": 76080.0,
+      "realized_mean_likes": 7649.5
+    },
+    "CR-126": {
+      "n_test_posts": 5,
+      "realized_mean_views": 63875.6,
+      "realized_median_views": 37576.0,
+      "realized_mean_likes": 628.2
+    },
+    "CR-127": {
+      "n_test_posts": 15,
+      "realized_mean_views": 5769429.4,
+      "realized_median_views": 1330093.0,
+      "realized_mean_likes": 83985.4
+    },
+    "CR-128": {
+      "n_test_posts": 12,
+      "realized_mean_views": 403492.4,
+      "realized_median_views": 354469.0,
+      "realized_mean_likes": 5724.4
+    },
+    "CR-129": {
+      "n_test_posts": 71,
+      "realized_mean_views": 262519.1,
+      "realized_median_views": 158038.0,
+      "realized_mean_likes": 14216.6
+    },
+    "CR-130": {
+      "n_test_posts": 51,
+      "realized_mean_views": 65283.4,
+      "realized_median_views": 30002.0,
+      "realized_mean_likes": 3021.6
+    },
+    "CR-131": {
+      "n_test_posts": 64,
+      "realized_mean_views": 147187.1,
+      "realized_median_views": 88668.0,
+      "realized_mean_likes": 999.5
+    },
+    "CR-132": {
+      "n_test_posts": 13,
+      "realized_mean_views": 104312.0,
+      "realized_median_views": 58816.0,
+      "realized_mean_likes": 1886.4
+    },
+    "CR-133": {
+      "n_test_posts": 49,
+      "realized_mean_views": 1170443.3,
+      "realized_median_views": 896331.0,
+      "realized_mean_likes": 18256.7
+    },
+    "CR-134": {
+      "n_test_posts": 18,
+      "realized_mean_views": 7933574.3,
+      "realized_median_views": 8380549.5,
+      "realized_mean_likes": 110584.2
+    },
+    "CR-135": {
+      "n_test_posts": 3,
+      "realized_mean_views": 182035.7,
+      "realized_median_views": 261055.0,
+      "realized_mean_likes": 2248.7
+    },
+    "CR-136": {
+      "n_test_posts": 29,
+      "realized_mean_views": 1279366.7,
+      "realized_median_views": 994723.0,
+      "realized_mean_likes": 12777.2
+    },
+    "CR-137": {
+      "n_test_posts": 46,
+      "realized_mean_views": 76650.2,
+      "realized_median_views": 27606.5,
+      "realized_mean_likes": 995.9
+    },
+    "CR-138": {
+      "n_test_posts": 32,
+      "realized_mean_views": 27069.1,
+      "realized_median_views": 19000.0,
+      "realized_mean_likes": 1124.0
+    },
+    "CR-139": {
+      "n_test_posts": 35,
+      "realized_mean_views": 346654.8,
+      "realized_median_views": 305693.0,
+      "realized_mean_likes": 17688.6
+    },
+    "CR-140": {
+      "n_test_posts": 78,
+      "realized_mean_views": 318863.1,
+      "realized_median_views": 163156.0,
+      "realized_mean_likes": 10711.4
+    },
+    "CR-141": {
+      "n_test_posts": 145,
+      "realized_mean_views": 217538.8,
+      "realized_median_views": 120522.0,
+      "realized_mean_likes": 9044.0
+    },
+    "CR-142": {
+      "n_test_posts": 20,
+      "realized_mean_views": 468737.0,
+      "realized_median_views": 305399.0,
+      "realized_mean_likes": 11942.5
+    },
+    "CR-143": {
+      "n_test_posts": 74,
+      "realized_mean_views": 47565.6,
+      "realized_median_views": 42915.0,
+      "realized_mean_likes": 702.2
+    },
+    "CR-144": {
+      "n_test_posts": 58,
+      "realized_mean_views": 76561.9,
+      "realized_median_views": 26197.5,
+      "realized_mean_likes": 1000.6
+    },
+    "CR-145": {
+      "n_test_posts": 25,
+      "realized_mean_views": 982553.2,
+      "realized_median_views": 247687.0,
+      "realized_mean_likes": 18077.2
+    },
+    "CR-146": {
+      "n_test_posts": 6,
+      "realized_mean_views": 3878.3,
+      "realized_median_views": 3544.0,
+      "realized_mean_likes": 49.2
+    },
+    "CR-147": {
+      "n_test_posts": 59,
+      "realized_mean_views": 465620.5,
+      "realized_median_views": 360602.0,
+      "realized_mean_likes": 5644.3
+    },
+    "CR-148": {
+      "n_test_posts": 22,
+      "realized_mean_views": 6983.4,
+      "realized_median_views": 1280.0,
+      "realized_mean_likes": 80.7
+    },
+    "CR-150": {
+      "n_test_posts": 19,
+      "realized_mean_views": 341293.1,
+      "realized_median_views": 112764.0,
+      "realized_mean_likes": 7242.6
+    },
+    "CR-151": {
+      "n_test_posts": 83,
+      "realized_mean_views": 843000.2,
+      "realized_median_views": 154645.0,
+      "realized_mean_likes": 22019.6
+    },
+    "CR-152": {
+      "n_test_posts": 154,
+      "realized_mean_views": 63912.7,
+      "realized_median_views": 15575.5,
+      "realized_mean_likes": 347.4
+    },
+    "CR-153": {
+      "n_test_posts": 45,
+      "realized_mean_views": 464233.7,
+      "realized_median_views": 282844.0,
+      "realized_mean_likes": 2108.7
+    },
+    "CR-154": {
+      "n_test_posts": 19,
+      "realized_mean_views": 436183.6,
+      "realized_median_views": 168208.0,
+      "realized_mean_likes": 8444.7
+    },
+    "CR-155": {
+      "n_test_posts": 15,
+      "realized_mean_views": 1343857.3,
+      "realized_median_views": 153667.0,
+      "realized_mean_likes": 12434.3
+    },
+    "CR-157": {
+      "n_test_posts": 29,
+      "realized_mean_views": 248606.4,
+      "realized_median_views": 185617.0,
+      "realized_mean_likes": 1889.9
+    },
+    "CR-158": {
+      "n_test_posts": 8,
+      "realized_mean_views": 32025.8,
+      "realized_median_views": 27135.5,
+      "realized_mean_likes": 386.4
+    },
+    "CR-159": {
+      "n_test_posts": 39,
+      "realized_mean_views": 345478.3,
+      "realized_median_views": 329258.0,
+      "realized_mean_likes": 3333.7
+    },
+    "CR-160": {
+      "n_test_posts": 9,
+      "realized_mean_views": 359585.6,
+      "realized_median_views": 172912.0,
+      "realized_mean_likes": 12788.3
+    },
+    "CR-162": {
+      "n_test_posts": 34,
+      "realized_mean_views": 286255.3,
+      "realized_median_views": 221547.0,
+      "realized_mean_likes": 3898.2
+    },
+    "CR-163": {
+      "n_test_posts": 32,
+      "realized_mean_views": 322005.8,
+      "realized_median_views": 316906.0,
+      "realized_mean_likes": 2252.9
+    },
+    "CR-164": {
+      "n_test_posts": 40,
+      "realized_mean_views": 40926.7,
+      "realized_median_views": 30730.0,
+      "realized_mean_likes": 706.7
+    },
+    "CR-165": {
+      "n_test_posts": 41,
+      "realized_mean_views": 828772.6,
+      "realized_median_views": 473993.0,
+      "realized_mean_likes": 18765.0
+    },
+    "CR-166": {
+      "n_test_posts": 60,
+      "realized_mean_views": 35345.0,
+      "realized_median_views": 9891.5,
+      "realized_mean_likes": 364.1
+    },
+    "CR-167": {
+      "n_test_posts": 23,
+      "realized_mean_views": 226040.1,
+      "realized_median_views": 211865.0,
+      "realized_mean_likes": 3077.4
+    },
+    "CR-168": {
+      "n_test_posts": 29,
+      "realized_mean_views": 1124513.9,
+      "realized_median_views": 806190.0,
+      "realized_mean_likes": 9354.2
+    },
+    "CR-169": {
+      "n_test_posts": 165,
+      "realized_mean_views": 29082.0,
+      "realized_median_views": 12742.0,
+      "realized_mean_likes": 422.0
+    },
+    "CR-171": {
+      "n_test_posts": 86,
+      "realized_mean_views": 311875.8,
+      "realized_median_views": 63846.5,
+      "realized_mean_likes": 0.0
+    },
+    "CR-172": {
+      "n_test_posts": 36,
+      "realized_mean_views": 316584.5,
+      "realized_median_views": 231958.5,
+      "realized_mean_likes": 1581.6
+    },
+    "CR-173": {
+      "n_test_posts": 39,
+      "realized_mean_views": 13714.9,
+      "realized_median_views": 11097.0,
+      "realized_mean_likes": 165.6
+    },
+    "CR-174": {
+      "n_test_posts": 143,
+      "realized_mean_views": 42694.6,
+      "realized_median_views": 13032.0,
+      "realized_mean_likes": 244.9
+    },
+    "CR-175": {
+      "n_test_posts": 158,
+      "realized_mean_views": 3499694.8,
+      "realized_median_views": 1411990.5,
+      "realized_mean_likes": 63553.5
+    },
+    "CR-176": {
+      "n_test_posts": 30,
+      "realized_mean_views": 316171.5,
+      "realized_median_views": 77619.0,
+      "realized_mean_likes": 10691.7
+    },
+    "CR-177": {
+      "n_test_posts": 76,
+      "realized_mean_views": 208048.6,
+      "realized_median_views": 66246.5,
+      "realized_mean_likes": 2216.7
+    },
+    "CR-178": {
+      "n_test_posts": 40,
+      "realized_mean_views": 664588.6,
+      "realized_median_views": 299727.5,
+      "realized_mean_likes": 16841.8
+    },
+    "CR-179": {
+      "n_test_posts": 119,
+      "realized_mean_views": 28795.7,
+      "realized_median_views": 26066.0,
+      "realized_mean_likes": 951.8
+    },
+    "CR-180": {
+      "n_test_posts": 67,
+      "realized_mean_views": 302278.5,
+      "realized_median_views": 238402.0,
+      "realized_mean_likes": 2980.4
+    }
+  },
+  "meta": {
+    "corpus_version": "yt_v1_20261227",
+    "corpus_source": "youtube_api_v3",
+    "dataset_sha256": "6f0ea6ce42dead31df28ad42dd05759ae3dd8449f3b996d313194125278e56dd",
+    "creator_count": 178,
+    "post_count": 26557,
+    "fetched_at": "2026-12-27T07:58:41.298488+00:00"
+  }
+}

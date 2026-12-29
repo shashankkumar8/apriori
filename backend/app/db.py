@@ -202,6 +202,9 @@ def fetch_realized_test_outcomes(creator_ids: list[str]) -> dict[str, dict[str, 
     """Unseals real unseen Oct-Dec 2026 test posts for the 'Fast-Forward 30 Days' reveal."""
     if not creator_ids:
         return {}
+    if os.getenv("APRIORI_REPLAY") == "true":
+        outcomes = load_json_cached(ROOT / "reports" / "serving.json")["outcomes"]
+        return {key: outcomes[key] for key in creator_ids if key in outcomes}
     cfg = yaml.safe_load(TIME_CONFIG_PATH.read_text(encoding="utf-8"))
     test_start = cfg["splits"]["test_start_utc"]
     test_end = cfg["splits"]["test_end_utc"]
