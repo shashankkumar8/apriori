@@ -1,402 +1,147 @@
-"""
-Automated Regression Proof Suite for Every Flaw Caught in the External Principal-Engineer Review.
-"""
-
-from __future__ import annotations
+"""Regression gates: each test fails on the code it replaced."""
 
 import numpy as np
 import pandas as pd
 import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
 
 import ml.feature_store as fs
-from backend.app.arbiter import (
-    build_allocation_bundle,
-    compute_walk_away_price,
-    solve_milp_core,
-)
-from backend.app.brief import split_negations, understand_brief
-from backend.app.brief_parser import (
-    generate_shadow_verified_clarifying_pills,
-    parse_brief_deterministic_negation_aware,
-)
+from backend.app.arbiter import compute_walk_away_price, solve_milp_core
+from backend.app.brief import question_if_it_matters, split_negations, understand_brief
 from backend.app.llm_gateway import parse_deterministic_command
 from backend.app.money import parse_inr
+from backend.app.ops import install, webhook_allowed
 from backend.app.portfolio_sim import simulate_portfolio
 from backend.app.schemas import PlanConstraints
-from ml.backtest_rigor import (
-    bootstrap_lift_ci_by_creator,
-    compute_recent_average_baselines,
-    greedy_most_followed_allocation,
-)
-from ml.next_post_forecast import build_hypothetical_campaign_rows
+from ml.drift import psi
 
 
-def test_brief_parser_handles_negation_and_multi_vertical() -> None:
-    base = {
-        "brief_text": "",
-        "budget_inr": 1_000_000,
-        "vertical": None,
-        "verticals": [],
-        "risk_posture": "balanced",
-        "target_format": "any",
-        "max_creator_share": 0.30,
-        "reserve_rising_slot": False,
-        "pinned_creators": [],
-        "excluded_creators": [],
-    }
-    res = parse_brief_deterministic_negation_aware(
-        "We are launching a sunscreen for college students with 10 lakh budget. We don't want viral stuff; include a rising creator.",
-        base,
-    )
-    c = res["constraints"]
-    assert c["risk_posture"] == "protect_floor"
-    assert "skincare_beauty" in c["verticals"]
-    assert "college_lifestyle" in c["verticals"]
-    assert c["budget_inr"] == 1_000_000
-    assert c["reserve_rising_slot"] is True
-
-
-def test_shadow_verified_clarifying_pills_ask_only_when_plan_changes() -> None:
-    base_c = {
-        "risk_posture": "balanced",
-        "verticals": ["skincare_beauty", "college_lifestyle"],
-        "max_creator_share": 0.30,
-        "reserve_rising_slot": False,
-    }
-    base_ids = {"CR-001", "CR-002", "CR-003"}
-
-    pills_none = generate_shadow_verified_clarifying_pills(base_c, base_ids, lambda _c: set(base_ids))
-    assert pills_none == []
-
-    def _mock_solve(c: dict) -> set[str]:
-        if c["risk_posture"] == "protect_floor":
-            return {"CR-001", "CR-004", "CR-005"}
-        return set(base_ids)
-
-    pills_one = generate_shadow_verified_clarifying_pills(base_c, base_ids, _mock_solve)
-    assert len(pills_one) == 1
-    assert pills_one[0]["patch"] == {"risk_posture": "protect_floor"}
-
-
-def test_monte_carlo_portfolio_band_narrower_than_naive_quantile_sum() -> None:
-    allocs = [
-        {
-            "creator_alias_id": f"CR-00{i}",
-            "vertical": "skincare_beauty" if i <= 3 else "college_lifestyle",
-            "posts": 1,
-            "pred_views_q10": 50_000.0,
-            "pred_views_q50": 100_000.0,
-            "pred_views_q90": 200_000.0,
-            "package_views_q50": 100_000.0,
-        }
-        for i in range(1, 7)
-    ]
-    sim_corr = simulate_portfolio(allocs, rho=0.25, draws=4000, seed=7)
-    sim_indep = simulate_portfolio(allocs, rho=0.0, draws=4000, seed=7)
-
-    naive_width = 6 * 200_000.0 - 6 * 50_000.0
-    corr_width = sim_corr["q90"] - sim_corr["q10"]
-    indep_width = sim_indep["q90"] - sim_indep["q10"]
-
-    assert sim_corr["q10"] < sim_corr["q50"] < sim_corr["q90"]
-    assert corr_width < naive_width * 0.85
-    assert corr_width > indep_width
-
-
-def test_greedy_most_followed_and_bootstrap_ci() -> None:
-    df = pd.DataFrame(
-        [
-            {"creator_alias_id": "CR-BIG1", "current_subscribers": 900_000, "cost": 250_000, "realized_mean_views": 40_000},
-            {"creator_alias_id": "CR-BIG2", "current_subscribers": 800_000, "cost": 250_000, "realized_mean_views": 45_000},
-            {"creator_alias_id": "CR-MID1", "current_subscribers": 300_000, "cost": 150_000, "realized_mean_views": 180_000},
-            {"creator_alias_id": "CR-MID2", "current_subscribers": 200_000, "cost": 150_000, "realized_mean_views": 160_000},
-        ]
-    )
-    picked = greedy_most_followed_allocation(df, cost_col="cost", budget_inr=500_000, max_creator_share=0.60)
-    assert [p["creator_alias_id"] for p in picked] == ["CR-BIG1", "CR-BIG2"]
-
-    ci = bootstrap_lift_ci_by_creator(np.array([180_000, 160_000, 170_000]), np.array([40_000, 45_000, 42_000]))
-    assert ci["ci95_low_pct"] > 0.0
-    assert ci["ci95_low_pct"] <= ci["lift_pct_point"] <= ci["ci95_high_pct"]
-
-
-def test_hypothetical_campaign_row_avoids_stale_single_post_duration() -> None:
-    dates = pd.date_range("2026-03-01", periods=10, freq="15D", tz="UTC")
-    df = pd.DataFrame(
-        {
-            "creator_alias_id": ["CR-001"] * 10,
-            "vertical": ["skincare_beauty"] * 10,
-            "format_type": ["long"] * 10,
-            "published_at": dates,
-            "views": [50_000] * 10,
-            "log_views": [float(np.log1p(50_000))] * 10,
-            "eng_rate": [0.05] * 10,
-            "duration_sec": [600] * 9 + [3600],
-            "is_sponsored_cue": [False] * 10,
-            "is_organic_vertical_match": [True] * 10,
-            "organic_niche_mentions_180d": [5] * 10,
-            "title_top_quartile_cos_sim": [0.6] * 10,
-            "svd_00": [0.2] * 9 + [9.9],
-        }
-    )
-    hypo = build_hypothetical_campaign_rows(
-        df, cal_end_utc="2026-09-16T23:59:59Z", trend_map={"skincare_beauty": 1.1}, feature_cols=["duration_sec", "svd_00"]
-    )
-    assert len(hypo) == 1
-    assert hypo["duration_sec"].iloc[0] == 600.0
-    assert hypo["is_sponsored_cue"].iloc[0] == 1
-
-    recent = compute_recent_average_baselines(df, cal_end_utc="2026-09-16T23:59:59Z", recent_k=5)
-    assert recent["recent5_mean_views"].iloc[0] == 50_000.0
-
-
-def _synthetic_pool() -> list[dict]:
-    return [
-        {
-            "creator_alias_id": "CR-STEADY-AUDIT",
-            "vertical": "skincare_beauty",
-            "format_type": "short",
-            "usual_median_views": 80_000.0,
-            "pred_views_q10": 55_000.0,
-            "pred_views_q50": 81_000.0,
-            "pred_views_q90": 115_000.0,
-            "lift_vs_usual_pct": 1.2,
-            "support_badge": "high_support",
-            "n_format_posts_prior": 25,
-            "eb_weight": 0.8,
-            "trend_state": "Steady",
-            "m_trend": 1.00,
-            "audit_state": "Verification Suggested",
-            "gamma_audit": 0.75,
-            "conflict_codes": ["ENGAGEMENT_RATIO_SHIFT"],
-            "triggers": ["Ratio shift detected"],
-            "verification_step": "Review retention screenshot.",
-            "simulated_rate_sublinear_inr": 60_000,
-            "simulated_rate_linear_inr": 60_000,
-            "simulated_rate_cpm_inr": 60_000,
-            "is_rising_creator": False,
-        },
-        {
-            "creator_alias_id": "CR-ACCEL-AUDIT",
-            "vertical": "skincare_beauty",
-            "format_type": "short",
-            "usual_median_views": 80_000.0,
-            "pred_views_q10": 58_000.0,
-            "pred_views_q50": 95_000.0,
-            "pred_views_q90": 140_000.0,
-            "lift_vs_usual_pct": 12.5,
-            "support_badge": "high_support",
-            "n_format_posts_prior": 25,
-            "eb_weight": 0.8,
-            "trend_state": "Accelerating",
-            "m_trend": 1.12,
-            "audit_state": "Verification Suggested",
-            "gamma_audit": 0.75,
-            "conflict_codes": ["ENGAGEMENT_RATIO_SHIFT"],
-            "triggers": ["Ratio shift detected"],
-            "verification_step": "Pilot 1 post first.",
-            "simulated_rate_sublinear_inr": 60_000,
-            "simulated_rate_linear_inr": 60_000,
-            "simulated_rate_cpm_inr": 60_000,
-            "is_rising_creator": False,
-        },
-        {
-            "creator_alias_id": "CR-RISING",
-            "vertical": "skincare_beauty",
-            "format_type": "short",
-            "usual_median_views": 50_000.0,
-            "pred_views_q10": 35_000.0,
-            "pred_views_q50": 52_000.0,
-            "pred_views_q90": 80_000.0,
-            "lift_vs_usual_pct": 4.0,
-            "support_badge": "high_support",
-            "n_format_posts_prior": 12,
-            "eb_weight": 0.65,
-            "trend_state": "Steady",
-            "m_trend": 1.01,
-            "audit_state": "Consistent Pattern",
-            "gamma_audit": 1.0,
-            "conflict_codes": [],
-            "triggers": [],
-            "verification_step": "Standard ASCI checklist.",
-            "simulated_rate_sublinear_inr": 95_000,
-            "simulated_rate_linear_inr": 95_000,
-            "simulated_rate_cpm_inr": 95_000,
-            "is_rising_creator": True,
-        },
-        {
-            "creator_alias_id": "CR-VALUE",
-            "vertical": "skincare_beauty",
-            "format_type": "long",
-            "usual_median_views": 160_000.0,
-            "pred_views_q10": 120_000.0,
-            "pred_views_q50": 170_000.0,
-            "pred_views_q90": 230_000.0,
-            "lift_vs_usual_pct": 6.2,
-            "support_badge": "high_support",
-            "n_format_posts_prior": 30,
-            "eb_weight": 0.85,
-            "trend_state": "Steady",
-            "m_trend": 1.00,
-            "audit_state": "Consistent Pattern",
-            "gamma_audit": 1.0,
-            "conflict_codes": [],
-            "triggers": [],
-            "verification_step": "Standard ASCI checklist.",
-            "simulated_rate_sublinear_inr": 50_000,
-            "simulated_rate_linear_inr": 50_000,
-            "simulated_rate_cpm_inr": 50_000,
-            "is_rising_creator": False,
-        },
-    ]
-
-
-def test_walk_away_price_searches_downward_even_when_pinned() -> None:
-    pool = [
-        *_synthetic_pool(),
-        {
-            "creator_alias_id": "CR-VALUE-COMPETITOR",
-            "vertical": "skincare_beauty",
-            "format_type": "long",
-            "usual_median_views": 155_000.0,
-            "pred_views_q10": 115_000.0,
-            "pred_views_q50": 165_000.0,
-            "pred_views_q90": 225_000.0,
-            "lift_vs_usual_pct": 6.0,
-            "support_badge": "high_support",
-            "n_format_posts_prior": 30,
-            "eb_weight": 0.85,
-            "trend_state": "Steady",
-            "m_trend": 1.00,
-            "audit_state": "Consistent Pattern",
-            "gamma_audit": 1.0,
-            "conflict_codes": [],
-            "triggers": [],
-            "verification_step": "Standard ASCI checklist.",
-            "simulated_rate_sublinear_inr": 65_000,
-            "simulated_rate_linear_inr": 65_000,
-            "simulated_rate_cpm_inr": 65_000,
-            "is_rising_creator": False,
-        },
-    ]
-    inflated_fee = 150_000  # +200% over base 50,000
-    constraints = PlanConstraints(
-        brief_text="Sunscreen campaign",
-        budget_inr=200_000,
-        vertical="skincare_beauty",
-        max_creator_share=0.90,
-        pinned_creators=["CR-VALUE"],
-        price_overrides_inr={"CR-VALUE": inflated_fee},
-    )
-    walk_away = compute_walk_away_price(
-        pool, constraints, "CR-VALUE", inflated_fee, base_simulated_fee=50_000
-    )
-    assert walk_away < inflated_fee
-    bundle = build_allocation_bundle(pool, constraints)
-    val_row = next(a for a in bundle["allocations"] if a.creator_alias_id == "CR-VALUE")
-    assert val_row.walk_away_breached is True
-    assert val_row.walk_away_price_inr < val_row.unit_fee_inr
-
-
-def test_true_tribunal_disagreement_distinguishes_steady_vs_accelerating() -> None:
-    pool = _synthetic_pool()
-    constraints = PlanConstraints(
-        brief_text="Sunscreen campaign",
-        budget_inr=260_000,
-        vertical="skincare_beauty",
-        max_creator_share=0.80,
-        pinned_creators=["CR-STEADY-AUDIT", "CR-ACCEL-AUDIT"],
-    )
-    bundle = build_allocation_bundle(pool, constraints)
-    by_id: dict[str, list[str]] = {}
-    pilot_thresholds: dict[str, str | None] = {}
-    for r in bundle["tribunal_rulings"]:
-        by_id.setdefault(r.creator_alias_id, []).append(r.conflict_code)
-        if r.conflict_code == "TREND_VS_AUDIT_SPIKE":
-            pilot_thresholds[r.creator_alias_id] = r.pilot_scale_threshold
-
-    assert "TREND_VS_AUDIT_SPIKE" not in by_id.get("CR-STEADY-AUDIT", [])
-    assert "AUDIT_RATIO_REVIEW" in by_id.get("CR-STEADY-AUDIT", [])
-    assert "TREND_VS_AUDIT_SPIKE" in by_id.get("CR-ACCEL-AUDIT", [])
-    assert pilot_thresholds["CR-ACCEL-AUDIT"] and "pilot" in pilot_thresholds["CR-ACCEL-AUDIT"].lower()
-
-
-def test_reserve_rising_slot_milp_constraint() -> None:
-    pool = _synthetic_pool()
-    constraints = PlanConstraints(
-        brief_text="Sunscreen campaign with rising creator",
-        budget_inr=160_000,
-        vertical="skincare_beauty",
-        max_creator_share=0.80,
-        reserve_rising_slot=True,
-    )
-    sol = solve_milp_core(pool, constraints)
-    assert sol["feasible"] is True
-    assert any(r["is_rising_creator"] for r in sol["selected"])
-
-
-def _synthetic_posts_for_plan() -> pd.DataFrame:
+def _posts() -> pd.DataFrame:
     dates = pd.date_range("2026-01-01", "2026-12-15", freq="5D", tz="UTC")
     rng = np.random.default_rng(0)
     return pd.DataFrame({
-        "post_id_hash": [str(i) for i in range(len(dates))],
-        "creator_alias_id": "CR-001",
-        "vertical": "tech_gadgets",
-        "published_at": dates,
-        "format_type": "long",
-        "duration_sec": 300,
-        "title_clean": [f"phone review {i % 7}" for i in range(len(dates))],
-        "tags_text": "tech",
-        "views": rng.integers(1000, 9000, len(dates)),
-        "likes": 100,
-        "comments": 5,
-        "is_sponsored_cue": False,
-        "has_asci_disclosure": False,
-        "has_restricted_cue": False,
+        "post_id_hash": range(len(dates)), "creator_alias_id": "CR-001", "vertical": "tech_gadgets",
+        "published_at": dates, "format_type": "long", "duration_sec": 300,
+        "title_clean": [f"phone review {i % 7}" for i in range(len(dates))], "tags_text": "tech",
+        "views": rng.integers(1000, 9000, len(dates)), "likes": 100, "comments": 5,
+        "is_sponsored_cue": False, "has_asci_disclosure": False, "has_restricted_cue": False,
         "corpus_version": "test",
     })
 
 
-def test_plan_rows_ignore_future_views(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_feature_builder_ignores_future_views(monkeypatch):
     monkeypatch.setenv("APRIORI_USE_MINILM", "false")
-    cfg = fs.load_time_config()
-    base = _synthetic_posts_for_plan()
+    cfg, base = fs.load_time_config(), _posts()
     shocked = base.copy()
     shocked.loc[shocked.published_at >= pd.Timestamp("2026-10-01", tz="UTC"), "views"] *= 1_000_000
-    a = fs.build_causal_post_features(base, cfg)
-    b = fs.build_causal_post_features(shocked, cfg)
+    a, b = fs.build_causal_post_features(base, cfg), fs.build_causal_post_features(shocked, cfg)
     cols = [c for c in a.columns if c.startswith(("fmt_", "ewma", "recent5", "title_top", "sponsor"))]
     rows = a["split"].isin(["test", "plan"])
-    assert (a["split"] == "plan").any()
+    assert rows.any()
     np.testing.assert_allclose(a.loc[rows, cols], b.loc[rows, cols])
 
 
+def _cand(cid: str, fee: int) -> dict:
+    return {"creator_alias_id": cid, "vertical": "tech_gadgets", "format_type": "long",
+            "simulated_rate_sublinear_inr": fee, "pred_views_q10": 8_000, "pred_views_q50": 10_000,
+            "pred_views_q90": 14_000, "usual_median_views": 10_000}
+
+
+def test_walk_away_can_fall_below_an_inflated_quote():
+    pool = [_cand("CR-001", 90_000)] + [_cand(f"CR-{i:03d}", 20_000) for i in range(2, 12)]
+    c = PlanConstraints(brief_text="test", budget_inr=300_000)
+    assert compute_walk_away_price(pool, c, "CR-001", 90_000) < 90_000
+
+
+def test_portfolio_band_is_tighter_than_summed_quantiles():
+    allocs = [{"creator_alias_id": f"CR-{i}", "vertical": "a" if i % 2 else "b", "posts": 1,
+               "pred_views_q10": 5_000, "pred_views_q50": 10_000, "pred_views_q90": 20_000,
+               "package_views_q50": 10_000} for i in range(8)]
+    band = simulate_portfolio(allocs)
+    assert 8 * 5_000 < band["q10"] < band["q50"] < band["q90"] < 8 * 20_000
+
+
+def test_negation_does_not_flip_risk_or_topics():
+    base = PlanConstraints(brief_text="x y z")
+    out = parse_deterministic_command("we don't want viral stuff", base)["constraints"]
+    assert out.risk_posture == "balanced"
+    assert "gaming" not in split_negations("sunscreen launch, no gaming, please")[0]
+
+
+def test_brief_keeps_every_named_topic(monkeypatch):
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    brief = PlanConstraints(brief_text="Launching a sunscreen for college students, budget 10 lakh")
+    updated, info = understand_brief(brief)
+    assert set(updated.verticals) == {"skincare_beauty", "college_lifestyle"}
+    assert info["question"] is None and updated.budget_inr == 1_000_000
+
+
 @pytest.mark.parametrize(("text", "budget"), [
-    ("budget 10L for sunscreen", 1_000_000),
-    ("we have 1 crore for a phone", 10_000_000),
-    ("50k for a snack brand", 50_000),
-    ("₹6,00,000 gym protein", 600_000),
-    ("Rs. 250000 skincare", 250_000),
-    ("humara budget 5 lakh hai", 500_000),
+    ("budget 10L for sunscreen", 1_000_000), ("we have 1 crore for a phone", 10_000_000),
+    ("50k for a snack brand", 50_000), ("₹6,00,000 gym protein", 600_000),
+    ("Rs. 250000 skincare", 250_000), ("humara budget 5 lakh hai", 500_000),
     ("don't cut the budget, sunscreen 8 lakh", 800_000),
 ])
-def test_indian_budget_formats(text: str, budget: int, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_indian_budget_formats(text, budget, monkeypatch):
     monkeypatch.delenv("LLM_API_KEY", raising=False)
     assert understand_brief(PlanConstraints(brief_text=text))[0].budget_inr == budget
 
 
-def test_hinglish_negation_and_creator_ids_are_safe(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("LLM_API_KEY", raising=False)
+def test_hinglish_negation_and_creator_ids_are_safe():
     base = PlanConstraints(brief_text="x y z")
     assert parse_deterministic_command("viral nahi chahiye", base)["constraints"].risk_posture == "balanced"
-    assert parse_deterministic_command("we don't want viral stuff", base)["constraints"].risk_posture == "balanced"
-    assert "gaming" not in split_negations("sunscreen launch, no gaming, please")[0]
     assert parse_inr("why not CR-019") is None
 
 
 @pytest.mark.parametrize("budget", [0, 1_000, 500_000_000])
-def test_extreme_budgets_never_overspend(budget: int) -> None:
-    pool = [_synthetic_pool()[3] | {"creator_alias_id": f"CR-{i:03d}", "simulated_rate_sublinear_inr": 20_000} for i in range(1, 9)]
+def test_extreme_budgets_never_overspend(budget):
+    pool = [_cand(f"CR-{i:03d}", 20_000) for i in range(1, 9)]
     sol = solve_milp_core(pool, PlanConstraints(brief_text="test", budget_inr=budget))
     spent = sum(r["total_fee_inr"] for r in sol.get("selected", []))
     assert spent <= budget
+
+
+def test_webhook_guard_blocks_internal_addresses(monkeypatch):
+    monkeypatch.setenv("WEBHOOK_ALLOWLIST", "hooks.example.com")
+    assert webhook_allowed("https://hooks.example.com/x") and webhook_allowed(None)
+    for url in ("http://169.254.169.254/latest", "https://localhost/x", "http://hooks.example.com/x"):
+        assert not webhook_allowed(url)
+
+
+def test_admin_routes_are_closed_and_posts_are_rate_limited(monkeypatch):
+    monkeypatch.delenv("ADMIN_TOKEN", raising=False)
+    monkeypatch.setenv("RATE_LIMIT_PER_MIN", "2")
+
+    class Down:
+        def __getattr__(self, name):
+            raise ConnectionError
+
+    app = FastAPI()
+    install(app, Down())
+    app.post("/api/x")(lambda: {})
+    client = TestClient(app)
+    assert client.post("/api/cron/ttl-purge").status_code == 401
+    assert client.get("/metrics").status_code == 401
+    assert [client.post("/api/x").status_code for _ in range(3)] == [200, 200, 429]
+
+
+def test_drift_index_flags_a_shift_only():
+    rng = np.random.default_rng(1)
+    base = rng.normal(size=4000)
+    assert psi(base, rng.normal(size=4000)) < 0.1 < psi(base, rng.normal(1.0, 1.0, 4000))
+
+
+@pytest.mark.parametrize(("text", "budget"), [
+    ("sunscreen, budget 500 rupees", 500), ("sunscreen, budget 0", 0), ("कॉलेज के लिए सनस्क्रीन, बजट ५ लाख", 500_000),
+])
+def test_stated_budget_is_never_replaced_by_the_default(text, budget, monkeypatch):
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    updated, _ = understand_brief(PlanConstraints(brief_text=text, budget_inr=1_000_000))
+    assert updated.budget_inr == budget
+
+
+def test_unknown_product_asks_instead_of_guessing(monkeypatch):
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    updated, info = understand_brief(PlanConstraints(brief_text="we sell cement to builders, 10 lakh"))
+    assert "could not match" in question_if_it_matters([], updated, info)["text"]

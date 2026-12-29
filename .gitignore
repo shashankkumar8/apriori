@@ -5,6 +5,7 @@ __pycache__/
 data/private/
 .local_blocklist.json
 config/seed_channels.txt
+ml/lab/llm_replies.jsonl
 data/frozen_fixture/*.parquet
 ml/artifacts/*.parquet
 ml/artifacts/*.pkl

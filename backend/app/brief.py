@@ -13,11 +13,11 @@ from backend.app.schemas import PlanConstraints
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 VERTICALS = {
-    "skincare_beauty": r"sunscreen|spf|skin ?care|serum|beauty|acne|cosmetic|makeup",
-    "college_lifestyle": r"college|hostel|campus|student|dorm|gen ?z",
-    "tech_gadgets": r"laptop|coding|earbuds|tech|phone|gadget|app\b",
-    "fitness_nutrition": r"protein|whey|gym|fitness|creatine|workout",
-    "food_beverages": r"snack|coffee|food|recipe|beverage|drink",
+    "skincare_beauty": r"सनस्क्रीन|क्रीम|स्किन|sunscreen|spf|skin ?care|serum|beauty|acne|cosmetic|makeup",
+    "college_lifestyle": r"कॉलेज|छात्र|स्टूडेंट|college|hostel|campus|student|dorm|gen ?z",
+    "tech_gadgets": r"फ़ोन|फोन|लैपटॉप|ईयरबड|laptop|coding|earbuds|tech|phone|gadget|app\b",
+    "fitness_nutrition": r"प्रोटीन|जिम|फिटनेस|protein|whey|gym|fitness|creatine|workout",
+    "food_beverages": r"चाय|कॉफी|स्नैक|खाना|snack|coffee|food|recipe|beverage|drink",
 }
 NEGATED = re.compile(
     r"\b(?:no|not|never|avoid|without|don'?t (?:want|need)|do not (?:want|need))\b[^,.;]*?(?=,|\.|;|\bbut\b|$)",
@@ -97,6 +97,13 @@ def question_if_it_matters(
 ) -> dict[str, Any] | None:
     """Solve both readings; ask only when they buy a different slate."""
     from backend.app.arbiter import solve_milp_core
+
+    if not constraints.verticals:
+        return {
+            "text": "I could not match your product to any creator topic I have data for. Which audience is closest?",
+            "why": "The plan below draws on every topic, so check this before approving.",
+            "options": [{"label": v.replace("_", " ").capitalize(), "patch": {"verticals": [v]}} for v in VERTICALS],
+        }
 
     if understanding.get("risk_stated"):
         return None

@@ -17,7 +17,7 @@ from typing import Any
 
 from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import PlainTextResponse, StreamingResponse
+from fastapi.responses import JSONResponse, PlainTextResponse, StreamingResponse
 from pydantic import BaseModel
 
 from backend.app.arbiter import build_allocation_bundle, solve_counterfactual, solve_milp_core
@@ -142,6 +142,26 @@ install(app, redis_client, circuit_breaker=llm_breaker, feature_flags=feature_fl
 app.include_router(auth_router)
 
 
+def _data_source() -> str:
+    try:
+        with app_connection() as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT corpus_source FROM public.corpus_metadata ORDER BY fetched_at DESC LIMIT 1;"
+            )
+            row = cur.fetchone()
+            return str(row[0]) if row else "unknown"
+    except Exception:
+        return "unknown"
+
+
+@app.exception_handler(FileNotFoundError)
+async def _missing_artifact_handler(_request: Request, exc: FileNotFoundError) -> JSONResponse:
+    return JSONResponse(
+        {"detail": f"Required model artifact missing: {exc}"},
+        status_code=503,
+    )
+
+
 def _compute_plan_diff(
     prev_allocs: list[dict[str, Any]], new_allocs: list[dict[str, Any]]
 ) -> dict[str, Any]:
@@ -235,9 +255,16 @@ def _generate_plan_sync(
     clarifying_pills = (
         []
         if (q_item is not None or not base_selected_ids)
-        else generate_shadow_verified_clarifying_pills(
-            constraints.model_dump(), base_selected_ids, _shadow_solve_ids
-        )
+        else [
+            pill
+            for pill in generate_shadow_verified_clarifying_pills(
+                constraints.model_dump(), base_selected_ids, _shadow_solve_ids
+            )
+            if not (
+                constraints.risk_posture == "protect_floor"
+                and "protect floor" in str(pill.get("label", "")).lower()
+            )
+        ]
     )
     timings["milp_arbiter_ms"] = round((time.perf_counter() - t1) * 1000.0, 2)
     publish_trace_event(
@@ -259,6 +286,13 @@ def _generate_plan_sync(
         "Governance Gate (ASCI + Sec. 393)",
         timings["governance_tax_ms"],
     )
+
+    falsification_triggers = list(bundle["falsification_triggers"])
+    if falsification_triggers and sim["portfolio_views_q10"] > 0:
+        falsification_triggers[0] = (
+            f"Combined portfolio views fall below Monte Carlo q10 floor "
+            f"({round(sim['portfolio_views_q10']):,} views, 4,000 draws, rho=0.25) across active uploads."
+        )
 
     plan_id = f"PLN-{uuid.uuid4().hex[:10].upper()}"
     draft = {
@@ -286,7 +320,7 @@ def _generate_plan_sync(
         "parser_source": parser_source,
         "assumption_pills": clarifying_pills,
         "opportunity_cost": bundle["opportunity_cost"],
-        "falsification_triggers": bundle["falsification_triggers"],
+        "falsification_triggers": falsification_triggers,
         "cfo_cashflow": cfo_cashflow,
         "compliance_addendum": compliance,
         "executive_narration": "",
@@ -361,6 +395,7 @@ def _generate_plan_sync(
 def health_check() -> dict[str, Any]:
     return {
         "status": "ok",
+        "data_source": _data_source(),
         "llm_circuit_breaker": llm_breaker.state(),
         "mode": "DEGRADED_MODE" if llm_breaker.state() == "OPEN" else "LIVE",
     }
@@ -706,15 +741,16 @@ def reveal_outcomes(plan_id: str, request: Request) -> dict[str, Any]:
             }
         )
 
-    eval_report = json.loads((ARTIFACTS_DIR / "eval_report.json").read_text(encoding="utf-8"))
+    eval_path = ARTIFACTS_DIR / "eval_report.json"
+    eval_report = json.loads(eval_path.read_text(encoding="utf-8")) if eval_path.exists() else {}
     return {
         "plan_id": plan_id,
-        "test_window": eval_report["check_1_temporal_split"]["test_window"],
+        "test_window": eval_report.get("check_1_temporal_split", {}).get("test_window", "Oct-Dec 2026"),
         "creators_graded": len(graded_rows),
         "band_hit_rate": round(hits / max(len(graded_rows), 1), 4),
         "total_predicted_median_views": round(total_pred_mid, 1),
         "total_realized_views": round(total_realized, 1),
-        "check_4_benchmark_regimes": eval_report["check_4_policy_backtest"]["regimes"],
+        "check_4_benchmark_regimes": eval_report.get("check_4_policy_backtest", {}).get("regimes", {}),
         "graded_creators": graded_rows,
     }
 

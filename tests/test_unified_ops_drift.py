@@ -33,6 +33,9 @@ def test_webhook_ssrf_guard_blocks_imds_localhost_and_http(monkeypatch) -> None:
 
 
 def test_admin_auth_rate_limit_headers_and_traceparent(monkeypatch) -> None:
+    from backend.app.ops import ops_registry
+
+    ops_registry._fallback_hits.clear()
     monkeypatch.setenv("ADMIN_TOKEN", "super-secret-admin-token")
     monkeypatch.setenv("RATE_LIMIT_PER_MIN", "2")
 
