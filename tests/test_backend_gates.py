@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import copy
+import json
 import time
 import uuid
 
@@ -469,10 +470,17 @@ def test_live_db_n_plus_one_concurrency_and_saga_dlq() -> None:
                 "UPDATE public.plan_revisions SET status = 'APPROVED_PENDING_DISPATCH' WHERE id = %s;",
                 (plan["plan_id"],),
             )
+            # Clear any inbox row created if the live worker raced before our claim.
+            cur.execute(
+                "INSERT INTO public.outbox_events (event_id, aggregate_id, event_type, payload_json, published_at) "
+                "VALUES (%s, %s, 'PLAN_APPROVED', %s::jsonb, now());",
+                (f"DLQ-{ev_row[0]}", plan["plan_id"], json.dumps({**ev_payload, "event_id": f"DLQ-{ev_row[0]}"})),
+            )
             conn.commit()
 
+        dlq_payload = {**ev_payload, "event_id": f"DLQ-{ev_row[0]}"}
         dispatch_res = dispatch_event_channels(
-            ev_payload, r_client, force_fail_channel="webhook"
+            dlq_payload, r_client, force_fail_channel="webhook"
         )
         assert dispatch_res["webhook"] == "DLQ"
 
@@ -487,7 +495,13 @@ def test_live_db_n_plus_one_concurrency_and_saga_dlq() -> None:
             assert cur.fetchone()[0] == "APPROVAL_FAILED"
             assert r_client.ping()
     finally:
-        with app_connection() as conn, conn.cursor() as cur:
+        with app_connection(get_admin_dsn()) as conn, conn.cursor() as cur:
+            cur.execute(
+                "DELETE FROM public.inbox_processed_events WHERE event_id IN "
+                "(SELECT event_id FROM public.outbox_events WHERE aggregate_id IN "
+                "(SELECT id FROM public.plan_revisions WHERE budget_id = %s));",
+                (test_bid,),
+            )
             cur.execute(
                 "DELETE FROM public.delivery_attempts WHERE event_id IN "
                 "(SELECT event_id FROM public.outbox_events WHERE aggregate_id IN "

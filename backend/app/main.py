@@ -20,6 +20,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, PlainTextResponse, StreamingResponse
 from pydantic import BaseModel
 
+from backend.app.action_loop import (
+    CancellationStage,
+    build_executable_brief_pack,
+    build_negotiation_moves,
+    rebalance_creator_cancellation,
+    reconcile_actual_views,
+    run_asci_preflight,
+    run_live_red_team_suite,
+)
 from backend.app.arbiter import build_allocation_bundle, solve_counterfactual, solve_milp_core
 from backend.app.auth import claim, require_access
 from backend.app.auth import router as auth_router
@@ -279,6 +288,7 @@ def _generate_plan_sync(
         else (constraints.vertical or "general")
     )
     compliance = build_compliance_and_attribution_addendum(alloc_dicts, vertical_label)
+    compliance["asci_preflight"] = run_asci_preflight(constraints.brief_text, constraints.verticals)
     timings["governance_tax_ms"] = round((time.perf_counter() - t2) * 1000.0, 2)
     publish_trace_event(
         redis_client,
@@ -810,6 +820,111 @@ def save_brand_memory(item: BrandMemoryCreate) -> dict[str, Any]:
 @app.get("/api/eval-report")
 def get_eval_report() -> dict[str, Any]:
     return load_json_cached(ARTIFACTS_DIR / "eval_report.json")
+
+
+class NegotiateRequest(BaseModel):
+    plan_id: str
+    creator_alias_id: str
+    quoted_fee_inr: int
+    whitelisting_days: int = 30
+
+
+class CancelRebalanceRequest(BaseModel):
+    constraints: PlanConstraints
+    cancelled_creator_id: str
+    stage: CancellationStage = "post_script_lock"
+
+
+class ReconcileActualsRequest(BaseModel):
+    actual_views_by_creator: dict[str, float]
+
+
+class RedTeamRequest(BaseModel):
+    plan_id: str
+
+
+@app.get("/api/plan/executable-brief/{plan_id}")
+def get_executable_brief(
+    plan_id: str, request: Request, whitelisting_days: int = 30
+) -> dict[str, Any]:
+    require_access(plan_id, request)
+    with app_connection() as conn, conn.cursor() as cur:
+        cur.execute("SELECT plan_artifact_json FROM public.plan_revisions WHERE id = %s;", (plan_id,))
+        row = cur.fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail=f"Plan {plan_id} not found.")
+    return build_executable_brief_pack(row[0], whitelisting_days=whitelisting_days)
+
+
+@app.post("/api/plan/negotiate")
+def negotiate_creator(req: NegotiateRequest, request: Request) -> dict[str, Any]:
+    require_access(req.plan_id, request)
+    with app_connection() as conn, conn.cursor() as cur:
+        cur.execute("SELECT plan_artifact_json FROM public.plan_revisions WHERE id = %s;", (req.plan_id,))
+        row = cur.fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail=f"Plan {req.plan_id} not found.")
+    plan = row[0]
+    target = next(
+        (a for a in plan.get("allocations", []) if a["creator_alias_id"] == req.creator_alias_id),
+        None,
+    )
+    if not target:
+        raise HTTPException(
+            status_code=404, detail=f"Creator {req.creator_alias_id} not in plan {req.plan_id}."
+        )
+    swap_dict: dict[str, Any] | None = None
+    try:
+        candidates, _ = load_candidate_pool_batched()
+        base_c = PlanConstraints(**plan["constraints"])
+        swap = solve_counterfactual(candidates, base_c, req.creator_alias_id)
+        swap_dict = swap.model_dump()
+    except Exception:
+        swap_dict = None
+    return build_negotiation_moves(
+        target,
+        quoted_fee_inr=req.quoted_fee_inr,
+        whitelisting_days=req.whitelisting_days,
+        runner_up_swap=swap_dict,
+    )
+
+
+@app.post("/api/plan/cancel-rebalance")
+def cancel_rebalance(req: CancelRebalanceRequest) -> dict[str, Any]:
+    candidates, _ = load_candidate_pool_batched()
+    try:
+        with milp_bulkhead.acquire():
+            return rebalance_creator_cancellation(
+                candidates, req.constraints, req.cancelled_creator_id, stage=req.stage
+            )
+    except BulkheadRejectedError as exc:
+        raise HTTPException(
+            status_code=503, detail=str(exc), headers={"Retry-After": "2"}
+        ) from exc
+
+
+@app.post("/api/plan/reconcile-actuals/{plan_id}")
+def reconcile_plan_actuals(
+    plan_id: str, req: ReconcileActualsRequest, request: Request
+) -> dict[str, Any]:
+    require_access(plan_id, request)
+    with app_connection() as conn, conn.cursor() as cur:
+        cur.execute("SELECT plan_artifact_json FROM public.plan_revisions WHERE id = %s;", (plan_id,))
+        row = cur.fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail=f"Plan {plan_id} not found.")
+    return reconcile_actual_views(row[0], req.actual_views_by_creator)
+
+
+@app.post("/api/trust/red-team")
+def run_red_team_endpoint(req: RedTeamRequest, request: Request) -> dict[str, Any]:
+    require_access(req.plan_id, request)
+    with app_connection() as conn, conn.cursor() as cur:
+        cur.execute("SELECT plan_artifact_json FROM public.plan_revisions WHERE id = %s;", (req.plan_id,))
+        row = cur.fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail=f"Plan {req.plan_id} not found.")
+    return run_live_red_team_suite(row[0])
 
 
 @app.get("/api/admin/flags")

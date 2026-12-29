@@ -217,7 +217,8 @@ def dispatch_event_channels(
     if webhook_ok and wa_ok:
         with app_connection() as conn, conn.cursor() as cur:
             cur.execute(
-                "UPDATE public.plan_revisions SET status = 'APPROVED_DISPATCHED' WHERE id = %s;",
+                "UPDATE public.plan_revisions SET status = 'APPROVED_DISPATCHED' "
+                "WHERE id = %s AND status = 'APPROVED_PENDING_DISPATCH';",
                 (payload["plan_id"],),
             )
             conn.commit()
