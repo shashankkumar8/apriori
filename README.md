@@ -1,5 +1,9 @@
 # Apriori — Pre-Spend Creator Capital Allocation Co-Pilot
 
+[Try the portable planner](https://apriori-campaign-desk.onrender.com) · [Offline setup and evaluation](START_HERE.md)
+
+Open `portable/index.html` directly from an extracted ZIP. Build a campaign, change a quote, cancel a creator and resume an approved plan on the same browser. This edition uses frozen model outputs and a one-post optimizer. The full React and FastAPI stack below adds multi-post planning and server-side approvals.
+
 > Built for **EnCode 2027 (UDGAM'27, IIT Guwahati × Live2.ai — "Spend It Right")**
 
 **Apriori** turns a messy influencer campaign brief into a calibrated, auditable, budget-optimal **capital allocation slate** before a single rupee is spent. It pairs a chronologically split ML pipeline trained on real public YouTube data with an exact linearized MILP optimizer, Indian GST / Income-tax Act 2025 Sec. 393(1) CFO cashflow scheduling, a zero-trust post-generation numeric firewall, a lock-ordered approval saga, and an editorial React workspace.

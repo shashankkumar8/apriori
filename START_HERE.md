@@ -1,3 +1,9 @@
+[Open the portable planner](https://apriori-campaign-desk.onrender.com)
+
+Offline, extract the ZIP and double-click portable/index.html. No installation, credentials or network are needed. Use Python 3.11+ to regenerate it with `python scripts/portable.py`. Frozen forecasts, agent signals and simulated prices are bundled. This edition uses deterministic topic matching, one post per creator and local approvals. The React + FastAPI edition below supports multi-post negotiation and signed approvals.
+
+Try a budget cut, edit a quote, cancel a creator, undo and approve. Reload and resume your last approval in this browser. Download the plan before switching devices.
+
 # Apriori | Spend It Right
 
 A manager has INR 10 lakh for a college sunscreen launch. Which creators deserve a trial, and who stays if the budget falls to six lakh?
