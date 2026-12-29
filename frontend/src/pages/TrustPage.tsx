@@ -16,6 +16,13 @@ export const TrustPage: React.FC<TrustPageProps> = ({ onNavigate }) => {
 
   const [erasureId, setErasureId] = useState("CR-001");
   const [erasureRes, setErasureRes] = useState<Record<string, unknown> | null>(null);
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.dataset.theme = next ? "dark" : "light";
+  };
 
   useEffect(() => {
     fetchModelCard()
@@ -48,11 +55,16 @@ export const TrustPage: React.FC<TrustPageProps> = ({ onNavigate }) => {
 
   return (
     <main className="memo-column" style={{ paddingBottom: 48 }}>
-      <div style={{ marginBottom: 16 }}>
-        <div className="section-label">Governance & Audit Portal</div>
-        <h1 className="serif-title" style={{ margin: 0, fontSize: 32 }}>
-          Apriori Trust Center
-        </h1>
+      <div style={{ marginBottom: 16, display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 12, flexWrap: "wrap" }}>
+        <div>
+          <div className="section-label">Governance & Audit Portal</div>
+          <h1 className="serif-title" style={{ margin: 0, fontSize: 32 }}>
+            Apriori Trust Center
+          </h1>
+        </div>
+        <button className="btn btn-sm" onClick={toggleTheme}>
+          {dark ? "Light Paper" : "Dark Telemetry"}
+        </button>
       </div>
 
       <section className="card">

@@ -246,6 +246,7 @@ export interface PlanArtifact {
   parser_source?: string;
   assumption_pills: AssumptionPill[];
   portfolio_simulation?: PortfolioSimulation;
+  regret_certificate_pct?: number | null;
   opportunity_cost: string[];
   falsification_triggers: string[];
   cfo_cashflow: CfoCashflow;

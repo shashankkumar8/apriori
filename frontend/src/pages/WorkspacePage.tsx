@@ -7,6 +7,7 @@ import { DealDesk } from "../components/DealDesk";
 import { OutcomeRevealModal } from "../components/OutcomeRevealModal";
 import { RedTeamModal } from "../components/RedTeamModal";
 import { DrawerTab, RightDrawer } from "../components/RightDrawer";
+import { SatisficingBar } from "../components/SatisficingBar";
 import { SpendSplit } from "../components/SpendSplit";
 import {
   createPlan,
@@ -67,6 +68,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
   const [revealData, setRevealData] = useState<RevealOutcomesResponse | null>(null);
   const [briefModalOpen, setBriefModalOpen] = useState(false);
   const [redTeamOpen, setRedTeamOpen] = useState(false);
+  const [railTab, setRailTab] = useState<"quant" | "governance">("quant");
   const [dataSource, setDataSource] = useState<string | null>(null);
 
   const pushbackInputRef = useRef<HTMLInputElement>(null);
@@ -590,99 +592,214 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
               </div>
             )}
 
-            {/* Spend Split Bar right beneath Executive Verdict Card (above AllocationLedger) */}
+            {/* Spend Split Bar right beneath Executive Verdict Card (above 3-Zone Studio Grid) */}
             {!plan.infeasible_reason && plan.allocations.length > 0 && (
               <SpendSplit plan={plan} />
             )}
 
-            {/* Allocation Ledger */}
-            <AllocationLedger
-              allocations={plan.allocations}
-              lens={lens}
-              loading={loading}
-              onOverridePrice={handleOverridePrice}
-              onTogglePin={handleTogglePin}
-              onExcludeCreator={handleExcludeCreator}
-            />
+            {/* 3-Zone Editorial Decision Studio: Primary Ledger + Right Quant/Governance Rail */}
+            <div className="studio-grid">
+              <div style={{ minWidth: 0 }}>
+                {/* Allocation Ledger */}
+                <AllocationLedger
+                  allocations={plan.allocations}
+                  lens={lens}
+                  loading={loading}
+                  onOverridePrice={handleOverridePrice}
+                  onTogglePin={handleTogglePin}
+                  onExcludeCreator={handleExcludeCreator}
+                />
 
-            {/* Two-Column Opportunity Cost & Falsification Ledger */}
-            <div className="two-col">
-              <section className="card" style={{ marginBottom: 0 }}>
-                <div className="section-label">What We Gave Up (Opportunity Cost)</div>
-                <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: "var(--ink-secondary)" }}>
-                  {plan.opportunity_cost.map((item, idx) => (
-                    <li key={idx} style={{ marginBottom: 6 }}>{item}</li>
-                  ))}
-                </ul>
-              </section>
+                {/* Two-Column Opportunity Cost & Falsification Ledger */}
+                <div className="two-col">
+                  <section className="card" style={{ marginBottom: 0 }}>
+                    <div className="section-label">What We Gave Up (Opportunity Cost)</div>
+                    <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: "var(--ink-secondary)" }}>
+                      {plan.opportunity_cost.map((item, idx) => (
+                        <li key={idx} style={{ marginBottom: 6 }}>{item}</li>
+                      ))}
+                    </ul>
+                  </section>
 
-              <section className="card" style={{ marginBottom: 0 }}>
-                <div className="section-label">What Could Prove This Wrong (Falsification)</div>
-                <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: "var(--ink-secondary)" }}>
-                  {plan.falsification_triggers.map((item, idx) => (
-                    <li key={idx} style={{ marginBottom: 6 }}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-
-            {/* Action Strip */}
-            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 10, marginTop: 16 }}>
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                <button
-                  className="btn"
-                  onClick={() => {
-                    setDrawerTab("counterfactuals");
-                    onDrawerOpenChange(true);
-                  }}
-                >
-                  CFO Stress-Test
-                </button>
-                <button
-                  className="btn"
-                  onClick={() => {
-                    setDrawerTab("cfo_tax");
-                    onDrawerOpenChange(true);
-                  }}
-                >
-                  Sec. 393 / GST Ledger
-                </button>
-                <button className="btn" onClick={handleRevealOutcomes}>
-                  Fast-Forward 30 Days: Reveal Actuals
-                </button>
-              </div>
-              <button className="btn btn-ok" onClick={() => setBriefModalOpen(true)}>
-                Approve & Boardroom Sign-Off Brief
-              </button>
-            </div>
-            {/* Deal Desk (Quote Checker + Bulk Rate Card + Purchase-Request CSV + Saved Campaigns) above page footer */}
-            {plan.allocations.length > 0 && (
-              <details className="card tools" style={{ marginTop: 16 }}>
-                <summary className="section-label" style={{ cursor: "pointer", marginBottom: 0 }}>
-                  Negotiate, export and track (Deal Desk &amp; Bulk Rate Card)
-                </summary>
-                <div style={{ marginTop: 12 }}>
-                  <DealDesk
-                    key={plan.plan_id}
-                    plan={plan}
-                    onRates={(rates) =>
-                      applyReoptimization({
-                        constraints_override: {
-                          ...plan.constraints,
-                          price_overrides_inr: {
-                            ...plan.constraints.price_overrides_inr,
-                            ...rates,
-                          },
-                        },
-                      })
-                    }
-                  />
-                  <div style={{ marginTop: 16, borderTop: "1px solid var(--border-hairline)", paddingTop: 14 }}>
-                    <ActionLoopPanel key={`act-${plan.plan_id}`} plan={plan} />
-                  </div>
+                  <section className="card" style={{ marginBottom: 0 }}>
+                    <div className="section-label">What Could Prove This Wrong (Falsification)</div>
+                    <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: "var(--ink-secondary)" }}>
+                      {plan.falsification_triggers.map((item, idx) => (
+                        <li key={idx} style={{ marginBottom: 6 }}>{item}</li>
+                      ))}
+                    </ul>
+                  </section>
                 </div>
-              </details>
-            )}
+
+                {/* Action Strip */}
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 10, marginTop: 16 }}>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                    <button
+                      className="btn"
+                      onClick={() => {
+                        setDrawerTab("counterfactuals");
+                        onDrawerOpenChange(true);
+                      }}
+                    >
+                      CFO Stress-Test
+                    </button>
+                    <button
+                      className="btn"
+                      onClick={() => {
+                        setDrawerTab("cfo_tax");
+                        onDrawerOpenChange(true);
+                      }}
+                    >
+                      Sec. 393 / GST Ledger
+                    </button>
+                    <button className="btn" onClick={handleRevealOutcomes}>
+                      Fast-Forward 30 Days: Reveal Actuals
+                    </button>
+                  </div>
+                  <button className="btn btn-ok" onClick={() => setBriefModalOpen(true)}>
+                    Approve & Boardroom Sign-Off Brief
+                  </button>
+                </div>
+
+                {/* Deal Desk & Action Loop above page footer */}
+                {plan.allocations.length > 0 && (
+                  <details className="card tools" style={{ marginTop: 16 }}>
+                    <summary className="section-label" style={{ cursor: "pointer", marginBottom: 0 }}>
+                      Negotiate, export and track (Deal Desk &amp; Action Loop)
+                    </summary>
+                    <div style={{ marginTop: 12 }}>
+                      <DealDesk
+                        key={plan.plan_id}
+                        plan={plan}
+                        onRates={(rates) =>
+                          applyReoptimization({
+                            constraints_override: {
+                              ...plan.constraints,
+                              price_overrides_inr: {
+                                ...plan.constraints.price_overrides_inr,
+                                ...rates,
+                              },
+                            },
+                          })
+                        }
+                      />
+                      <div style={{ marginTop: 16, borderTop: "1px solid var(--border-hairline)", paddingTop: 14 }}>
+                        <ActionLoopPanel key={`act-${plan.plan_id}`} plan={plan} />
+                      </div>
+                    </div>
+                  </details>
+                )}
+              </div>
+
+              {/* Sticky Right Rail: Quant Frontier vs Governance & Tax */}
+              <aside className="studio-rail" aria-label="Quant Frontier and Governance Rail">
+                <div className="studio-rail-tabs" role="tablist">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={railTab === "quant"}
+                    className={railTab === "quant" ? "active" : ""}
+                    onClick={() => setRailTab("quant")}
+                  >
+                    Quant Frontier
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={railTab === "governance"}
+                    className={railTab === "governance" ? "active" : ""}
+                    onClick={() => setRailTab("governance")}
+                  >
+                    Governance &amp; Tax
+                  </button>
+                </div>
+
+                {railTab === "quant" ? (
+                  <>
+                    <SatisficingBar
+                      key={`sat-${plan.plan_id}`}
+                      constraints={plan.constraints}
+                      defaultTargetViews={Math.max(
+                        10_000,
+                        plan.allocations.reduce((s, a) => s + a.pred_views_q50, 0) * 0.75
+                      )}
+                      regretCertificatePct={plan.regret_certificate_pct}
+                    />
+                    {plan.efficiency_knee.length > 0 && (
+                      <section className="card" style={{ marginBottom: 0 }}>
+                        <div className="section-label">Budget Efficiency Knee</div>
+                        <div style={{ display: "grid", gap: 6 }}>
+                          {plan.efficiency_knee.slice(0, 5).map((pt) => (
+                            <div
+                              key={pt.budget_inr}
+                              className="mono"
+                              style={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                                fontSize: 11.5,
+                                fontWeight: pt.is_knee ? 600 : 400,
+                                color: pt.is_knee ? "var(--accent-ok)" : "var(--ink-secondary)",
+                              }}
+                            >
+                              <span>{formatInr(pt.budget_inr)}{pt.is_knee ? " ★" : ""}</span>
+                              <span>{formatViews(pt.expected_views_q50)} med</span>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    )}
+                  </>
+                ) : (
+                  <section className="card" style={{ marginBottom: 0 }}>
+                    <div className="section-label">ASCI Pre-Flight &amp; CFO Tax Snapshot</div>
+                    {plan.compliance_addendum.asci_preflight && (
+                      <div style={{ marginBottom: 12 }}>
+                        <span
+                          className={`tag ${
+                            plan.compliance_addendum.asci_preflight.status === "BLOCKED"
+                              ? "tag-danger"
+                              : plan.compliance_addendum.asci_preflight.status === "REVIEW_REQUIRED"
+                                ? "tag-override"
+                                : "tag-ml"
+                          }`}
+                        >
+                          ASCI: {plan.compliance_addendum.asci_preflight.status}
+                        </span>
+                        <div style={{ fontSize: 11.5, color: "var(--ink-secondary)", marginTop: 6 }}>
+                          {plan.compliance_addendum.asci_preflight.findings.length} check(s) logged. Confirm scripts with legal counsel.
+                        </div>
+                      </div>
+                    )}
+                    <div className="mono" style={{ fontSize: 11.5, display: "grid", gap: 5, borderTop: "1px solid var(--border-hairline)", paddingTop: 10 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between" }}>
+                        <span>Base fees</span>
+                        <span>{formatInr(plan.cfo_cashflow.total_base_creator_fees_inr)}</span>
+                      </div>
+                      <div style={{ display: "flex", justifyContent: "space-between" }}>
+                        <span>18% GST</span>
+                        <span>{formatInr(plan.cfo_cashflow.total_gst_18_inr)}</span>
+                      </div>
+                      <div style={{ display: "flex", justifyContent: "space-between" }}>
+                        <span>Sec. 393(1) TDS</span>
+                        <span>-{formatInr(plan.cfo_cashflow.total_tds_payable_govt_inr)}</span>
+                      </div>
+                      <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 600 }}>
+                        <span>CFO Cashflow</span>
+                        <span>{formatInr(plan.cfo_cashflow.total_cfo_cashflow_requirement_inr)}</span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      style={{ width: "100%", marginTop: 12 }}
+                      onClick={() => setRedTeamOpen(true)}
+                    >
+                      Run 15s Red-Team Proof
+                    </button>
+                  </section>
+                )}
+              </aside>
+            </div>
           </>
         )}
 

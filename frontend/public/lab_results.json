@@ -231,7 +231,78 @@
           "coverage": 0.652
         }
       ]
+    },
+    "Phase-Decomposed tau-DACI": {
+      "coverage": 0.8003,
+      "median_width_ratio": 44.43,
+      "weekly": [
+        {
+          "week": "28 Sep",
+          "coverage": 0.798
+        },
+        {
+          "week": "05 Oct",
+          "coverage": 0.809
+        },
+        {
+          "week": "12 Oct",
+          "coverage": 0.839
+        },
+        {
+          "week": "19 Oct",
+          "coverage": 0.841
+        },
+        {
+          "week": "26 Oct",
+          "coverage": 0.844
+        },
+        {
+          "week": "02 Nov",
+          "coverage": 0.797
+        },
+        {
+          "week": "09 Nov",
+          "coverage": 0.772
+        },
+        {
+          "week": "16 Nov",
+          "coverage": 0.794
+        },
+        {
+          "week": "23 Nov",
+          "coverage": 0.826
+        },
+        {
+          "week": "30 Nov",
+          "coverage": 0.808
+        },
+        {
+          "week": "07 Dec",
+          "coverage": 0.79
+        },
+        {
+          "week": "14 Dec",
+          "coverage": 0.792
+        },
+        {
+          "week": "21 Dec",
+          "coverage": 0.731
+        }
+      ]
     }
+  },
+  "delay_to_memory_diagnostic": {
+    "method": "Delay-to-Memory Diagnostic r = tau / L (arXiv:2609.07251)",
+    "tau_delay_days": 14,
+    "ar1_phi": -0.01,
+    "memory_length_L_days": 0.33,
+    "delay_to_memory_r": 42.42,
+    "recommended_calibration": "LOW_PERSISTENCE_PREFER_STATIC_OR_DAMPED_DACI"
+  },
+  "tau_daci_summary": {
+    "delay_tau": 14,
+    "empirical_coverage": 0.8003,
+    "final_mean_alpha": 0.2013
   },
   "rolling_origin": [
     {

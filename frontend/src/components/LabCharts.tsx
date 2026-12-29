@@ -45,6 +45,18 @@ export interface LabResults {
     lift_direction_accuracy?: number | null;
     our_log_mae_same_videos?: number;
   };
+  delay_to_memory_diagnostic?: {
+    tau_delay_days: number;
+    ar1_phi: number;
+    memory_length_L_days: number;
+    delay_to_memory_r: number;
+    recommended_calibration: string;
+  };
+  tau_daci_summary?: {
+    delay_tau: number;
+    empirical_coverage: number;
+    final_mean_alpha: number;
+  };
   pilot: { creators?: number; shrinkage_k?: number; curve: { pilots: number; log_mae: number }[] };
   examples: { creator: string; posts: LabPost[] }[];
 }

@@ -23,6 +23,13 @@ export const LabPage: React.FC<{ onNavigate: (p: string) => void }> = ({ onNavig
   const { lab, failed } = useLab();
   const [who, setWho] = useState(0);
   const [reveal, setReveal] = useState(false);
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.dataset.theme = next ? "dark" : "light";
+  };
 
   if (failed) {
     return (
@@ -70,6 +77,9 @@ export const LabPage: React.FC<{ onNavigate: (p: string) => void }> = ({ onNavig
             </p>
           </div>
           <div className="lab-nav-actions">
+            <button className="btn" onClick={toggleTheme}>
+              {dark ? "Light Paper" : "Dark Telemetry"}
+            </button>
             <button className="btn" onClick={() => onNavigate("/")}>Home</button>
             <button className="btn" onClick={() => onNavigate("/trust")}>Trust Center</button>
             <button className="btn btn-primary" onClick={() => onNavigate("/plan")}>Open Planner</button>
@@ -213,6 +223,28 @@ export const LabPage: React.FC<{ onNavigate: (p: string) => void }> = ({ onNavig
             Target coverage is 80.0%. Delayed Adaptive Conformal (Gibbs & Candès 2021) updates its miscoverage rate
             only after each post clears the 14-day maturation embargo.
           </p>
+          {lab.delay_to_memory_diagnostic && (
+            <div
+              className="mono"
+              style={{
+                marginTop: 10,
+                padding: "10px 12px",
+                background: "var(--bg-paper)",
+                border: "1px solid var(--border-hairline)",
+                borderRadius: 3,
+                fontSize: 11.5,
+              }}
+            >
+              <strong>Delay-to-Memory Diagnostic (arXiv:2609.07251):</strong>{" "}
+              AR(1) φ={lab.delay_to_memory_diagnostic.ar1_phi} · Memory L={lab.delay_to_memory_diagnostic.memory_length_L_days}d ·{" "}
+              Ratio r=τ/L={lab.delay_to_memory_diagnostic.delay_to_memory_r} ({lab.delay_to_memory_diagnostic.recommended_calibration})
+              {lab.tau_daci_summary && (
+                <>
+                  {" "}· Phase-Decomposed τ-DACI coverage={(lab.tau_daci_summary.empirical_coverage * 100).toFixed(1)}%
+                </>
+              )}
+            </div>
+          )}
         </section>
 
         <section className="card lab-section">

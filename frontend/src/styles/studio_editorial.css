@@ -1,0 +1,192 @@
+/*
+ * Apriori High-Contrast Editorial Decision Studio Overlay
+ * - Preserves archival warm paper (#FAF9F6), crisp #FFFFFF cards, 1px #E5E4DF hairlines,
+ *   rectangular 3px-4px controls (ZERO pill bloat, ZERO purple gradients, ZERO Inter/Geist defaults).
+ * - Adds a true High-Contrast Obsidian Dark Telemetry Theme ([data-theme="dark"]) for /lab & /trust.
+ * - Implements the clean 3-Zone /plan Decision Studio layout (Command Strip + Breathable Ledger +
+ *   2-Chart Collapsible Right Rail + Command-Palette Bottom Pushback Bar).
+ */
+
+:root {
+  --studio-radius: 4px;
+}
+
+/* Enforce rectangular architectural craft across all controls (override any 999px pill drift) */
+.btn,
+.lp-go,
+.lp-chip,
+.lp-toggle,
+.chips button {
+  border-radius: 4px !important;
+}
+
+.card,
+.lp-ticket,
+.lp-proof,
+.lp-score,
+.working,
+.demo-data {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+/* Consistent Editorial Ink TopBar & Verdict Grid (removes loud cobalt/yellow clash) */
+.topbar {
+  background: var(--bg-surface) !important;
+  color: var(--ink-primary) !important;
+  border-bottom: 1px solid var(--border-hairline) !important;
+}
+
+.topbar .wordmark,
+.topbar .wordmark-main,
+.topbar .btn-ghost {
+  color: var(--ink-primary) !important;
+}
+
+.topbar .wordmark-sub {
+  color: var(--ink-muted) !important;
+}
+
+.topbar .budget-summary-chip {
+  background: var(--bg-subtle) !important;
+  border-color: var(--border-hairline) !important;
+  color: var(--ink-primary) !important;
+}
+
+.topbar .btn:not(.btn-ghost) {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--ink-primary) !important;
+}
+
+.topbar .btn:not(.btn-ghost):hover {
+  border-color: var(--ink-primary) !important;
+  background: var(--bg-subtle) !important;
+}
+
+.verdict-grid {
+  background: var(--bg-paper) !important;
+  color: var(--ink-primary) !important;
+  border-radius: 3px !important;
+  padding: 14px 16px !important;
+  border: 1px solid var(--border-hairline) !important;
+}
+
+.verdict-grid .verdict-metric-label {
+  color: var(--ink-muted) !important;
+}
+
+.verdict-grid .verdict-metric-sub {
+  color: var(--ink-secondary) !important;
+}
+
+.verdict-grid .verdict-metric-val {
+  color: var(--ink-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Landing Hero Stage in High-Contrast Obsidian Editorial Ink */
+.lp-stage {
+  background: #111111 !important;
+  color: #FAF9F6 !important;
+}
+
+.lp-stage .lp-hero p {
+  color: #C9C7BE !important;
+}
+
+.lp-go {
+  background: #FAF9F6 !important;
+  color: #111111 !important;
+  box-shadow: none !important;
+  border: 1px solid #FAF9F6 !important;
+}
+
+.lp-go:hover {
+  background: #E5E4DF !important;
+}
+
+.lp-chip {
+  border-color: #4A4A45 !important;
+  color: #FAF9F6 !important;
+}
+
+/* 3-Zone Decision Studio Grid on Desktop */
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.studio-rail {
+  position: sticky;
+  top: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.studio-rail-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  border-radius: 3px;
+  padding: 2px;
+}
+
+.studio-rail-tabs button {
+  height: 28px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.studio-rail-tabs button.active {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-hairline);
+}
+
+/* High-Contrast Dark Telemetry Mode (opt-in toggle for /lab and /trust) */
+[data-theme="dark"] {
+  --bg-paper: #0C0C0E;
+  --bg-surface: #141418;
+  --bg-subtle: #1D1D23;
+  --border-hairline: #2A2A32;
+  --border-strong: #3E3E4A;
+  --ink-primary: #F4F4F0;
+  --ink-secondary: #B4B4AC;
+  --ink-muted: #84847C;
+  --accent-ok: #22C58B;
+  --accent-ok-bg: #0D2920;
+  --accent-warn: #F59E0B;
+  --accent-warn-bg: #2C200C;
+  --accent-danger: #F87171;
+  --accent-danger-bg: #2D1215;
+}
+
+[data-theme="dark"] body {
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+}
+
+[data-theme="dark"] .lab,
+[data-theme="dark"] .memo-column {
+  color: var(--ink-primary);
+}
+
+@media (max-width: 1120px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+  }
+  .studio-rail {
+    position: static;
+  }
+}
