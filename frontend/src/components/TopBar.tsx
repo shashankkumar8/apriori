@@ -79,6 +79,13 @@ export const TopBar: React.FC<TopBarProps> = ({
 
         <button
           className="btn btn-ghost"
+          onClick={() => onNavigate("/account")}
+        >
+          My plans
+        </button>
+
+        <button
+          className="btn btn-ghost"
           onClick={() => onNavigate("/lab")}
         >
           Evidence Lab

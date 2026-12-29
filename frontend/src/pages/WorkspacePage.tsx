@@ -66,6 +66,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
   const [briefModalOpen, setBriefModalOpen] = useState(false);
 
   const pushbackInputRef = useRef<HTMLInputElement>(null);
+  const startedRef = useRef(false);
 
   const refreshMemory = () => {
     fetchBrandMemory()
@@ -157,6 +158,8 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
   };
 
   useEffect(() => {
+    if (startedRef.current) return;
+    startedRef.current = true;
     refreshMemory();
     const typed = sessionStorage.getItem("apriori.brief");
     if (typed) {

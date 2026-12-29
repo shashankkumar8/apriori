@@ -434,3 +434,15 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+.auth-form {
+  display: grid;
+  gap: 12px;
+}
+.auth-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary, #555550);
+}
