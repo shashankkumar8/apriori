@@ -80,11 +80,17 @@ def audit_before_package(allow_smoke: bool = False) -> list[Path]:
 
     # 4. Walk workspace and collect clean candidate files
     included: list[Path] = []
-    for path in sorted(ROOT.rglob("*")):
+    paths = []
+    for directory, folders, files in ROOT.walk():
+        folders[:] = [folder for folder in folders if folder not in EXCLUDED_DIRS]
+        paths.extend(directory / filename for filename in files)
+    for path in sorted(paths):
         if not path.is_file():
             continue
         rel = path.relative_to(ROOT)
         if any(part in EXCLUDED_DIRS for part in rel.parts):
+            continue
+        if path.name.endswith("PROMPT.md") or "PROMPTS" in rel.parts or path.name == "Apriori_report.pdf":
             continue
         if path.name in EXCLUDED_FILES or path.suffix.lower() in EXCLUDED_SUFFIXES:
             continue

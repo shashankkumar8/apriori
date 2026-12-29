@@ -1,0 +1,379 @@
+{
+  "dataset": "6f0ea6ce42dead31df28ad42dd05759ae3dd8449f3b996d313194125278e56dd",
+  "n": 11760,
+  "errors": {
+    "Intel": 1.3046,
+    "Recent five": 1.4861,
+    "Format median": 1.3284,
+    "Metadata only": 1.885
+  },
+  "paired": {
+    "Intel": 1.3357,
+    "Recent five": 1.5474,
+    "Format median": 1.3437,
+    "Metadata only": 1.8588,
+    "pred_views": 1.3907
+  },
+  "markets": [
+    {
+      "month": 10,
+      "regime": "linear",
+      "method": "Intel",
+      "spend": 1000000,
+      "creators": 14,
+      "views": 2304517
+    },
+    {
+      "month": 10,
+      "regime": "linear",
+      "method": "Recent five",
+      "spend": 995000,
+      "creators": 11,
+      "views": 2234852
+    },
+    {
+      "month": 10,
+      "regime": "linear",
+      "method": "Format median",
+      "spend": 1000000,
+      "creators": 14,
+      "views": 2304517
+    },
+    {
+      "month": 10,
+      "regime": "linear",
+      "method": "Metadata only",
+      "spend": 999000,
+      "creators": 19,
+      "views": 939455
+    },
+    {
+      "month": 10,
+      "regime": "linear",
+      "method": "Followers",
+      "spend": 990000,
+      "creators": 4,
+      "views": 143000
+    },
+    {
+      "month": 10,
+      "regime": "sublinear",
+      "method": "Intel",
+      "spend": 994000,
+      "creators": 8,
+      "views": 1889471
+    },
+    {
+      "month": 10,
+      "regime": "sublinear",
+      "method": "Recent five",
+      "spend": 999000,
+      "creators": 7,
+      "views": 1821168
+    },
+    {
+      "month": 10,
+      "regime": "sublinear",
+      "method": "Format median",
+      "spend": 994000,
+      "creators": 8,
+      "views": 1889471
+    },
+    {
+      "month": 10,
+      "regime": "sublinear",
+      "method": "Metadata only",
+      "spend": 998000,
+      "creators": 17,
+      "views": 644635
+    },
+    {
+      "month": 10,
+      "regime": "sublinear",
+      "method": "Followers",
+      "spend": 986000,
+      "creators": 5,
+      "views": 679016
+    },
+    {
+      "month": 10,
+      "regime": "cpm",
+      "method": "Intel",
+      "spend": 1000000,
+      "creators": 20,
+      "views": 14018059
+    },
+    {
+      "month": 10,
+      "regime": "cpm",
+      "method": "Recent five",
+      "spend": 997000,
+      "creators": 17,
+      "views": 14171277
+    },
+    {
+      "month": 10,
+      "regime": "cpm",
+      "method": "Format median",
+      "spend": 999000,
+      "creators": 20,
+      "views": 11243045
+    },
+    {
+      "month": 10,
+      "regime": "cpm",
+      "method": "Metadata only",
+      "spend": 1000000,
+      "creators": 49,
+      "views": 6978872
+    },
+    {
+      "month": 10,
+      "regime": "cpm",
+      "method": "Followers",
+      "spend": 996000,
+      "creators": 18,
+      "views": 10032182
+    },
+    {
+      "month": 11,
+      "regime": "linear",
+      "method": "Intel",
+      "spend": 1000000,
+      "creators": 14,
+      "views": 2498945
+    },
+    {
+      "month": 11,
+      "regime": "linear",
+      "method": "Recent five",
+      "spend": 997000,
+      "creators": 12,
+      "views": 2602905
+    },
+    {
+      "month": 11,
+      "regime": "linear",
+      "method": "Format median",
+      "spend": 1000000,
+      "creators": 14,
+      "views": 2498945
+    },
+    {
+      "month": 11,
+      "regime": "linear",
+      "method": "Metadata only",
+      "spend": 999000,
+      "creators": 19,
+      "views": 1340127
+    },
+    {
+      "month": 11,
+      "regime": "linear",
+      "method": "Followers",
+      "spend": 990000,
+      "creators": 4,
+      "views": 161743
+    },
+    {
+      "month": 11,
+      "regime": "sublinear",
+      "method": "Intel",
+      "spend": 1000000,
+      "creators": 9,
+      "views": 1571181
+    },
+    {
+      "month": 11,
+      "regime": "sublinear",
+      "method": "Recent five",
+      "spend": 997000,
+      "creators": 9,
+      "views": 1527409
+    },
+    {
+      "month": 11,
+      "regime": "sublinear",
+      "method": "Format median",
+      "spend": 1000000,
+      "creators": 9,
+      "views": 1571181
+    },
+    {
+      "month": 11,
+      "regime": "sublinear",
+      "method": "Metadata only",
+      "spend": 992000,
+      "creators": 18,
+      "views": 411060
+    },
+    {
+      "month": 11,
+      "regime": "sublinear",
+      "method": "Followers",
+      "spend": 991000,
+      "creators": 5,
+      "views": 466365
+    },
+    {
+      "month": 11,
+      "regime": "cpm",
+      "method": "Intel",
+      "spend": 1000000,
+      "creators": 21,
+      "views": 15386333
+    },
+    {
+      "month": 11,
+      "regime": "cpm",
+      "method": "Recent five",
+      "spend": 999000,
+      "creators": 16,
+      "views": 13765617
+    },
+    {
+      "month": 11,
+      "regime": "cpm",
+      "method": "Format median",
+      "spend": 999000,
+      "creators": 24,
+      "views": 17073317
+    },
+    {
+      "month": 11,
+      "regime": "cpm",
+      "method": "Metadata only",
+      "spend": 997000,
+      "creators": 47,
+      "views": 5829717
+    },
+    {
+      "month": 11,
+      "regime": "cpm",
+      "method": "Followers",
+      "spend": 997000,
+      "creators": 20,
+      "views": 8690445
+    },
+    {
+      "month": 12,
+      "regime": "linear",
+      "method": "Intel",
+      "spend": 985000,
+      "creators": 12,
+      "views": 1336639
+    },
+    {
+      "month": 12,
+      "regime": "linear",
+      "method": "Recent five",
+      "spend": 989000,
+      "creators": 12,
+      "views": 1862916
+    },
+    {
+      "month": 12,
+      "regime": "linear",
+      "method": "Format median",
+      "spend": 1000000,
+      "creators": 10,
+      "views": 1492459
+    },
+    {
+      "month": 12,
+      "regime": "linear",
+      "method": "Metadata only",
+      "spend": 997000,
+      "creators": 19,
+      "views": 602715
+    },
+    {
+      "month": 12,
+      "regime": "linear",
+      "method": "Followers",
+      "spend": 997000,
+      "creators": 4,
+      "views": 78377
+    },
+    {
+      "month": 12,
+      "regime": "sublinear",
+      "method": "Intel",
+      "spend": 986000,
+      "creators": 9,
+      "views": 1119254
+    },
+    {
+      "month": 12,
+      "regime": "sublinear",
+      "method": "Recent five",
+      "spend": 997000,
+      "creators": 9,
+      "views": 1110295
+    },
+    {
+      "month": 12,
+      "regime": "sublinear",
+      "method": "Format median",
+      "spend": 997000,
+      "creators": 10,
+      "views": 1123433
+    },
+    {
+      "month": 12,
+      "regime": "sublinear",
+      "method": "Metadata only",
+      "spend": 990000,
+      "creators": 17,
+      "views": 255025
+    },
+    {
+      "month": 12,
+      "regime": "sublinear",
+      "method": "Followers",
+      "spend": 993000,
+      "creators": 5,
+      "views": 217961
+    },
+    {
+      "month": 12,
+      "regime": "cpm",
+      "method": "Intel",
+      "spend": 1000000,
+      "creators": 24,
+      "views": 9307858
+    },
+    {
+      "month": 12,
+      "regime": "cpm",
+      "method": "Recent five",
+      "spend": 999000,
+      "creators": 18,
+      "views": 9960667
+    },
+    {
+      "month": 12,
+      "regime": "cpm",
+      "method": "Format median",
+      "spend": 1000000,
+      "creators": 25,
+      "views": 8593789
+    },
+    {
+      "month": 12,
+      "regime": "cpm",
+      "method": "Metadata only",
+      "spend": 999000,
+      "creators": 47,
+      "views": 3566310
+    },
+    {
+      "month": 12,
+      "regime": "cpm",
+      "method": "Followers",
+      "spend": 997000,
+      "creators": 20,
+      "views": 6277809
+    }
+  ]
+}

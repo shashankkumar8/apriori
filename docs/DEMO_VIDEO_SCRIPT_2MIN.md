@@ -1,13 +1,11 @@
-# 2-minute video (one manager, unclear goal to confident decision)
+# Apriori | Two minutes with one manager
 
-| Time | Screen | Say |
-|---|---|---|
-| 0:00-0:15 | Landing, press "Reveal real views" | "Brands pay before they know. We forecast first. These are real videos the model never saw, misses included." |
-| 0:15-0:35 | Planner: type "we sell something for students, 10 lakh" | "No forms. It could not tell the product, so it asks one question." Pick the audience. |
-| 0:35-1:05 | Money bar, creator table | Who, how many posts, the range, the most to pay. |
-| 1:05-1:25 | Type "Why not CR-...?" then "Cut the budget to ₹6,00,000" | It answers and re-plans. |
-| 1:25-1:40 | Open "Negotiate, export and track", enter a high quote | Walk-away verdict and counter-offer. |
-| 1:40-1:55 | Evidence page | "It beats simple rules over later videos. Here is where it fails." |
-| 1:55-2:00 | Approve | "Decided, before a rupee moved." |
+**0-20 seconds** Open the homepage. Type "Sunscreen for college students, 10 lakh, viral nahi chahiye." Build the plan. Say "I need dependable reach for a college launch. I have ten lakh rupees and I want to avoid a viral gamble."
 
-If the planner still shows demo data, say "synthetic demo creators" aloud once.
+**20-50 seconds** Read the actual budget, fee and range from the screen. Open one creator. Explain how their format history affects the forecast, what trend is visible and what the auditor found. If there is a conflict, show the trial cap. Otherwise show the strongest real trade-off. State that fees are simulated.
+
+**50-80 seconds** Type "Cut budget to 6 lakh". Read the spend and forecast before and after. Point to a dropped creator or reduced post count and explain the trade-off. Approve this revision before navigating away.
+
+**80-105 seconds** Reveal historical results on the homepage. Show a hit and a miss if available. Say "These are later public uploads with cumulative views measured at collection. This replay cannot reconstruct exactly what the manager knew then."
+
+**105-120 seconds** Open Evidence Lab. Say "We gave every forecast the same monthly budget and post limits. Intel led with view-based prices. Recent averages won with linear follower prices. That is why we ask for real quotes before committing."

@@ -1,3 +1,4 @@
+import replay from "../../../reports/fair_replay.json";
 import React, { useState } from "react";
 import { Bars, ForecastChart, useLab } from "../components/LabCharts";
 
@@ -66,14 +67,14 @@ export const LabPage: React.FC<{ onNavigate: (p: string) => void }> = ({ onNavig
       <main className="lab">
         <div className="lab-header">
           <div>
-            <div className="section-label">Unified Real-Corpus Evidence Lab</div>
+            <div className="section-label">Evidence Lab / Retrospective replay</div>
             <h1>Tested on unseen 2026 YouTube uploads</h1>
             <p className="lab-lead">
               {lab.data.videos.toLocaleString("en-IN")} real public posts across{" "}
               {lab.data.creators.toLocaleString("en-IN")} anonymized creators ({lab.data.source}).
               Trained chronologically through {lab.data.train_until || "train split"}, graded strictly on{" "}
               {lab.data.test.toLocaleString("en-IN")} later unseen posts from {lab.data.test_from || "test split"}.{" "}
-              {lab.data.caveat}
+              Counts are cumulative at collection. Historical values may include later activity. Prices are simulated.
             </p>
           </div>
           <div className="lab-nav-actions">
@@ -85,6 +86,27 @@ export const LabPage: React.FC<{ onNavigate: (p: string) => void }> = ({ onNavig
             <button className="btn btn-primary" onClick={() => onNavigate("/plan")}>Open Planner</button>
           </div>
         </div>
+        <section className="card" style={{padding: 24, marginBlock: 20}}>
+          <h2>Which forecasts earned more views?</h2>
+          <p>One post per creator, INR 10 lakh per month, 30% cap per creator.
+            October to December 15. Each pick earns its creator's monthly mean views.
+            Prices and follower ranks use snapshot data. Higher totals win.</p>
+          <div style={{overflowX: "auto"}}>
+            <table style={{width:"100%", lineHeight:2, textAlign:"left"}}>
+              <thead><tr><th>Fee basis</th>{["Intel","Recent five","Format median","Followers"].map(name =>
+                <th key={name}>{name}</th>)}</tr></thead>
+              <tbody>{["linear","sublinear","cpm"].map(regime => <tr key={regime}>
+                <th>{regime.toUpperCase()}</th>
+                {["Intel","Recent five","Format median","Followers"].map(name =>
+                  <td key={name}>{replay.markets.filter(row => row.method === name && row.regime === regime)
+                    .reduce((sum,row) => sum + row.views,0).toLocaleString("en-IN")}</td>)}
+              </tr>)}</tbody>
+            </table>
+          </div>
+          <p>Intel leads on CPM. Recent five leads on linear pricing. The format median narrowly leads on sublinear pricing.</p>
+          <p>Planner Intel log-MAE {replay.errors.Intel} across {replay.n} posts. The experiments below use separate model variants.</p>
+        </section>
+
 
         <section className="lab-kpis">
           <div className="card">
@@ -177,7 +199,7 @@ export const LabPage: React.FC<{ onNavigate: (p: string) => void }> = ({ onNavig
               {lab.llm_baseline.lift_direction_accuracy != null
                 ? ` (${(lab.llm_baseline.lift_direction_accuracy * 100).toFixed(1)}% lift-dir)`
                 : ""}{" "}
-              vs. our model at <span className="mono">{lab.llm_baseline.our_log_mae_same_videos}</span>.
+              vs. planner Intel on the same uploads at <span className="mono">{replay.paired.Intel}</span>.
             </p>
           )}
           {lab.rolling_origin.length > 0 && (

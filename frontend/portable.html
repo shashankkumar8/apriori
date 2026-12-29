@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apriori | Campaign desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ed;color:#102e27;font:16px/1.5 system-ui}
+header{background:radial-gradient(circle at 90% 10%,#225d4e,#082f2b 70%);color:white;padding:24px 0 48px}
+main,section{width:min(1080px,91%);margin:auto}nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid #ffffff30;padding-bottom:18px}em{font:italic 32px Georgia}
+h1,h2{font:400 clamp(34px,5vw,65px)/1.05 Georgia;letter-spacing:-.04em;margin:32px 0 18px}
+h2{font-size:34px}small{display:block;font-size:14px;opacity:.88}button,input,textarea{font:inherit;border-radius:9px;padding:12px 16px;border:1px solid #aac2b4;max-width:100%}
+button{cursor:pointer;background:white;color:#12392e;font-weight:600}button:hover{background:#dbf4cd}
+textarea{display:block;width:100%;margin:9px 0 14px;background:#ffffff10;color:white;resize:vertical}
+.primary{background:#cbfa94;border-color:#cbfa94;color:#153520}article,details{background:white;border:1px solid #d9e2d7;border-radius:15px;padding:22px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.grid article{margin:0}strong{font-size:23px;font-weight:550;font-variant-numeric:tabular-nums}progress{accent-color:#177758;width:100%;height:12px}
+summary{cursor:pointer;font-weight:600}footer{padding:30px 0}#notice{color:#dcffac}input{width:140px}
+</style>
+<header><section><nav><em>Apriori</em><small>Campaign desk / YouTube | Offline edition</small><button id="resume">Resume last approval</button></nav>
+<h1>Who earns a place<br>in your budget?</h1>
+<label for="brief">Describe your launch and budget</label>
+<textarea rows="2" id="brief" maxlength="500">Sunscreen for college students, 10 lakh, viral nahi chahiye</textarea>
+<div class="line"><button class="primary" id="build">Build my plan</button><button id="cut">Cut to INR 6 lakh</button><button id="undo">Undo</button></div>
+<div id="notice" role="status"></div></section></header>
+<main><div id="plan"></div>
+<details><summary>How this recommendation works</summary>
+<p>Portable replay with frozen LightGBM predictions and rule-based brief parsing. Supported topics include beauty, college, tech, fitness and food. Each creator gets at most one post, capped at 30% of budget. The optimizer maximizes trend and audit weighted views using 65% median and 35% lower forecast, reversed for cautious briefs. Simulated quotes round up to ?1,000 for optimization. A warning reduces priority.</p>
+<p>On the same 200 later uploads Intel scored 1.3357 log-MAE against Gemini 1.3907. Lower is better. The target 80% range covered 83.72% overall, with considerable variation by segment. Counts are cumulative at collection. Under simulated follower pricing simpler rules sometimes won. These estimates describe views, not sales.</p></details>
+<footer>Frozen 2026 replay | Approval saves a local copy only. No funds move.</footer></main>
+<script>
+const forecasts = /*FORECASTS*/[];
+const byId = id => document.getElementById(id);
+const money = value => "\u20b9" + value.toLocaleString("en-IN");
+const views = value => value.toLocaleString("en-IN");
+const topics = {skincare_beauty:/sunscreen|spf|beauty|skin|makeup/i,college_lifestyle:/college|student|campus/i,
+ tech_gadgets:/tech|phone|earbud|laptop/i,fitness_nutrition:/protein|fitness|gym/i,food_beverages:/food|snack|drink|coffee/i};
+let state, previous;
+function optimize(input){
+ const limit = Math.floor(input.budget/1000);
+ const best = Array.from({length:limit+1},()=>({score:0,picks:[]}));
+ const groups = new Map();
+ const cautious = /safe|cautious|protect|viral nahi|no viral/i.test(input.text);
+ for(const row of forecasts){
+  if(!topics[row.niche]?.test(input.text) || input.excluded.includes(row.id)) continue;
+  const price = Number(input.quotes[row.id] ?? row.fee);
+  if(!Number.isSafeInteger(price)||price<=0)continue;
+  if(price > input.budget*.3) continue;
+  const score = row.weight*(cautious ? .65*row.low+.35*row.mid : .35*row.low+.65*row.mid);
+  if(!groups.has(row.id) || groups.get(row.id).score < score) groups.set(row.id,{...row,price,score});
+ }
+ for(const row of groups.values()){
+  const cost = Math.ceil(row.price/1000);
+  for(let b=limit;b>=cost;b--){
+   const base = best[b-cost];
+   if(base.score+row.score>best[b].score) best[b]={score:base.score+row.score,picks:[...base.picks,row]};
+  }
+ }
+ return best[limit].picks;
+}
+function apply(next){
+ previous=state;
+ state=next;
+ byId("brief").value=state.text;
+ render();
+}
+function build(){
+ const text=byId("brief").value.trim();
+ const matches=[...text.matchAll(/(?:\u20b9|inr|rs\.?)?\s*([\d,]+(?:\.\d+)?)\s*(lakh[s]?|lac[s]?|l|k|crore|rupees)?\b/gi)]
+ .filter(m=>m[2]||/\u20b9|inr|rs/i.test(m[0])||Number(m[1].replaceAll(",",""))>=1000);
+ const m=matches[0];
+ const unit=m?.[2]?.toLowerCase() || "";
+ const budget=m && Math.round(Number(m[1].replaceAll(",",""))*(unit.startsWith("l")?100000:unit==="k"?1000:unit==="crore"?10000000:1));
+ if(matches.length!==1 || !budget || budget>10000000 || /-\s*\d/.test(text) || !Object.values(topics).some(pattern=>pattern.test(text))){
+  byId("plan").replaceChildren();
+  state=undefined;
+  byId("notice").textContent="Enter one positive budget up to INR 1 crore with a topic such as skincare, college, tech, fitness or food.";
+  return;
+ }
+ apply({text,budget,quotes:{},excluded:[]});
+}
+function render(){
+ const picks=optimize(state);
+ const spent=picks.reduce((total,row)=>total+row.price,0);
+ const old=previous?optimize(previous):[];
+ const removed=old.filter(row=>!picks.some(item=>item.id===row.id));
+ byId("notice").textContent=removed.length?"Released from the last plan: "+removed.map(r=>r.id).join(", "):"";
+ byId("plan").innerHTML=`<h2>Plan for ${money(state.budget)}</h2>
+ <article><div class="line"><strong>${money(spent)} allocated</strong><span>${money(state.budget-spent)} available</span>
+ <span>${picks.length} creators</span></div><progress value="${spent}" max="${state.budget}"></progress>
+ <small>One post per creator | Simulated fees until edited | Target 80% view ranges</small></article>
+ <div class="grid">${picks.map(row=>`<article><div class="line"><b>${row.id} | ${row.format}</b>${money(row.price)}</div>
+ <p>${row.niche.replaceAll("_"," ")} | ${row.trend}</p>
+ <strong>${views(row.mid)} views</strong>
+ <small>Range ${views(row.low)} - ${views(row.high)}<br>Usual median ${views(row.usual)}</small>
+ <p>${row.audit}</p><label>Quote INR <input type="number" min="1" max="10000000" data-id="${row.id}" value="${row.price}"></label>
+ <p><button data-remove="${row.id}">Creator cancelled</button></p></article>`).join("")}</div>
+ ${picks.length?'<article class="line"><button id="approve" class="primary">Approve and save</button><button id="export">Download plan</button><span id="saved" role="status"></span></article>':'<p>No eligible creator fits the 30% cap. Raise the budget or change the brief.</p>'}`;
+ if(!picks.length)return;
+ byId("approve").onclick=()=>{
+  try{localStorage.setItem("apriori.approved",JSON.stringify(state));byId("saved").textContent="Saved on this device."}
+  catch{byId("saved").textContent="Storage unavailable. Download your plan."}
+ };
+ byId("export").onclick=()=>{
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify({brief:state.text,budget:state.budget,spent,picks},null,2)],{type:"application/json"}));
+  link.download="apriori-plan.json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+ };
+}
+byId("plan").onchange=event=>{
+ const input=event.target;
+ if(!input.dataset.id)return;
+ if(!input.value||!input.checkValidity()){input.reportValidity();render();return}
+ apply({...state,quotes:{...state.quotes,[input.dataset.id]:Number(input.value)}});
+};
+byId("plan").onclick=event=>{
+ const id=event.target.dataset.remove;
+ if(id)apply({...state,excluded:[...state.excluded,id]});
+};
+byId("build").onclick=build;
+byId("cut").onclick=()=>{
+ if(!state||state.budget<=600000){byId("notice").textContent="Build a plan above INR 6 lakh first.";return}
+ apply({...state,budget:600000});
+};
+byId("undo").onclick=()=>{if(previous)apply(previous)};
+byId("resume").onclick=()=>{
+ try{
+  const saved=JSON.parse(localStorage.getItem("apriori.approved"));
+  if(!saved||!Number.isInteger(saved.budget)||saved.budget<1||saved.budget>10000000)throw Error();
+  apply(saved);
+ }catch{byId("notice").textContent="No saved plan available on this device."}
+};
+build();
+</script></html>

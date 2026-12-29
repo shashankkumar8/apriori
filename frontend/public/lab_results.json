@@ -416,7 +416,7 @@
     "log_mae": 1.3907,
     "wape": 1.4191,
     "lift_direction_accuracy": 0.565,
-    "our_log_mae_same_videos": 1.3046
+    "our_log_mae_same_videos": 1.3357
   },
   "pilot": {
     "creators": 159,

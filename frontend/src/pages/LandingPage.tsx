@@ -6,16 +6,11 @@ const EXAMPLES = [
   ["Earbuds", "New earbuds for coding students, ₹6 lakh. No skit creators."],
   ["Protein bar", "Protein bar launch for gym beginners, 3 lakh, avoid shorts."],
 ];
-const CEILING = 140000;
-const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
-
 export const LandingPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onNavigate }) => {
   const [brief, setBrief] = useState("");
-  const [fee, setFee] = useState(120000);
   const [odd, setOdd] = useState(false);
   const [reveal, setReveal] = useState(false);
   const { lab } = useLab();
-  const over = fee > CEILING;
   const heroExample = lab?.examples?.[0]?.posts?.slice(0, 8) || [];
   const heroHits = heroExample.filter((p) => p.actual >= p.low && p.actual <= p.high).length;
   const calEntries = lab ? Object.entries(lab.calibration) : [];
@@ -48,8 +43,9 @@ export const LandingPage: React.FC<{ onNavigate: (path: string) => void }> = ({ 
 
         <div className="lp-hero">
           <div>
-            <h1>Don’t pay a creator on a hunch.</h1>
-            <p>Say what you are launching. See who to back, what to expect and the most you should pay, before any money moves.</p>
+            <div className="campaign-label">CREATOR CAMPAIGNS / YOUTUBE</div>
+            <h1>Who earns a place in your budget?</h1>
+            <p>Describe the launch. Get a shortlist, a price ceiling and a range of likely views for each creator.</p>
             <form onSubmit={start}>
               <label htmlFor="lp-brief">Your campaign, in a sentence or two</label>
               <textarea id="lp-brief" rows={3} value={brief} placeholder={EXAMPLES[0][1]} maxLength={2000}
@@ -63,78 +59,24 @@ export const LandingPage: React.FC<{ onNavigate: (path: string) => void }> = ({ 
             </form>
           </div>
 
-          <figure className="lp-ticket">
-            <figcaption>An agency has quoted you. Drag the fee. Figures are illustrative.</figcaption>
-            <output>{inr(fee)}<small> per post</small></output>
-            <input type="range" min={60000} max={220000} step={5000} value={fee}
-              aria-label="Quoted fee per post" onChange={(e) => setFee(Number(e.target.value))} />
-            <div key={String(over)} className={over ? "lp-stamp no" : "lp-stamp yes"} role="status">
-              {over ? "Walk away" : "Take it"}
-            </div>
-            <p>{over ? `${inr(fee - CEILING)} above your ceiling of ${inr(CEILING)}.` : `${inr(CEILING - fee)} of room under your ceiling.`}</p>
-            <dl>
-              <div><dt>Likely views per post</dt><dd>41k to 96k</dd></div>
-              <div><dt>Middle estimate</dt><dd>62k</dd></div>
-            </dl>
+          <figure className="forecast-preview">
+            <figcaption>Forecast vs. outcome</figcaption>
+            {lab && heroExample.length ? <>
+              <p>{lab.examples[0].creator} / {heroExample.length} later uploads / target 80% range</p>
+              <ForecastChart posts={heroExample} reveal={reveal} />
+              <button className="lp-go" onClick={() => setReveal(!reveal)} aria-pressed={reveal}>
+                {reveal ? "Hide outcomes" : "Reveal real views"}
+              </button>
+              <p aria-live="polite">{reveal ? `${heroHits} of ${heroExample.length} fell inside the range.` : "How often did the forecast hold up?"}</p>
+              <button className="lp-toggle" onClick={() => onNavigate("/lab")}>Explore the evidence</button>
+            </> : <p>Forecast examples unavailable. You can still open the planner.</p>}
           </figure>
         </div>
       </section>
-
       <main>
-        {lab && heroExample.length > 0 && (
-          <section className="lp-proof-band">
-            <div className="lp-proof-copy">
-              <div className="section-label">Live 2026 Evidence · {lab.data.videos.toLocaleString("en-IN")} Real Posts</div>
-              <h2>Forecast first. Then reveal real unseen views.</h2>
-              <p>
-                Graded on {lab.data.test.toLocaleString("en-IN")} later uploads from{" "}
-                {lab.data.creators.toLocaleString("en-IN")} anonymized Indian creators ({lab.data.source}).
-                Click below to drop the actual unseen views onto {lab.examples[0].creator}’s forecast intervals.
-              </p>
-              <div className="lp-numbers">
-                <div>
-                  <strong>{lab.data.test.toLocaleString("en-IN")}</strong>
-                  <span>unseen test uploads</span>
-                </div>
-                <div>
-                  <strong>
-                    {lab.gain_vs_best_simple.pct >= 0 ? "+" : ""}
-                    {lab.gain_vs_best_simple.pct.toFixed(1)}%
-                  </strong>
-                  <span>vs {lab.gain_vs_best_simple.baseline}</span>
-                </div>
-                {cqrEntry && (
-                  <div>
-                    <strong>{(cqrEntry.coverage * 100).toFixed(1)}%</strong>
-                    <span>empirical 80% coverage</span>
-                  </div>
-                )}
-              </div>
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 18 }}>
-                <button type="button" className="lp-go" onClick={() => setReveal(!reveal)}>
-                  {reveal ? "Hide real views" : "Reveal real views"}
-                </button>
-                <button type="button" className="lp-toggle" onClick={() => onNavigate("/lab")}>
-                  See full Evidence Lab (incl. failures)
-                </button>
-              </div>
-              {reveal && (
-                <p className="mono" style={{ fontSize: 12, marginTop: 10, color: "var(--green)" }}>
-                  {heroHits} of {heroExample.length} unseen uploads landed inside the calibrated 80% range.
-                </p>
-              )}
-            </div>
-            <figure className="lp-proof-card">
-              <figcaption className="mono">
-                {lab.examples[0].creator} · {heroExample.length} chronological unseen test uploads
-              </figcaption>
-              <ForecastChart posts={heroExample} reveal={reveal} />
-            </figure>
-          </section>
-        )}
-
         <section className="lp-split">
-          <h2>Watch the plan change its mind</h2>
+          <p>Historical replay using cumulative views at collection. Lab coverage {cqrEntry ? (100 * cqrEntry.coverage).toFixed(1) + "%" : "unavailable"} for the example model. Fees are simulated.</p>
+          <h2>How a warning changes the plan</h2>
           <p>Creator B’s topic is rising. Now suppose B’s engagement looks unusual.</p>
           <button className="lp-toggle" aria-pressed={odd} onClick={() => setOdd(!odd)}>
             {odd ? "B’s numbers look unusual" : "B’s numbers look normal"}
@@ -156,20 +98,8 @@ export const LandingPage: React.FC<{ onNavigate: (path: string) => void }> = ({ 
           <ol>
             <li><h3>Is the topic still rising?</h3><p>A forecast over recent weekly views, so you do not buy into a trend that is ending.</p></li>
             <li><h3>How will their next post do?</h3><p>A model trained on past posts gives a low, middle and high figure, wider when history is thin.</p></li>
-            <li><h3>Do the numbers look right?</h3><p>Unusual engagement or heavy sponsorship is flagged for you to check. It is never called fake.</p></li>
+            <li><h3>Do the numbers look right?</h3><p>Unusual engagement or heavy sponsorship is flagged for you to check. Review the evidence before committing.</p></li>
           </ol>
-        </section>
-
-        <section className="lp-return">
-          <div>
-            <h2>Come back after the campaign</h2>
-            <p>Enter the real views. See whether they landed inside the forecast, and build a record you can show your finance team.</p>
-          </div>
-          <div className="lp-score">
-            <p>Example record</p>
-            <strong>4 of 5</strong>
-            <span>results inside the forecast range</span>
-          </div>
         </section>
 
         <section className="lp-limits">

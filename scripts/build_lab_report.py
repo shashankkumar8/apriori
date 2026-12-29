@@ -81,7 +81,7 @@ def main() -> None:
             f"given identical pre-publish facts scored Log-MAE <b>{llm['log_mae']}</b> "
             f"(WAPE {llm.get('wape', 'N/A')}, lift-dir {float(llm.get('lift_direction_accuracy', 0))*100:.1f}%) "
             f"on n={llm['n']} stratified unseen test posts; our model scored Log-MAE "
-            f"<b>{llm['our_log_mae_same_videos']}</b> on the same corpus."
+            f"<b>{llm['our_log_mae_same_videos']}</b> on the matched sample."
         )
     else:
         llm_text = "<b>The language-model baseline has not been run yet.</b>"

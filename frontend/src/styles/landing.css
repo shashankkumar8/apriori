@@ -446,3 +446,22 @@
   font-weight: 600;
   color: var(--ink-secondary, #555550);
 }
+
+.lp-stage { background: radial-gradient(ellipse at right top, #205449, #092c29 62%); }
+.lp-nav { padding: 24px 0; border-color: #ffffff35; }
+.lp-nav button, .lp-stage .lp-chip { border-color: #ffffff55; }
+.lp-mark { font-size: 32px; font-style: italic; }
+.campaign-label { font: 600 12px system-ui; letter-spacing: .16em; color: #b7ecac; margin-bottom: 18px; }
+.lp-hero h1 { font-size: clamp(42px, 5.4vw, 74px); letter-spacing: -.045em; }
+.lp-stage .lp-go { background: #cefa99; color: #112e24; border: 1px solid #7caa58; border-radius: 8px; }
+.lp-stage .lp-go:hover { background: #b2ee68; color: #10271a; }
+.forecast-preview { margin: 0; padding: clamp(16px, 3vw, 32px); background: #fffdf5; color: #102e26; border-radius: 20px; box-shadow: 0 20px 60px #001b1655; min-width: 0; }
+.forecast-preview figcaption { font: 32px var(--font-serif); }
+.lp .forecast-preview p { color: #44544a; font-size: 14px; }
+.forecast-preview svg { width: 100%; height: auto; }
+.lp button:focus-visible { outline: 3px solid #da922b; outline-offset: 3px; }
+@media (max-width: 820px) {
+  .lp-hero { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .lp-nav nav, .lp-actions { flex-wrap: wrap; }
+  .lp-nav button { padding: 9px; }
+}

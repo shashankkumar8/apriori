@@ -2,7 +2,7 @@
 
 > Built for **EnCode 2027 (UDGAM'27, IIT Guwahati × Live2.ai — "Spend It Right")**
 
-**Apriori** turns a messy influencer campaign brief into a calibrated, auditable, budget-optimal **capital allocation slate** before a single rupee is spent. It pairs a zero-leakage causal ML pipeline trained on real public YouTube data with an exact linearized MILP optimizer, Indian GST / Income-tax Act 2025 Sec. 393(1) CFO cashflow scheduling, a zero-trust post-generation numeric firewall, a lock-ordered approval saga, and an editorial React workspace.
+**Apriori** turns a messy influencer campaign brief into a calibrated, auditable, budget-optimal **capital allocation slate** before a single rupee is spent. It pairs a chronologically split ML pipeline trained on real public YouTube data with an exact linearized MILP optimizer, Indian GST / Income-tax Act 2025 Sec. 393(1) CFO cashflow scheduling, a zero-trust post-generation numeric firewall, a lock-ordered approval saga, and an editorial React workspace.
 
 ---
 
@@ -23,7 +23,7 @@
 
 - **Backend API, Optimizer & Governance (`backend/`):**
   - FastAPI (`api_1`, `api_2`) behind Nginx (`:8080`) with SSE live execution trace (`/api/trace/{request_id}`).
-  - Exact linearized `scipy.optimize.milp` (HiGHS) allocator (`backend/app/arbiter.py`), 6-step binary-search Walk-Away Price, Efficiency Knee sweep, and shadow-MILP counterfactuals (`"Why not CR-019?"`).
+  - Exact linearized `scipy.optimize.milp` (HiGHS) allocator (`backend/app/arbiter.py`), approximate binary-search Walk-Away Price, Efficiency Knee sweep, and shadow-MILP counterfactuals (`"Why not CR-019?"`).
   - Indian FY 2026–27 CFO cashflow schedule (`backend/app/tax_india.py`): `+18%` GST, Sec. 393(1) TDS on base fee only, contingency reserve, and CA disclaimer.
   - Zero-trust LLM narration gateway (`backend/app/llm_gateway.py`): randomized XML untrusted-text wrapping, post-generation numeric firewall verifying every emitted digit against the frozen `PlanArtifact`, and 3-state Redis circuit breaker falling back cleanly to `DEGRADED_MODE`.
   - ACID Lock-Ordered Approval Saga (`backend/app/saga.py`), HMAC-SHA256 signed receipts, transactional outbox + Redis Streams worker (`backend/app/worker.py`) with `XAUTOCLAIM` & DLQ compensation, and formula-injection-safe CSV export.
@@ -34,20 +34,12 @@
 
 ---
 
-## Verified Real-Corpus Benchmark (`ml/artifacts/eval_report.json`)
+## Retrospective evaluation
 
-Corpus: **`youtube_api_v3`** (`yt_v1_20261227`) · **`178` anonymized creators** · **`26,557` real public posts** · `11,760` strictly unseen future test posts (`2026-10-01 .. 2026-12-15`, 14-day embargo).
-
-| Check | Metric | Verified Result |
-|-------|--------|-----------------|
-| **#1 Zero Leakage** | `lag_only` vs `+static_subscribers` Log-MAE | `1.3046` vs `1.2787` (`apriori_ml_ro` physically quarantined from `audit_leaky`) |
-| **#2 Multi-Baseline** | Log-MAE / WAPE / Lift-Dir Accuracy | **Influencer Intel:** `1.3046` · **Recent-5 Mean:** `1.4861` · **Recent-5 Median:** `1.3612` · **All-History Median:** `1.3284` (`+1.79%`) · **Gemini `gemini-2.5-flash` (200/200):** `1.3907` / `1.4191` / `0.565` |
-| **#3 Calibration** | 80% Coverage / Crossing / MWI / PFVA | `0.837` / **`0.0`** / `8.5228` / `-0.1981` (`worst_slice`: `tech_gadgets|long`) |
-| **#4 ₹10L Policy Backtest** *(simulated rates, Greedy Top-Sub)* | Multi-Post MILP Lift (95% Bootstrap CI) / 1-Post Regret vs Oracle | `linear_followers`: **`+1918.58%`** (`[+406.3%, +13834.2%]`, Regret `13.1%` vs `95.0%`) · `sublinear_f075`: **`+255.17%`** (`[-1.8%, +2005.4%]`, Regret `11.1%` vs `77.3%`) · `views_cpm`: **`+35.24%`** (`[-49.3%, +210.9%]`, Regret `40.4%` vs `54.9%`) |
-
-> Note: Check #3 honestly reports real vertical distribution shift (`tech_gadgets|long` over-covering at `0.9609` and negative PFVA `-0.135`), and Check #4 reports creator-clustered bootstrap 95% CIs transparently (note that `sublinear_f075` and `views_cpm` cross `0%` given finite creator sample size). Multi-post `DIMINISHING_RETURNS` and audit `gamma` penalties are documented as configurable prior assumptions in `model_card.json`. Full verbatim Days 1–4 audit log: [docs/DAY1_4_AUDIT_REPORT.md](docs/DAY1_4_AUDIT_REPORT.md).
-
----
+Read [the jury guide](START_HERE.md) first. All outcome counts are cumulative snapshots.
+The 14-day publication embargo limits post eligibility. Historical engagement may include later activity.
+The [paired comparison](reports/fair_replay.json) isolates forecast choice under one allocation rule.
+The lab ablations and multi-post policy experiment use different estimators and constraints.
 
 ## Quickstart
 
@@ -78,10 +70,6 @@ npm run dev
 .\.venv\Scripts\pytest.exe -vv tests/
 .\.venv\Scripts\python.exe -m tests.stress_harness
 ```
-Latest verified status: `ruff check` exit `0`, **`53 passed`** (`0` skipped, `0` failed), adversarial stress harness **`4/4 PASS`**, `kubeconform` **`Valid: 5`**, load test **`30/30` OK (`cache_hits=26`, `p50=1.057s`, `p95=16.146s`)**, frontend `npm run typecheck && npm run build` exit `0`.
-
----
-
 ## Repository Structure
 
 ```text

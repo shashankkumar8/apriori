@@ -221,7 +221,10 @@ def _load_completed_llm_baseline(y_test: np.ndarray, our_pred_log: np.ndarray) -
     llm = ev.get("check_2_dual_baselines", {}).get("baseline_zero_shot_llm", {})
     if llm.get("status") != "COMPLETED":
         return {"status": str(llm.get("status", "NOT_RUN")), "n": int(llm.get("n_completed", 0) or 0)}
-    ml_metrics = ev.get("check_2_dual_baselines", {}).get("influencer_intel", {})
+    replay_file = ARTIFACTS.parents[1] / "reports" / "fair_replay.json"
+    replay = json.loads(replay_file.read_text()) if replay_file.exists() else {}
+    matched = replay.get("dataset") == ev.get("corpus", {}).get("dataset_sha256")
+    paired = replay.get("paired", {}) if matched else {}
     return {
         "status": "COMPLETED",
         "model": str(llm.get("model_id", "gemini-2.5-flash")),
@@ -234,7 +237,7 @@ def _load_completed_llm_baseline(y_test: np.ndarray, our_pred_log: np.ndarray) -
             if llm.get("lift_direction_accuracy") is not None
             else None
         ),
-        "our_log_mae_same_videos": round(float(ml_metrics.get("log_mae", _mae(y_test, our_pred_log))), 4),
+        "our_log_mae_same_videos": paired.get("Intel"),
     }
 
 
