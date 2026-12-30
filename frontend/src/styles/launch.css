@@ -51,3 +51,11 @@
 .launch main .dial{gap:18px}
 #deal-desk,.campaign-summary{scroll-margin-top:96px}
 @media(max-width:600px){.launch main{gap:15px;padding-top:18px}.launch article p{font-size:16px}.launch .dial svg{width:54px}.launch .dial strong{font-size:21px}.launch textarea{height:80px}.launch form label{margin-top:10px}.launch .samples.samples{gap:4px}.launch button.build{margin-top:14px}.launch .samples button{font-size:12px}}
+
+.lab .card table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lab .card :is(th,td){padding:9px 12px;border-bottom:1px solid #dde5df;white-space:nowrap}
+.lab .card th{color:#165346;background:#eef4ed}
+.lab .card tr:hover td{background:#e7f6d3}
+#deal-desk .desk-row{border-bottom:1px solid #dde5df;padding:8px 0}
+#deal-desk input[type=number],#deal-desk textarea{padding:9px;border-radius:8px;border:1px solid #9ab3aa;max-width:100%}
+#deal-desk label:has(input[type=checkbox]){display:block;background:#eef6e6;color:#153d32;border-radius:9px;padding:13px;margin:12px 0}
