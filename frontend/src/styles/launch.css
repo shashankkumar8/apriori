@@ -1,0 +1,53 @@
+.launch{--mint:#c1fa89;--ink:#102f29;color:#fcfbef;background:radial-gradient(ellipse at 72% 39%,#23574d,transparent 58%),#092822;font:16px/1.5 "Segoe UI",sans-serif;min-height:100vh;padding:0 max(5%,calc((100% - 1210px)/2));overflow-wrap:anywhere}
+.launch *{box-sizing:border-box}
+.launch :is(h1,h2,p,button,input,textarea){color:inherit;margin:0;letter-spacing:normal}
+.launch :is(button,a){cursor:pointer;border:0;background:none;font:600 14px/1.2 'Segoe UI',sans-serif;color:inherit;min-height:38px;padding:8px 12px;text-decoration:none;border-radius:10px}
+.launch button{font:600 14px/1.2 "Segoe UI",sans-serif}
+.launch :is(button,a):hover{background:#ffffff22;text-decoration:underline}
+.launch :focus-visible{outline:3px solid #ed975b;outline-offset:3px}
+.launch :is(header,nav,footer,.ticket,.dial,.money,.build,.samples,.rows>div){display:flex;align-items:center;justify-content:space-between;gap:12px}
+.launch header{height:84px;border-bottom:1px solid #ffffff35}
+.launch header b{font:bold 31px Georgia;letter-spacing:-1.5px}
+.launch header i,.launch h1 i,.launch small{color:var(--mint)}
+.launch nav a,.launch footer button{border:1px solid #ffffff60;font-size:14px}
+.launch main{display:grid;grid-template-columns:1.07fr 1fr;gap:7%;align-items:center;padding:clamp(38px,5vw,76px) 0}
+.launch small{font:600 12px/1.4 Consolas,monospace;letter-spacing:1.4px}
+.launch em{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:8px}
+.launch h1{font:normal clamp(65px,7.5vw,112px)/.96 Georgia;letter-spacing:-.065em;margin:24px 0}
+.launch article p{font-size:clamp(17px,1.48vw,22px);color:#cce0d8;max-width:450px}
+.launch .dial{margin-top:32px;justify-content:start;gap:20px}
+.launch svg{width:112px;flex:none}
+.launch strong{display:block;font:normal 34px/1.25 Georgia;color:white}
+.launch .dial span,.launch footer,.launch aside{color:#bed5cd;font-size:14px}
+.launch section{background:#fbfaf0;border-radius:24px;color:var(--ink);min-width:0;box-shadow:0 25px 55px #001a1845;overflow:hidden}
+.launch .ticket{border-bottom:1px dashed #91a498;padding:15px 7%;background:#ecf3dd;font:600 14px Consolas}
+.launch section small{color:#316354}
+.launch form,.launch .slate{padding:5% 7%}
+.launch fieldset{padding:0;border:0;min-width:0;margin:0}
+.launch h2{font:normal 34px/1.2 Georgia;letter-spacing:-1.1px}
+.launch label{display:block;font:bold 14px "Segoe UI";margin:16px 0 7px}
+.launch textarea,.launch .money{display:flex;width:100%;padding:12px 15px;border-radius:12px;background:white;border:1px solid #acbcb2;font:16px/1.4 "Segoe UI";resize:vertical}
+.launch .money,.launch input{font:600 22px/1.2 "Segoe UI"}
+.launch input{min-width:0;width:100%;border:none;background:white;padding:0}
+.launch .samples{justify-content:start;gap:6px;flex-wrap:wrap;margin-top:9px}
+.launch .samples button,.launch .slate>button:last-child{font-size:13px;border:1px solid #cad3c5;border-radius:20px;min-height:34px}
+.launch .samples button:is([aria-pressed=true],:hover){background:#d7f4be;border-color:#75a05b}
+.launch button.build{width:100%;margin:20px 0 10px;background:#10493b;color:white;font-size:17px;padding:14px 19px}
+.launch .build span{font-size:24px;color:var(--mint)}
+.launch button.build:hover{background:#176250}
+.launch section p{color:#4a615a;font-size:14px}
+.launch p[role=alert]{color:#992e17}
+.launch .rows{margin:18px 0}
+.launch .rows>div{padding:13px 0;border-bottom:1px solid #d3ddd5;font-size:14px}
+.launch progress{width:40%;accent-color:#147355}
+.launch footer{padding:32px 0;border-block:1px solid #ffffff35;flex-wrap:wrap}
+.launch footer h2{color:white;font-size:26px}
+.launch aside{padding:20px 0 32px}
+.launch aside a{text-decoration:underline}
+@media(max-width:820px){.launch main{grid-template-columns:1fr;gap:26px;padding:28px 0}.launch h1{font-size:clamp(56px,11vw,80px);margin:12px 0}.launch header{height:64px}.launch nav{gap:0}.launch nav a{display:none}.launch nav button{font-size:12px;padding:6px}.launch header b{font-size:24px}.launch .dial{margin-top:16px;gap:10px}.launch svg{width:70px}.launch strong{font-size:24px}.launch .dial span{display:none}.launch .samples button{padding:6px 8px;font-size:12px}.launch h2{font-size:28px}.launch .rows progress{width:25%}}
+
+.launch main .dial,.launch .samples.samples{justify-content:flex-start}
+.launch .samples.samples{gap:7px}
+.launch main .dial{gap:18px}
+#deal-desk,.campaign-summary{scroll-margin-top:96px}
+@media(max-width:600px){.launch main{gap:15px;padding-top:18px}.launch article p{font-size:16px}.launch .dial svg{width:54px}.launch .dial strong{font-size:21px}.launch textarea{height:80px}.launch form label{margin-top:10px}.launch .samples.samples{gap:4px}.launch button.build{margin-top:14px}.launch .samples button{font-size:12px}}

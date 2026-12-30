@@ -1,113 +1,76 @@
-import React, { useState } from "react";
-import { ForecastChart, useLab } from "../components/LabCharts";
+import React,{useState} from "react";
+import {createPlan,DEFAULT_CONSTRAINTS,formatInr,formatViews} from "../lib/api";
+import {handoff} from "../lib/handoff";
 
-const EXAMPLES = [
-  ["Sunscreen", "We are launching a sunscreen for college students and we have ₹10 lakh."],
-  ["Earbuds", "New earbuds for coding students, ₹6 lakh. No skit creators."],
-  ["Protein bar", "Protein bar launch for gym beginners, 3 lakh, avoid shorts."],
+const briefs=[
+ ["Sunscreen","Launch a sunscreen for college students. Prioritize predictable reach."],
+ ["Earbuds","Introduce wireless earbuds to coding students."],
+ ["Protein bar","Launch a protein bar for first-time gym members."],
 ];
-export const LandingPage: React.FC<{ onNavigate: (path: string) => void }> = ({ onNavigate }) => {
-  const [brief, setBrief] = useState("");
-  const [odd, setOdd] = useState(false);
-  const [reveal, setReveal] = useState(false);
-  const { lab } = useLab();
-  const heroExample = lab?.examples?.[0]?.posts?.slice(0, 8) || [];
-  const heroHits = heroExample.filter((p) => p.actual >= p.low && p.actual <= p.high).length;
-  const calEntries = lab ? Object.entries(lab.calibration) : [];
-  const cqrEntry =
-    lab?.calibration["Format-stratified Split CQR"] ||
-    lab?.calibration["Raw quantile model"] ||
-    (calEntries[0] ? calEntries[0][1] : null);
-
-  const start = (e?: React.FormEvent) => {
-    e?.preventDefault();
-    sessionStorage.setItem("apriori.brief", brief.trim().length >= 3 ? brief.trim() : EXAMPLES[0][1]);
-    onNavigate("/plan");
-  };
-
-  const split = odd
-    ? [["Creator A", 42, "3 posts"], ["Creator B", 12, "1 trial post"], ["Creator C", 28, "2 posts"], ["Creator D", 18, "1 post"]]
-    : [["Creator A", 42, "3 posts"], ["Creator B", 36, "3 posts"], ["Creator C", 18, "1 post"], ["Unspent", 4, "kept back"]];
-
-  return (
-    <div className="lp">
-      <section className="lp-stage">
-        <header className="lp-nav">
-          <span className="lp-mark">Apriori</span>
-          <nav>
-            <button onClick={() => onNavigate("/lab")}>Evidence Lab</button>
-            <button onClick={() => onNavigate("/trust")}>Trust Center</button>
-            <button onClick={() => start()}>Open Planner</button>
-          </nav>
-        </header>
-
-        <div className="lp-hero">
-          <div>
-            <div className="campaign-label">CREATOR CAMPAIGNS / YOUTUBE</div>
-            <h1>Which creators should you hire?</h1>
-            <p>Enter your product, audience and budget. See who to hire, how many posts to buy and what each post could deliver.</p>
-            <form onSubmit={start}>
-              <label htmlFor="lp-brief">Campaign brief ? Use a fictional example. Gemini may process this text.</label>
-              <textarea id="lp-brief" rows={3} value={brief} placeholder={EXAMPLES[0][1]} maxLength={2000}
-                onChange={(e) => setBrief(e.target.value)} />
-              <div className="lp-actions">
-                <button type="submit" className="lp-go">Build my plan</button>
-                {EXAMPLES.map(([name, text]) => (
-                  <button type="button" key={name} className="lp-chip" onClick={() => setBrief(text)}>{name}</button>
-                ))}
-              </div>
-            </form>
-          </div>
-
-          <figure className="forecast-preview">
-            <figcaption>Forecast vs. outcome</figcaption>
-            {lab && heroExample.length ? <>
-              <p>{lab.examples[0].creator} / {heroExample.length} later uploads / target 80% range</p>
-              <ForecastChart posts={heroExample} reveal={reveal} />
-              <button className="lp-go" onClick={() => setReveal(!reveal)} aria-pressed={reveal}>
-                {reveal ? "Hide outcomes" : "Reveal real views"}
-              </button>
-              <p aria-live="polite">{reveal ? `${heroHits} of ${heroExample.length} fell inside the range.` : "How often did the forecast hold up?"}</p>
-              <button className="lp-toggle" onClick={() => onNavigate("/lab")}>Explore the evidence</button>
-            </> : <p>Forecast examples unavailable. You can still open the planner.</p>}
-          </figure>
-        </div>
-      </section>
-      <main>
-        <section className="lp-split">
-          <p>Historical replay using cumulative views at collection. Lab coverage {cqrEntry ? (100 * cqrEntry.coverage).toFixed(1) + "%" : "unavailable"} for the example model. Fees are simulated.</p>
-          <h2>How a warning changes the plan</h2>
-          <p>Creator B’s topic is rising. Now suppose B’s engagement looks unusual.</p>
-          <button className="lp-toggle" aria-pressed={odd} onClick={() => setOdd(!odd)}>
-            {odd ? "B’s numbers look unusual" : "B’s numbers look normal"}
-          </button>
-          <div className="lp-bar">
-            {split.map(([name, pct, note], i) => (
-              <div key={name} className={`seg s${i}`} style={{ flexGrow: Number(pct) }}>
-                <strong>{name}</strong><span>{note}</span>
-              </div>
-            ))}
-          </div>
-          <p>{odd
-            ? "B drops to a single trial post, D takes the freed money, and you are told what to check."
-            : "Nothing conflicts, so B gets a full package."}</p>
-        </section>
-
-        <section className="lp-steps">
-          <h2>Three checks that are allowed to disagree</h2>
-          <ol>
-            <li><h3>Is the topic still rising?</h3><p>A forecast over recent weekly views, so you do not buy into a trend that is ending.</p></li>
-            <li><h3>How will their next post do?</h3><p>A model trained on past posts gives a low, middle and high figure, wider when history is thin.</p></li>
-            <li><h3>Do the numbers look right?</h3><p>Unusual engagement or heavy sponsorship is flagged for you to check. Review the evidence before committing.</p></li>
-          </ol>
-        </section>
-
-        <section className="lp-limits">
-          <h2>What we will not pretend to know</h2>
-          <p>Creator fees are simulated until you enter real quotes. A sudden viral spike cannot be predicted.</p>
-          <button className="lp-go" onClick={() => start()}>Build my plan</button>
-        </section>
-      </main>
+export const LandingPage: React.FC<{onNavigate:(path:string)=>void}> = ({onNavigate})=>{
+ const [brief,write]=useState(briefs[0][1]);
+ const [budget,setBudget]=useState("1000000");
+ const [result,show]=useState<Awaited<ReturnType<typeof createPlan>>>();
+ const [busy,wait]=useState(false);
+ const [error,warn]=useState("");
+ const p=result?.plan;
+ const submit=async(e:React.FormEvent)=>{
+   e.preventDefault(); if(busy)return;
+   if(brief.trim().length<3){warn("Describe your product and audience first.");return}
+   warn("");wait(true);
+   try{
+     const res=await createPlan({...DEFAULT_CONSTRAINTS,vertical:null,verticals:[],brief_text:brief.trim(),budget_inr:Number(budget)});
+     if(res.plan.constraints.budget_inr!==Number(budget))warn("The brief and budget disagree. Remove the amount from the brief and set it below.");
+     else if(!res.plan.allocations.length)warn(res.plan.infeasible_reason||"No eligible creators. Try a higher budget or another brief.");
+     else {show(res);requestAnimationFrame(()=>document.getElementById("brief")?.scrollIntoView({block:"nearest"}))}
+   }catch{warn("The planner could not respond. Retry or open the portable planner below.")}
+   finally{wait(false)}
+ };
+ const open=()=>{if(result){handoff.pending=result;onNavigate("/plan")}};
+ return <div className="launch">
+  <header><b><i aria-hidden="true">◩</i> Apriori</b><nav>
+    <button onClick={()=>onNavigate("/lab")}>Evidence Lab ↗</button>
+    <button onClick={()=>onNavigate("/trust")}>Trust Center</button>
+    <a href="#brief">Plan a campaign ↓</a></nav></header>
+  <main>
+   <article>
+    <small><em/> YOUTUBE CAMPAIGN PLANNER</small>
+    <h1>Who gets<br/>your <i>budget?</i></h1>
+    <p>Turn a campaign brief into a shortlist of creators, a post count and a price for each deal.</p>
+    <div className="dial">
+      <svg viewBox="0 0 118 118" aria-label="Maximum share per creator, 30 percent" role="img">
+       {Array.from({length:60},(_,i)=><path key={i} transform={'rotate('+i*6+' 59 59)'} d="M59 3V16" strokeWidth="2.8" stroke={i<18?"#c0fa84":"#45665d"}/>)}
+       <text x="59" y="66" textAnchor="middle" fill="white" fontSize="23">30%</text>
+      </svg>
+      <div><small>PER CREATOR LIMIT</small><strong>{formatInr(Math.floor(Number(budget)*0.3))}</strong><span>Spread spend across the shortlist.</span></div>
     </div>
-  );
+   </article>
+   <section id="brief" aria-live="polite">
+    <div className="ticket"><small>{p?"02 / SHORTLIST":"01 / CAMPAIGN BRIEF"}</small><span>INR · ₹</span></div>
+    {p?<div className="slate">
+      <h2>{formatInr(p.allocated_inr)} allocated</h2>
+      <p>{p.allocations.length} creators · {p.allocations.reduce((s,a)=>s+a.posts,0)} posts · {formatViews(p.total_views_q50)} median views</p>
+      <div className="rows">{p.allocations.map(a=><div key={a.creator_alias_id}><b>{a.creator_alias_id}</b><progress value={a.total_fee_inr} max={p.constraints.budget_inr*.3}/><span>{formatInr(a.total_fee_inr)}</span></div>)}</div>
+      <p>Simulated fees. Estimates use historical views measured at varying ages.</p>
+      <button className="build" onClick={open}>Open plan &amp; edit quotes <span>→</span></button>
+      <button onClick={()=>show(undefined)}>← Edit brief</button>
+    </div>:<form onSubmit={submit}>
+     <h2>Plan your spend</h2>
+     <fieldset disabled={busy}>
+      <label htmlFor="lp-brief">Product and audience</label>
+      <textarea rows={3} id="lp-brief" maxLength={2000} required value={brief} onChange={e=>write(e.target.value)}/>
+      <div className="samples">{briefs.map(([label,value])=><button key={label} type="button" aria-pressed={brief===value} onClick={()=>write(value)}>{label}</button>)}</div>
+      <label htmlFor="money">Campaign budget in rupees</label>
+      <div className="money">₹ <input required type="number" min="1000" max="500000000" id="money" value={budget} onChange={e=>setBudget(e.target.value)}/></div>
+      <div className="samples">{[3,6,10].map(n=><button type="button" key={n} aria-pressed={Number(budget)===n*100000} onClick={()=>setBudget(String(n*100000))}>₹{n} lakh</button>)}</div>
+      <button className="build" type="submit">{busy?"Checking forecasts and fees…":"Build my plan"} <span>→</span></button>
+     </fieldset>
+     {error&&<p role="alert">{error}</p>}
+     <p>Use fictional briefs. Gemini may process your text. Starting fees are simulated. Add your own quotes in the plan.</p>
+    </form>}
+   </section>
+  </main>
+  <footer><div><small>MODEL CHECK / 01</small><h2>How reliable are the forecasts?</h2></div><div><strong>11,760</strong>held-out uploads</div><div><strong>83.7%</strong>inside the 80% interval</div><button onClick={()=>onNavigate("/lab")}>Inspect results ↗</button></footer>
+  <aside>Shared demo · Plans reset on restart. <a href="https://apriori-campaign-desk.onrender.com">Open portable planner ↗</a></aside>
+ </div>
 };

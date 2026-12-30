@@ -1,3 +1,4 @@
+import {handoff} from "../lib/handoff";
 import React, { useEffect, useRef, useState } from "react";
 import { ActionLoopPanel } from "../components/ActionLoopPanel";
 import { AllocationLedger } from "../components/AllocationLedger";
@@ -90,7 +91,9 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
     setInlineCounterfactual(null);
     setTraceEvents([]);
     try {
-      const { plan: nextPlan, cacheHeader } = await createPlan(nextConstraints);
+      const staged = handoff.pending;
+      handoff.pending = undefined;
+      const { plan: nextPlan, cacheHeader } = staged ?? await createPlan(nextConstraints);
       setPrior(null);
       setPlan(nextPlan);
       setCacheTag(cacheHeader);
