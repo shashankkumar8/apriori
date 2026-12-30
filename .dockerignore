@@ -11,3 +11,6 @@ ml/artifacts/*
 **/*.parquet
 .local_blocklist.json
 config/seed_channels.txt
+retrained/
+**/*PROMPT.md
+PROMPTS/
