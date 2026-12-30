@@ -87,6 +87,11 @@ export const LabPage: React.FC<{ onNavigate: (p: string) => void }> = ({ onNavig
           </div>
         </div>
         <section className="card" style={{padding: 24, marginBlock: 20}}>
+          <h2>How old were the posts when measured?</h2>
+          <p>11,760 held-out uploads, one snapshot per post. The 14-day history embargo does not make these day-14 forecasts. Older uploads had more time to accumulate views.</p>
+          <div style={{overflowX:"auto"}}><table><thead><tr><th>Age at measurement</th><th>Posts</th><th>Log MAE ↓</th><th>80% interval coverage</th></tr></thead>
+          <tbody>{[["Under 14 days","2,477","1.679","81.3%"],["14 to under 15 days","160","1.554","91.3%"],["15 to under 30 days","2,422","1.416","84.7%"],["30 days or more","6,701","1.120","84.1%"]].map(row=><tr key={row[0]}>{row.map(v=><td key={v}>{v}</td>)}</tr>)}</tbody></table></div>
+          <p>Lower log error is better. Age groups also differ in creator mix and upload date. Reproduce with python -m scripts.retrain.</p>
           <h2>Which forecasts earned more views?</h2>
           <p>One post per creator, INR 10 lakh per month, 30% cap per creator.
             October to December 15. Each pick earns its creator's monthly mean views.

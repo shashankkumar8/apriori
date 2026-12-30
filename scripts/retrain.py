@@ -35,6 +35,22 @@ def main():
         "log_mae": float(np.abs(np.log1p(actual) - np.log1p(pred["views_q50"])).mean()),
         "coverage": float(((actual >= pred["views_q10"]) & (actual <= pred["views_q90"])).mean()),
     }
+    # Age is audit metadata only. Never expose it to model fitting or prediction.
+    ages = pd.read_parquet("reports/observation_age.pq")
+    assert len(ages) == len(data)
+    age = ages.hours.to_numpy()[data.split.to_numpy() == "test"]
+    assert (age >= 0).all()
+    metrics["by_observation_age"] = {}
+    for label, left, right in [("before_day14",0,336), ("day14_to_15",336,360),
+                               ("days15_to_30",360,720), ("day30_plus",720,np.inf)]:
+        mask = (age >= left) & (age < right)
+        if mask.any():
+            metrics["by_observation_age"][label] = {
+                "posts": int(mask.sum()),
+                "log_mae": float(np.abs(np.log1p(actual) - np.log1p(np.asarray(pred["views_q50"])))[mask].mean()),
+                "coverage": float(((actual >= np.asarray(pred["views_q10"])) &
+                                   (actual <= np.asarray(pred["views_q90"])))[mask].mean()),
+            }
     print(metrics)
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2))
 

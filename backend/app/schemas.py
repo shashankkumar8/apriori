@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -52,7 +52,8 @@ class PlanConstraints(BaseModel):
     pinned_creators: list[str] = Field(default_factory=list)
     excluded_creators: list[str] = Field(default_factory=list)
     pilot_approved_creators: list[str] = Field(default_factory=list)
-    price_overrides_inr: dict[str, int] = Field(default_factory=dict)
+    quotes_only: bool = False
+    price_overrides_inr: dict[str, Annotated[int, Field(ge=1000, le=100000000, strict=True)]] = Field(default_factory=dict, max_length=500)
     previous_slate: list[str] = Field(default_factory=list)
     brand_name: str = "Apriori Demo Brand"
     budget_id: str = "BUDGET-DEMO-10L"

@@ -525,3 +525,25 @@ def test_live_db_n_plus_one_concurrency_and_saga_dlq() -> None:
             cur.execute("DELETE FROM public.budget_ledger_entries WHERE budget_id = %s;", (test_bid,))
             cur.execute("DELETE FROM public.campaign_budgets WHERE id = %s;", (test_bid,))
             conn.commit()
+
+
+def test_quotes_only_enforces_eligibility_and_exact_fee():
+    from backend.app.arbiter import solve_milp_core
+    from backend.app.schemas import PlanConstraints
+    c = PlanConstraints(brief_text="skincare", quotes_only=True)
+    assert not solve_milp_core(_mock_candidates(), c)["feasible"]
+    c.price_overrides_inr = {"CR-001": 41234}
+    result = solve_milp_core(_mock_candidates(), c)
+    assert result["feasible"] and result["selected"]
+    for row in result["selected"]:
+        assert row["creator_alias_id"] == "CR-001"
+        assert row["unit_fee_inr"] == 41234
+
+
+def test_invalid_fee_rejected_instead_of_clamped():
+    import pytest
+    from pydantic import ValidationError
+    from backend.app.schemas import PlanConstraints
+    for fee in (0, -1, 999, 1000.5, True, 100000001):
+        with pytest.raises(ValidationError):
+            PlanConstraints(brief_text="skincare", price_overrides_inr={"CR-001": fee})

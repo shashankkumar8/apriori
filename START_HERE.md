@@ -6,6 +6,16 @@ The public studio uses the real frozen forecast outputs with live optimization, 
 
 Offline, extract the ZIP and double-click portable/index.html. No installation, credentials or network are needed. Use Python 3.11+ to regenerate it with `python scripts/portable.py`. Frozen forecasts, agent signals and simulated prices are bundled. This edition uses deterministic topic matching, one post per creator and local approvals. The React + FastAPI edition below supports multi-post negotiation and signed approvals.
 
+## Test the live planner with quotes
+
+In the studio, select Use agency quotes. Enter a whole INR rate per post for each shortlisted alias. For a quick test, enter 45000 for the first creator and 50000 for the second. Leave quotes-only checked and re-plan. Only submitted aliases are eligible, even if money remains. Uncheck it to allow simulated alternatives alongside existing overrides. Check the fee source on each pick and in the CSV. One fee applies across formats for each alias, so filter to the contracted format. Prices are unverified inputs. Keep private contracts off the shared demo.
+
+Select Save inputs in this tab before a break. After a service restart or refresh, open Saved campaign inputs and rebuild a new plan. This retains constraints and fees in session storage, without restoring signatures, approvals or revision history. For a cold start, use the portable planner above while the service wakes up.
+
+## Audit forecast timing
+
+The anonymous hours in reports/observation_age.pq match training_features.pq by row position. Each is the whole hours between publication and collection for the same post and view count. The 286 planning rows have no target and use -1. Retraining reads ages only after prediction. Run python -m scripts.retrain for interval coverage and log error by age. Only 160 of 11,760 test uploads fell in the 336 to under 360 hour window. The embargo controls publication order, not the time at which historical counts became available. A prospective study needs timestamped observations at each decision and a new snapshot near hour 336, with late or missing observations reported separately.
+
 Try a budget cut, edit a quote, cancel a creator, undo and approve. Reload and resume your last approval in this browser. Download the plan before switching devices.
 
 # Apriori | Spend It Right

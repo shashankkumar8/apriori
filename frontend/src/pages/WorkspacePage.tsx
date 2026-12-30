@@ -73,6 +73,9 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
   const [dataSource, setDataSource] = useState<string | null>(null);
 
   const pushbackInputRef = useRef<HTMLInputElement>(null);
+  const [backup, setBackup] = useState<PlanConstraints | null>(() => {
+    try { return JSON.parse(sessionStorage.getItem("apriori.recovery") || "null"); } catch { return null; }
+  });
   const startedRef = useRef(false);
 
   const refreshMemory = () => {
@@ -303,21 +306,29 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
   return (
     <div className="workspace-shell">
       <main className="memo-column">
+        {backup && <details className="brief-editor"><summary>Saved campaign inputs · {formatInr(backup.budget_inr)}</summary>
+          <p>{backup.brief_text}</p>
+          <p>Rebuild after a server restart. Creates a new plan without previous approvals or history.</p>
+          <button className="btn" disabled={loading} onClick={()=>runInitialOrNewPlan(backup)}>Rebuild saved plan</button>
+          <button className="btn" onClick={()=>{sessionStorage.removeItem("apriori.recovery");setBackup(null)}}>Forget</button>
+        </details>}
         {loading && <div role="status" className="planning-note">Comparing creator forecasts and checking what fits your budget...</div>}
         {plan && !plan.infeasible_reason && plan.allocations.length > 0 && (
           <section className="campaign-summary" aria-live="polite">
             <small>YOUR YOUTUBE PLAN / REVISION {plan.version}</small>
             <h1>Book {plan.allocations.reduce((n,a)=>n+a.posts,0)} posts with {plan.allocations.length} creators</h1>
             <p>Spend <b>{formatInr(plan.allocated_inr)}</b> of {formatInr(plan.constraints.budget_inr)} for a median forecast of <b>{formatViews(plan.total_views_q50)} views</b>.</p>
-            <small>Estimated range {formatViews(plan.total_views_q10)} to {formatViews(plan.total_views_q90)} views. Fees are simulated unless edited.</small>
+            <small>Estimated range {formatViews(plan.total_views_q10)} to {formatViews(plan.total_views_q90)} views. These estimates reflect views at varying post ages, not a 14-day target.</small>
             {prior && plan.version > prior.version && <p className="change-note">
               Previous spend {formatInr(prior.allocated_inr)}. Median views changed from {formatViews(prior.total_views_q50)} to {formatViews(plan.total_views_q50)}.
             </p>}
+            <p>Entered fees cover <b>{formatInr(plan.allocations.reduce((sum,a)=>sum+(plan.constraints.price_overrides_inr[a.creator_alias_id] ? a.total_fee_inr : 0),0))}</b> of spend. {plan.constraints.quotes_only ? "Quotes only" : "Remaining fees are simulated"}.</p>
             <div className="picks">
               {plan.allocations.map(a=><div key={a.creator_alias_id}>
                 <b>{a.creator_alias_id}</b>
                 <span>{a.posts} {a.format_type} {a.posts===1?"post":"posts"}</span>
                 <strong>{formatInr(a.total_fee_inr)}</strong>
+                <small>{plan.constraints.price_overrides_inr[a.creator_alias_id] ? "Entered" : "Simulated"} · {formatInr(a.unit_fee_inr)}/post</small>
                 <progress value={a.total_fee_inr} max={plan.constraints.budget_inr}/>
                 <small>{formatViews(a.pred_views_q50)} views per post</small>
               </div>)}
@@ -325,6 +336,8 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
             <div className="campaign-actions">
               <button disabled={loading} onClick={()=>document.querySelector(".ledger-table")?.scrollIntoView({block:"center"})}>Compare fees and forecasts</button>
               {plan.constraints.budget_inr>600000 && <button disabled={loading} onClick={()=>applyReoptimization({command_text:"Cut budget to 6 lakh"})}>Try a 6 lakh budget</button>}
+              <button disabled={loading} onClick={()=>{const el=document.querySelector<HTMLDetailsElement>("#deal-desk"); if(el){el.open=true;el.scrollIntoView({block:"start"})}}}>Use agency quotes</button>
+              <button disabled={loading} onClick={()=>{try{sessionStorage.setItem("apriori.recovery",JSON.stringify(plan.constraints));setBackup(plan.constraints)}catch{setError("Browser storage unavailable. Download a CSV instead.")}}}>Save inputs in this tab</button>
               <button disabled={loading} onClick={()=>setBriefModalOpen(true)}>Review for approval</button>
             </div>
           </section>
@@ -453,6 +466,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
 
               {plan.infeasible_reason ? (
                 <div className="status-danger" style={{ padding: 12, marginTop: 12, borderRadius: 3, fontSize: 13 }}>
+                  {plan.constraints.quotes_only && <button className="btn" onClick={()=>applyReoptimization({constraints_override:{...plan.constraints,quotes_only:false}})}>Allow simulated alternatives</button>}
                   <strong>Infeasible Plan:</strong> {plan.infeasible_reason}
                 </div>
               ) : (
@@ -696,7 +710,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
 
                 {/* Deal Desk & Action Loop above page footer */}
                 {plan.allocations.length > 0 && (
-                  <details className="card tools" style={{ marginTop: 16 }}>
+                  <details id="deal-desk" className="card tools" style={{ marginTop: 16 }}>
                     <summary className="section-label" style={{ cursor: "pointer", marginBottom: 0 }}>
                       Negotiate, export and track (Deal Desk &amp; Action Loop)
                     </summary>
@@ -704,11 +718,12 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                       <DealDesk
                         key={plan.plan_id}
                         plan={plan}
-                        onRates={(rates) =>
+                        onRates={(rates, strict) =>
                           applyReoptimization({
                             constraints_override: {
                               ...plan.constraints,
-                              price_overrides_inr: {
+                              quotes_only: strict,
+                              price_overrides_inr: strict ? rates : {
                                 ...plan.constraints.price_overrides_inr,
                                 ...rates,
                               },

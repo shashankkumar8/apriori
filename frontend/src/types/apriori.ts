@@ -60,6 +60,7 @@ export interface PlanConstraints {
   pinned_creators: string[];
   excluded_creators: string[];
   pilot_approved_creators: string[];
+  quotes_only?: boolean;
   price_overrides_inr: Record<string, number>;
   previous_slate: string[];
   brand_name: string;

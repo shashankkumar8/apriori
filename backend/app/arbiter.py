@@ -240,6 +240,8 @@ def solve_milp_core(
         if constraints.target_format != "any" and raw["format_type"] != constraints.target_format:
             continue
         cid = raw["creator_alias_id"]
+        if constraints.quotes_only and cid not in constraints.price_overrides_inr:
+            continue
         if cid in constraints.excluded_creators and cid != force_include_id:
             continue
         forced_p = override_prices.get(cid) if override_prices else None
@@ -248,7 +250,7 @@ def solve_milp_core(
     if not filtered:
         return {
             "feasible": False,
-            "reason": "No creators remain after vertical/format/exclusion filters.",
+            "reason": "No quoted creators match. Check aliases and campaign filters." if constraints.quotes_only else "No creators remain after vertical/format/exclusion filters.",
             "selected": [],
         }
 

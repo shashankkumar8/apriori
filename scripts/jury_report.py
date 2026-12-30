@@ -76,7 +76,7 @@ section(133, "Campaign uncertainty",
 
 page(3, "Which forecast bought more views?")
 section(680, "Check 4   /   Same budget, rates and post limits",
-        "Each month, give every method INR 10 lakh, cap each creator at 30% and buy at most one post per creator. The same knapsack solver uses each forecast. The follower comparator greedily buys the largest accounts that fit. All rates are simulated.")
+        "Each month, give every method INR 10 lakh, cap each creator at 30% and buy at most one post per creator. The same knapsack solver uses each forecast. The follower comparator greedily buys the largest accounts that fit. Replay rates are simulated. Live quotes-only mode excludes unquoted creators.")
 row(560, ["Total view proxy", "Linear", "Sublinear", "Views CPM"], True)
 for i, method in enumerate(["Intel","Recent five","Format median","Metadata only","Followers"]):
     totals = [sum(r["views"] for r in replay["markets"] if r["method"] == method and r["regime"] == regime)
@@ -87,5 +87,5 @@ section(338, "Where the decision changed",
 section(224, "Interpret with care",
         "Totals sum three monthly runs including a partial December. Each creator earns the mean of their observed uploads that month. Eligibility and post mix are known retrospectively. Subscriber ranks use collection-time data. Three windows cannot establish a reliable future advantage.")
 section(105, "Reproduction",
-        "See START_HERE.md and reports/fair_replay.json for methods, monthly spend and results.")
+        "Run python -m scripts.retrain. At 14 to under 15 days, 160 test posts had log-MAE 1.554 versus 1.120 on 6,701 aged 30+ days. This is a retrospective slice.")
 pdf.save()

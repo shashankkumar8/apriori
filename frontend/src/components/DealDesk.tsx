@@ -12,24 +12,32 @@ const load = (): Saved[] => {
   try { return JSON.parse(localStorage.getItem(KEY) || "[]") as Saved[]; } catch { return []; }
 };
 
-type Props = { plan: PlanArtifact; onRates: (rates: Record<string, number>) => void };
+type Props = { plan: PlanArtifact; onRates: (rates: Record<string, number>, strict: boolean) => void };
 
 export const DealDesk: React.FC<Props> = ({ plan, onRates }) => {
   const [card, setCard] = useState("");
+  const [strict, setStrict] = useState(true);
+  const [quotes, setQuotes] = useState<Record<string, string>>({});
   const rates: Record<string, number> = {};
-  for (const line of card.split("\n")) {
-    const m = line.trim().match(/^(CR-\d{3,})\s*[,;\t ]\s*₹?\s*([\d,]+)$/i);
-    if (m) {
-      const fee = Number(m[2].replace(/,/g, ""));
-      if (fee > 0) rates[m[1].toUpperCase()] = fee;
+  const issues: string[] = [];
+  const lines = [...Object.entries(quotes).filter(([,v])=>v).map(([k,v])=>k+","+v), ...card.split("\n")];
+  for (const line of lines) {
+    if (!line.trim()) continue;
+    const m = line.trim().match(/^(CR-\d{3,})\s*[,;\t ]\s*₹?\s*(\d+)$/i);
+    if (!m || +m[2]<1000 || +m[2]>100000000) {
+      issues.push("Use CR-001, 45000 with whole rupees from 1000 to 100000000. Omit thousands separators.");
+      break;
     }
+    const id=m[1].toUpperCase();
+    if (rates[id]) issues.push("Duplicate quote for "+id);
+    rates[id]=+m[2];
   }
-
+  if(Object.keys(rates).length>500) issues.push("Maximum 500 quotes.");
   const exportRequest = () => {
     // Prefix formula characters so a spreadsheet never executes a cell.
     const cell = (v: string | number) => `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
-    const rows = [["plan_id", "vendor_ref", "quantity_posts", "unit_price_inr", "net_value_inr", "walk_away_inr", "currency"],
-      ...plan.allocations.map((a) => [plan.plan_id, a.creator_alias_id, a.posts, a.unit_fee_inr, a.total_fee_inr, a.walk_away_price_inr, "INR"])];
+    const rows = [["plan_id", "vendor_ref", "quantity_posts", "unit_price_inr", "fee_source", "net_value_inr", "walk_away_inr", "currency"],
+      ...plan.allocations.map((a) => [plan.plan_id, a.creator_alias_id, a.posts, a.unit_fee_inr, plan.constraints.price_overrides_inr[a.creator_alias_id] ? "entered" : "simulated", a.total_fee_inr, a.walk_away_price_inr, "INR"])];
     const url = URL.createObjectURL(new Blob([rows.map((r) => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));
     const link = document.createElement("a");
     link.href = url;
@@ -37,7 +45,6 @@ export const DealDesk: React.FC<Props> = ({ plan, onRates }) => {
     link.click();
     URL.revokeObjectURL(url);
   };
-  const [quotes, setQuotes] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState<Saved[]>(load);
   const [copied, setCopied] = useState("");
 
@@ -70,6 +77,7 @@ export const DealDesk: React.FC<Props> = ({ plan, onRates }) => {
   return (
     <section className="card desk">
       <h2>Check an agency quote</h2>
+      <p>Enter one INR fee per creator for the campaign format. Quotes are user supplied and unverified. Use demo figures on this public server.</p>
       {plan.allocations.map((a) => {
         const quote = Number(quotes[a.creator_alias_id]);
         const top = a.walk_away_price_inr;
@@ -83,7 +91,7 @@ export const DealDesk: React.FC<Props> = ({ plan, onRates }) => {
                 value={quotes[a.creator_alias_id] || ""}
                 onChange={(e) => setQuotes({ ...quotes, [a.creator_alias_id]: e.target.value })} />
             </label>
-            {quote > 0 && (top <= 0 ? <p className="bad">Skip at any price under this budget.</p> : quote <= top ? (
+            {Number.isInteger(quote) && quote >= 1000 && quote <= 100000000 && (top <= 0 ? <p className="bad">Skip at any price under this budget.</p> : quote <= top ? (
               <p className="good">Accept. {rupees(top - quote)} below your ceiling of {rupees(top)}.</p>
             ) : (
               <p className="bad">
@@ -104,8 +112,10 @@ export const DealDesk: React.FC<Props> = ({ plan, onRates }) => {
         <textarea rows={3} value={card} onChange={(e) => setCard(e.target.value)} style={{ width: "100%" }} />
       </label>
       <p>
-        <button className="btn" disabled={!Object.keys(rates).length} onClick={() => onRates(rates)}>
-          Re-plan with {Object.keys(rates).length} real price(s)
+        <label><input type="checkbox" checked={strict} onChange={e=>setStrict(e.target.checked)} /> Only consider quotes entered here. Replace earlier fees and exclude all other creators.</label>
+        {issues.length>0 && <span role="alert">{issues[0]}</span>}
+        <button className="btn" disabled={!!issues.length || !Object.keys(rates).length} onClick={() => onRates(rates, strict)}>
+          Re-plan with {Object.keys(rates).length} entered price(s)
         </button>{" "}
         <button className="btn" onClick={exportRequest}>Download purchase request (CSV)</button>
       </p>
