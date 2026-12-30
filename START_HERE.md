@@ -8,7 +8,7 @@ Offline, extract the ZIP and double-click portable/index.html. No installation, 
 
 ## Test the live planner with quotes
 
-In the studio, select Use agency quotes. Enter a whole INR rate per post for each shortlisted alias. For a quick test, enter 45000 for the first creator and 50000 for the second. Leave quotes-only checked and re-plan. Only submitted aliases are eligible, even if money remains. Uncheck it to allow simulated alternatives alongside existing overrides. Check the fee source on each pick and in the CSV. One fee applies across formats for each alias, so filter to the contracted format. Prices are unverified inputs. Keep private contracts off the shared demo.
+On the homepage, choose Sunscreen and select Build my plan. Open the shortlist with Open plan & edit quotes. In the studio, select Use agency quotes. Enter a whole INR rate per post for each shortlisted alias. For a quick test, enter 45000 for the first creator and 50000 for the second. Leave quotes-only checked and re-plan. Only submitted aliases are eligible, even if money remains. Uncheck it to allow simulated alternatives alongside existing overrides. Check the fee source on each pick and in the CSV. One fee applies across formats for each alias, so filter to the contracted format. Prices are unverified inputs. Keep private contracts off the shared demo.
 
 Select Save inputs in this tab before a break. After a service restart or refresh, open Saved campaign inputs and rebuild a new plan. This retains constraints and fees in session storage, without restoring signatures, approvals or revision history. For a cold start, use the portable planner above while the service wakes up.
 

@@ -1,11 +1,41 @@
-# Apriori | Two minutes with one manager
+# Apriori · Two-minute demo transcript
 
-**0-20 seconds** Open the homepage. Type "Sunscreen for college students, 10 lakh, viral nahi chahiye." Build the plan. Say "I need dependable reach for a college launch. I have ten lakh rupees and I want to avoid a viral gamble."
+**00:01–00:10**
 
-**20-50 seconds** Read the actual budget, fee and range from the screen. Open one creator. Explain how their format history affects the forecast, what trend is visible and what the auditor found. If there is a conflict, show the trial cap. Otherwise show the strongest real trade-off. State that fees are simulated.
+You have ten lakh rupees to launch a sunscreen for college students. Which YouTube creators should you hire, and what should you pay?
 
-**50-80 seconds** Type "Cut budget to 6 lakh". Read the spend and forecast before and after. Point to a dropped creator or reduced post count and explain the trade-off. Approve this revision before navigating away.
+**00:11–00:20**
 
-**80-105 seconds** Reveal historical results on the homepage. Show a hit and a miss if available. Say "These are later public uploads with cumulative views measured at collection. This replay cannot reconstruct exactly what the manager knew then."
+In Apriori, choose the sunscreen brief, check the budget, and build a plan. You can also write your own campaign.
 
-**105-120 seconds** Open Evidence Lab. Say "We gave every forecast the same monthly budget and post limits. Intel led with view-based prices. Recent averages won with linear follower prices. That is why we ask for real quotes before committing."
+**00:21–00:32**
+
+Here’s the shortlist. Apriori uses forecasts from a trained model and works out which combination of posts fits the budget. Open the plan to see each recommendation.
+
+**00:33–00:44**
+
+Each creator has a fee, a post count, and an estimate of views per post. These starting fees are simulated. Let’s replace them with two example agency quotes.
+
+**00:45–00:57**
+
+Enter forty-five thousand and one rupees for the first creator, and forty-five thousand and two for the second. Keep the quotes only option selected.
+
+**00:58–01:10**
+
+Now, replan. Only those two creators are eligible. Check the entered fee on each card. The optimizer can leave money unspent instead of filling the gap with imaginary deals.
+
+**01:11–01:22**
+
+Save the inputs in this tab. If the server restarts, you can rebuild the plan with those same quotes. A previous approval won’t carry over.
+
+**01:23–01:34**
+
+But how much confidence should we place in the forecast? Open the Evidence Lab. It separates eleven thousand seven hundred and sixty test uploads by their age when measured.
+
+**01:35–01:47**
+
+Only a hundred and sixty were measured between fourteen and fifteen days. The error was higher there than on older posts. That’s why we don’t promise fourteen-day reach.
+
+**01:48–01:59**
+
+Compare the model with simpler alternatives, then decide whether to go ahead. With Apriori, you can challenge the forecast, negotiate the price, and see exactly where the budget goes.

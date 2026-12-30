@@ -1,55 +1,101 @@
-[Launch React + FastAPI](https://apriori-studio.onrender.com) | [Source](https://github.com/shashankkumar8/apriori) | [Two-minute demo](deliverables/Apriori_demo.mp4) | [Docker setup and roadmap](docs/RELEASE_ROADMAP.md)
+# Apriori — YouTube creator campaign planner
 
-The public studio uses the real frozen forecast outputs with live optimization, simulated prices and sandbox approvals. Allow time for the free service to wake up. Use fictional briefs. The shared demo database resets on restart.
+[![React](https://img.shields.io/badge/React-18-19647e)](frontend) [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6)](frontend/src) [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)](backend/app/main.py) [![LightGBM](https://img.shields.io/badge/ML-LightGBM-45642c)](ml/influencer_intel.py) [![Optimization](https://img.shields.io/badge/Optimization-HiGHS-10493b)](backend/app/arbiter.py)
 
-# Apriori — Pre-Spend Creator Capital Allocation Co-Pilot
+**Spend It Right · EnCode 2027 · IIT Guwahati**
 
-[Try the portable planner](https://apriori-campaign-desk.onrender.com) · [Offline setup and evaluation](START_HERE.md)
+A brand has ₹10 lakh to launch sunscreen for college students. Which creators should it hire? How many posts should it buy? What changes when only two agencies send quotes?
 
-Open `portable/index.html` directly from an extracted ZIP. Build a campaign, change a quote, cancel a creator and resume an approved plan on the same browser. This edition uses frozen model outputs and a one-post optimizer. The full React and FastAPI stack below adds multi-post planning and server-side approvals.
+Apriori turns that brief into a shortlist with per-post fees, a spend limit for each creator and a range of estimated views. Replace the simulated prices with agency quotes, run the allocation again and see how much money stays unspent.
 
-> Built for **EnCode 2027 (UDGAM'27, IIT Guwahati × Live2.ai — "Spend It Right")**
+[Open the studio](https://apriori-studio.onrender.com/) · [Watch the two-minute demo](deliverables/Apriori_demo.mp4) · [Read the technical report](deliverables/Apriori_EnCode2027_Technical_Report.pdf) · [Reproduce the results](START_HERE.md)
 
-**Apriori** turns a messy influencer campaign brief into a calibrated, auditable, budget-optimal **capital allocation slate** before a single rupee is spent. It pairs a chronologically split ML pipeline trained on real public YouTube data with an exact linearized MILP optimizer, Indian GST / Income-tax Act 2025 Sec. 393(1) CFO cashflow scheduling, a zero-trust post-generation numeric firewall, a lock-ordered approval saga, and an editorial React workspace.
+## Workspace preview
 
----
+![Apriori campaign brief with a ₹10 lakh budget and a ₹3 lakh creator cap](docs/campaign.png)
 
-## Architecture
+| Shortlist | Quotes-only revision |
+| --- | --- |
+| ![The optimizer’s proposed allocation](docs/shortlist.png) | ![Revised allocation using the two entered fees](docs/revision.png) |
 
-- **Data Plane (PostgreSQL 16 + `pgvector` + PgBouncer + Redis 7):**
-  - Declarative quarterly `RANGE` partitioning on `public.posts_ledger` (`posts_2025_h2`, `posts_2026_q1..q4`, `posts_default`) with bounded partition pruning verified via `EXPLAIN (ANALYZE, BUFFERS)` ([docs/query_plans.md](docs/query_plans.md)).
-  - Physical role quarantine: `apriori_ml_ro` has `REVOKE ALL` on `audit_leaky.leaky_audit_only` and zero write privileges on `public.posts_ledger`.
-  - Transaction-pooled PgBouncer (`:6432`) with dedicated role DSNs (`DB_ADMIN_DSN`, `DB_APP_DSN`, `DB_ML_RO_DSN`), zero dynamic `SET ROLE`, and prepared statements disabled (`max_prepared_statements = 0`, `prepare_threshold=None`).
-  - `26,557` real public posts (`26,843` rows including `286` hypothetical `plan` rows) and `26,557 / 26,557` persisted `all-MiniLM-L6-v2` `vector(384)` embeddings with HNSW cosine `Index Scan`.
-  - Salted-SHA256 creator pseudonymization (`CR-001..CR-NNN`); YouTube Policy Sec. III.E.4 30-day TTL purge decoupled from `plan_revisions` and `brand_memory`.
+## Live deployments and access
 
-- **ML Core & 3 Specialist Agents (`ml/`):**
-  - **Causal Feature Store (`ml/feature_store.py`):** Point-in-time SQL features strictly obeying the 14-day maturation embargo (`config/time_windows.yaml`) and `cal_end_utc` clamping (verified future-perturbation invariant at `atol=1e-7`).
-  - **Trend Scout (`ml/trend_scout.py`):** Damped Holt-Winters velocity & niche momentum.
-  - **Influencer Intel (`ml/influencer_intel.py` + `ml/conformal.py`):** Regularized LightGBM quantile ensemble (`max_depth=5`, `num_leaves=15`, `min_child_samples=60`, early stopping on chronological tail of `train_df`) with Empirical-Bayes cold-start shrinkage applied **pre-CQR**, **format-stratified Split-CQR** (`short` & `long` calibrators) + Chernozhukov rearrangement (`0.0%` crossing), and `ConformalRiskController`.
-  - **Campaign Auditor (`ml/campaign_auditor.py`):** Non-accusatory `comments_per_like` MAD + IsolationForest pattern screening over comment-enabled posts (`likes >= 25`).
+| Experience | Access | What you can check |
+| --- | --- | --- |
+| [Studio](https://apriori-studio.onrender.com/) | Public, no sign-in | React and FastAPI, live optimization, revisions, quote entry and sandbox approval |
+| [Evidence Lab](https://apriori-studio.onrender.com/lab) | Public | Observation ages, forecast intervals and baseline comparisons |
+| [Portable planner](https://apriori-campaign-desk.onrender.com/) | Also available offline in `portable/index.html` | Simplified one-post planner with local state and deterministic matching |
 
-- **Backend API, Optimizer & Governance (`backend/`):**
-  - FastAPI (`api_1`, `api_2`) behind Nginx (`:8080`) with SSE live execution trace (`/api/trace/{request_id}`).
-  - Exact linearized `scipy.optimize.milp` (HiGHS) allocator (`backend/app/arbiter.py`), approximate binary-search Walk-Away Price, Efficiency Knee sweep, and shadow-MILP counterfactuals (`"Why not CR-019?"`).
-  - Indian FY 2026–27 CFO cashflow schedule (`backend/app/tax_india.py`): `+18%` GST, Sec. 393(1) TDS on base fee only, contingency reserve, and CA disclaimer.
-  - Zero-trust LLM narration gateway (`backend/app/llm_gateway.py`): randomized XML untrusted-text wrapping, post-generation numeric firewall verifying every emitted digit against the frozen `PlanArtifact`, and 3-state Redis circuit breaker falling back cleanly to `DEGRADED_MODE`.
-  - ACID Lock-Ordered Approval Saga (`backend/app/saga.py`), HMAC-SHA256 signed receipts, transactional outbox + Redis Streams worker (`backend/app/worker.py`) with `XAUTOCLAIM` & DLQ compensation, and formula-injection-safe CSV export.
+> **Prototype limits** — Use fictional campaign details. Gemini may process brief text. On the shared free host, the first plan after deployment took about 50 seconds in our walkthrough. The video shortens this wait. Repeated requests can be faster. The database resets on restart. Saving inputs in a tab allows a new plan to be built in that tab. It does not restore approvals. No booking, payment or creator contact happens automatically.
 
-- **Editorial Frontend (`frontend/`):**
-  - React 18 + Vite + TypeScript workspace (`warm paper #FAF9F6`, `#FFFFFF` cards, hairline `#E5E4DF` borders, `tabular-nums`, zero raw creator names in DOM).
-  - Living Decision Memo, `log10`-scaled 80% Apriori Band ledger, Dual Lens (`Executive` ↔ `Math Proof`), Pushback Command Bar (`/`), Undo (`Ctrl+Z`), 4-tab Inspector Drawer (`Tribunal`, `What-If`, `CFO Tax`, `Judge Proof`), Fast-Forward 30 Days Reveal modal, Boardroom Sign-Off Brief, Trust Center (`/trust` — live Model Card, DPDP dry-run, HMAC verifier), and Legal routes (`/privacy`, `/terms`).
+## System architecture
 
----
+```mermaid
+flowchart LR
+  A[Anonymous training rows] --> B[LightGBM quantiles]
+  B --> C[Frozen creator forecasts]
+  D[Brief and budget] --> E[FastAPI]
+  E --> F[Eligibility and fee checks]
+  C --> F
+  F --> G[HiGHS allocation]
+  G --> H[React shortlist]
+  H -->|Entered quotes or budget changes| E
+  G --> I[Plan revisions and sandbox approval]
+  G --> J[Optional Gemini explanation]
+  J --> K[Numeric validation and fallback]
+```
 
-## Retrospective evaluation
+## What works in the studio
 
-Read [the jury guide](START_HERE.md) first. All outcome counts are cumulative snapshots.
-The 14-day publication embargo limits post eligibility. Historical engagement may include later activity.
-The [paired comparison](reports/fair_replay.json) isolates forecast choice under one allocation rule.
-The lab ablations and multi-post policy experiment use different estimators and constraints.
+- **Campaign brief.** Choose a sample or write your own. The starting 30% creator cap changes with the budget. Building a shortlist calls the backend. Opening the result carries the same plan into the workspace.
+- **Deal Desk.** Enter whole-rupee fees per post. Quotes-only mode replaces previous rates and excludes aliases without a quote. With it off, unquoted alternatives may use simulated prices. A quote applies to an alias across formats, so choose the contracted format.
+- **Revision review.** Compare spend and median views before and after a change. Inspect the assumptions, export a purchase request and review a sandbox approval.
+- **Evidence Lab.** Inspect the age distribution before interpreting reach. The measurements describe cumulative views, not conversions or incremental sales.
 
-## Quickstart
+## Two-minute walkthrough
+
+| Time | Try it yourself |
+| --- | --- |
+| 0:00 | Choose Sunscreen and ₹10 lakh. Build the plan. |
+| 0:21 | Open the shortlist. Check the price source, post count and expected views per post. |
+| 0:44 | Choose **Use agency quotes**. Enter 45001 and 45002 for the first two creators. These are example fees. |
+| 0:57 | Keep **Only consider quotes entered here** checked. Re-plan and inspect the remaining spend. |
+| 1:11 | Save the inputs in this tab. Open the saved campaign to find the rebuild action. |
+| 1:23 | Visit Evidence Lab. Compare the 14–15 day slice with posts aged 30 days or more, then inspect baseline results. |
+
+## Forecast integrity
+
+The model uses 26,557 historical posts. The other 286 bundled rows are planning examples. Of 11,760 test uploads, only 160 were measured from hour 336 to just before hour 360. Log-MAE was 1.554 for that group and 1.120 for the 6,701 posts aged at least 30 days. Age and creator mix both vary. The data cannot establish prospective day-14 accuracy.
+
+To refit from the extracted ZIP in a clean Python 3.13 environment, run these commands from the project root.
+
+```sh
+python -m pip install -r requirements-retrain.txt
+python -m scripts.retrain
+```
+
+Inspect `retrained/metrics.json`. The observation-age file is read after predictions. The live planner uses precomputed forecasts and solves each allocation at request time.
+
+## Core API reference
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | `/health` | Check service readiness |
+| POST | `/api/plan` | Create a plan from campaign constraints |
+| POST | `/api/plan/reoptimize` | Revise a plan using its ID and expected version |
+| POST | `/api/plan/counterfactual` | Evaluate a candidate swap |
+| POST | `/api/plan/approve` | Record a sandbox approval |
+| GET | `/api/eval-report` | Retrieve evaluation results |
+
+## Documentation index
+
+[Judge guide](START_HERE.md) · [Engineering roadmap](docs/RELEASE_ROADMAP.md) · [Narration transcript](docs/DEMO_VIDEO_SCRIPT_2MIN.md) · [API contracts](backend/app/schemas.py) · [Replay data](reports/fair_replay.json)
+
+
+
+## Local development
+
+
 
 ### 1. Environment & Secrets
 ```powershell
@@ -66,7 +112,7 @@ docker compose -f infra/docker-compose.yml --profile app ps
 ### 3. Run the Editorial Frontend (`http://localhost:5173`)
 ```powershell
 cd frontend
-npm install
+npm ci
 npm run typecheck
 npm run build
 npm run dev
@@ -87,6 +133,6 @@ ml/                # YouTube harvester, pgvector backfill, feature store, 3 agen
   artifacts/       # Frozen lightweight JSON reports (eval_report, model_card, signals, llm_baseline_200)
 backend/           # FastAPI app, MILP arbiter, tax_india, compliance, llm_gateway, saga, worker, Dockerfile
 frontend/          # React 18 + Vite + TypeScript editorial UI
-tests/             # 29 automated tests (security, leakage, anonymization, ML core, backend gates) + stress harness
+tests/             # Automated tests (security, leakage, anonymization, ML core, backend gates) + stress harness
 docs/              # architecture.md, query_plans.md, reproducibility.md, sources.md, DAY1_4_AUDIT_REPORT.md
 ```
