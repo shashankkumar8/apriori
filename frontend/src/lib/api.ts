@@ -56,9 +56,10 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
 
 export async function createPlan(
   constraints: PlanConstraints,
-  parentRevisionId: string | null = null
+  parentRevisionId: string | null = null,
+  cancel?: AbortSignal
 ): Promise<{ plan: PlanArtifact; cacheHeader: string; modeHeader: string }> {
-  const signal = nextAbortSignal("plan");
+  const signal = cancel ?? nextAbortSignal("plan");
   const res = await fetch(`${API_BASE}/api/plan`, {
     method: "POST",
     signal,

@@ -59,3 +59,7 @@
 #deal-desk .desk-row{border-bottom:1px solid #dde5df;padding:8px 0}
 #deal-desk input[type=number],#deal-desk textarea{padding:9px;border-radius:8px;border:1px solid #9ab3aa;max-width:100%}
 #deal-desk label:has(input[type=checkbox]){display:block;background:#eef6e6;color:#153d32;border-radius:9px;padding:13px;margin:12px 0}
+
+.launch .waiting{background:#eaf2db;border-radius:12px;padding:12px;margin:8px 0}
+.launch .waiting button,.launch .backup-link{display:inline-block;text-decoration:underline;padding-left:0}
+.launch .waiting span{font-variant-numeric:tabular-nums}

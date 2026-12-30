@@ -47,8 +47,12 @@ def start():
     def results():
         return FileResponse("web/lab_results.json")
 
+    @app.get("/favicon.svg", include_in_schema=False)
+    def favicon():
+        return FileResponse("web/favicon.svg")
+
     def index():
-        return FileResponse("web/index.html")
+        return FileResponse("web/index.html", headers={"Cache-Control": "no-cache, must-revalidate"})
 
     for route in ["/", "/plan", "/lab", "/account", "/trust", "/privacy", "/terms"]:
         app.add_api_route(route, index, methods=["GET"], include_in_schema=False)

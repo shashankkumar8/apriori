@@ -1,6 +1,5 @@
 # Apriori — YouTube creator campaign planner
 
-[![React](https://img.shields.io/badge/React-18-19647e)](frontend) [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6)](frontend/src) [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)](backend/app/main.py) [![LightGBM](https://img.shields.io/badge/ML-LightGBM-45642c)](ml/influencer_intel.py) [![Optimization](https://img.shields.io/badge/Optimization-HiGHS-10493b)](backend/app/arbiter.py)
 
 **Spend It Right · EnCode 2027 · IIT Guwahati**
 
@@ -8,25 +7,24 @@ A brand has ₹10 lakh to launch sunscreen for college students. Which creators 
 
 Apriori turns that brief into a shortlist with per-post fees, a spend limit for each creator and a range of estimated views. Replace the simulated prices with agency quotes, run the allocation again and see how much money stays unspent.
 
-[Open the studio](https://apriori-studio.onrender.com/) · [Watch the two-minute demo](deliverables/Apriori_demo.mp4) · [Read the technical report](deliverables/Apriori_EnCode2027_Technical_Report.pdf) · [Reproduce the results](START_HERE.md)
+[Open the studio](https://apriori-studio.onrender.com/) · [Read the technical report](deliverables/Apriori_EnCode2027_Technical_Report.pdf) · [Reproduce the results](START_HERE.md)
 
-## Workspace preview
+## Start a campaign
 
-![Apriori campaign brief with a ₹10 lakh budget and a ₹3 lakh creator cap](docs/campaign.png)
+1. Choose a product or describe your audience. Enter the budget in the rupee field so it has one clear value.
+2. Select **Build my plan**. With a ₹10 lakh budget, the default cap limits each creator to ₹3 lakh.
+3. Open the shortlist and choose **Use agency quotes**. Enter each fee per post in whole rupees without commas.
+4. Keep **Only consider quotes entered here** checked to exclude creators without a quote. Review unspent funds before approving. A cheaper plan can also have a lower forecast.
 
-| Shortlist | Quotes-only revision |
-| --- | --- |
-| ![The optimizer’s proposed allocation](docs/shortlist.png) | ![Revised allocation using the two entered fees](docs/revision.png) |
-
-## Live deployments and access
+## Choose a planner
 
 | Experience | Access | What you can check |
 | --- | --- | --- |
 | [Studio](https://apriori-studio.onrender.com/) | Public, no sign-in | React and FastAPI, live optimization, revisions, quote entry and sandbox approval |
 | [Evidence Lab](https://apriori-studio.onrender.com/lab) | Public | Observation ages, forecast intervals and baseline comparisons |
-| [Portable planner](https://apriori-campaign-desk.onrender.com/) | Also available offline in `portable/index.html` | Simplified one-post planner with local state and deterministic matching |
+| [Portable planner](https://apriori-campaign-desk.onrender.com/?portable=1/) | Also available offline in `portable/index.html` | Simplified one-post planner with local state and deterministic matching |
 
-> **Prototype limits** — Use fictional campaign details. Gemini may process brief text. On the shared free host, the first plan after deployment took about 50 seconds in our walkthrough. The video shortens this wait. Repeated requests can be faster. The database resets on restart. Saving inputs in a tab allows a new plan to be built in that tab. It does not restore approvals. No booking, payment or creator contact happens automatically.
+> **Prototype limits** — Use fictional campaign details. Gemini may process brief text. On the shared free host, the first plan after deployment took about 50 seconds. Repeated requests can be faster. The database resets on restart. Saving inputs in a tab allows a new plan to be built in that tab. It does not restore approvals. No booking, payment or creator contact happens automatically.
 
 ## System architecture
 
@@ -51,17 +49,6 @@ flowchart LR
 - **Deal Desk.** Enter whole-rupee fees per post. Quotes-only mode replaces previous rates and excludes aliases without a quote. With it off, unquoted alternatives may use simulated prices. A quote applies to an alias across formats, so choose the contracted format.
 - **Revision review.** Compare spend and median views before and after a change. Inspect the assumptions, export a purchase request and review a sandbox approval.
 - **Evidence Lab.** Inspect the age distribution before interpreting reach. The measurements describe cumulative views, not conversions or incremental sales.
-
-## Two-minute walkthrough
-
-| Time | Try it yourself |
-| --- | --- |
-| 0:00 | Choose Sunscreen and ₹10 lakh. Build the plan. |
-| 0:21 | Open the shortlist. Check the price source, post count and expected views per post. |
-| 0:44 | Choose **Use agency quotes**. Enter 45001 and 45002 for the first two creators. These are example fees. |
-| 0:57 | Keep **Only consider quotes entered here** checked. Re-plan and inspect the remaining spend. |
-| 1:11 | Save the inputs in this tab. Open the saved campaign to find the rebuild action. |
-| 1:23 | Visit Evidence Lab. Compare the 14–15 day slice with posts aged 30 days or more, then inspect baseline results. |
 
 ## Forecast integrity
 
@@ -89,7 +76,7 @@ Inspect `retrained/metrics.json`. The observation-age file is read after predict
 
 ## Documentation index
 
-[Judge guide](START_HERE.md) · [Engineering roadmap](docs/RELEASE_ROADMAP.md) · [Narration transcript](docs/DEMO_VIDEO_SCRIPT_2MIN.md) · [API contracts](backend/app/schemas.py) · [Replay data](reports/fair_replay.json)
+[Judge guide](START_HERE.md) · [Engineering roadmap](docs/RELEASE_ROADMAP.md) · [API contracts](backend/app/schemas.py) · [Replay data](reports/fair_replay.json)
 
 
 
@@ -118,13 +105,13 @@ npm run build
 npm run dev
 ```
 
-### 4. Verify Quality Gates
+### 4. Verify quality from the repository root
 ```powershell
 .\.venv\Scripts\ruff.exe check ml/ backend/ tests/
 .\.venv\Scripts\pytest.exe -vv tests/
 .\.venv\Scripts\python.exe -m tests.stress_harness
 ```
-## Repository Structure
+## Repository structure
 
 ```text
 config/            # time_windows.yaml (single temporal source of truth)
