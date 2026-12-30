@@ -38,6 +38,7 @@ SECRET_PATTERNS = [
 ]
 
 EXCLUDED_DIRS = {
+    "retrained",
     ".git", ".kilo", ".venv", "venv", "__pycache__", ".pytest_cache", ".ruff_cache",
     "node_modules", "dist", "data",
 }

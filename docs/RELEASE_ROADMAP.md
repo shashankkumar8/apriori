@@ -11,11 +11,11 @@ Open http://localhost:8090. Check /health and /lab. Enter the college sunscreen 
 
 ## High-level design
 
-React and FastAPI share a single origin. Vite builds the client once. FastAPI reads the trained quantile forecasts, auditor and trend signals. A fresh PostgreSQL instance receives the simulated rates and corpus lineage. Redis caches decisions. SciPy solves each new allocation under the manager's constraints. The browser receives a signed approval after the database transaction. The outbox worker runs inside the web process. No paid API key is required. Without a language model key, deterministic parsing and narration cover supported commands.
+React and FastAPI share a single origin. Vite builds the client once. FastAPI reads the trained quantile forecasts, auditor and trend signals. A fresh PostgreSQL instance receives the simulated rates and corpus lineage. Redis caches decisions. SciPy solves each new allocation under the manager's constraints. The browser receives a signed approval after the database transaction. The outbox worker runs inside the web process. The public server uses Gemini with fallback. Local Docker runs without a key by default. Without a language model key, deterministic parsing and narration cover supported commands.
 
 ## Data contract
 
-The model outputs are frozen. reports/serving.json contains anonymized price inputs and aggregated outcomes for replay. Outcomes are only used in the reveal route. Historic averages cover the held-out period, with varying numbers of uploads per creator. Counts reflect collection time and cannot reconstruct a day-14 outcome. The raw training set is excluded. The standalone HTML has a different single-post optimizer.
+The model outputs are frozen. reports/serving.json contains anonymized price inputs and aggregated outcomes for replay. Outcomes are only used in the reveal route. Historic averages cover the held-out period, with varying numbers of uploads per creator. Counts reflect collection time and cannot reconstruct a day-14 outcome. The anonymous feature matrix is included for training. Raw channel data is excluded. The standalone HTML has a different single-post optimizer.
 
 ## Release priorities
 

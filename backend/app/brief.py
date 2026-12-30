@@ -45,7 +45,8 @@ def _ask_model(text: str) -> dict[str, Any] | None:
     req = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         data=json.dumps({"contents": [{"parts": [{"text": prompt}]}],
-                         "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}).encode(),
+                         "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
+                            **({"thinkingConfig": {"thinkingBudget": 0}} if model == "gemini-2.5-flash" else {})}}).encode(),
         headers={"Content-Type": "application/json", "x-goog-api-key": key},
     )
     try:

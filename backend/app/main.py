@@ -445,7 +445,11 @@ async def create_plan(
     parser_source = "explicit_form"
     understanding: dict[str, Any] | None = None
     if constraints.vertical is None and not constraints.verticals:
-        force_off = constraints.sabotage.force_degraded_llm or llm_breaker.state() == "OPEN"
+        force_off = (
+            constraints.sabotage.force_degraded_llm
+            or llm_breaker.state() == "OPEN"
+            or not ops_registry.token_budget_available()
+        )
         if force_off:
             parsed = await asyncio.to_thread(
                 parse_brief_with_llm_fallback,
@@ -465,6 +469,8 @@ async def create_plan(
             }
         else:
             constraints, understanding = await asyncio.to_thread(understand_brief, constraints)
+            if understanding.get("source") == "language model":
+                ops_registry.record_finops(used_llm=True, estimated_tokens=250 + len(constraints.brief_text) // 3)
             stated_assumptions = list(understanding.get("assumptions", []))
             parser_source = str(understanding.get("source", "rules"))
 
