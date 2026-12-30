@@ -16,6 +16,12 @@ Apriori turns that brief into a shortlist with per-post fees, a spend limit for 
 3. Open the shortlist and choose **Use agency quotes**. Enter each fee per post in whole rupees without commas.
 4. Keep **Only consider quotes entered here** checked to exclude creators without a quote. Review unspent funds before approving. A cheaper plan can also have a lower forecast.
 
+### Inspect a forecast
+
+Select a creator in **Historical replay**, then point to a post or use Tab to inspect the prediction interval and observed count. These are historical examples. They do not change your campaign.
+
+The workspace sorts by spend or median views per post. Expand a row to see its range and rationale. **Analysis** opens the detailed ledger and controls. You can visit Evidence Lab and return with **Open Planner** during the same page session. Before refreshing, save inputs in this tab to rebuild a new plan.
+
 ## Choose a planner
 
 | Experience | Access | What you can check |
@@ -121,5 +127,5 @@ ml/                # YouTube harvester, pgvector backfill, feature store, 3 agen
 backend/           # FastAPI app, MILP arbiter, tax_india, compliance, llm_gateway, saga, worker, Dockerfile
 frontend/          # React 18 + Vite + TypeScript editorial UI
 tests/             # Automated tests (security, leakage, anonymization, ML core, backend gates) + stress harness
-docs/              # architecture.md, query_plans.md, reproducibility.md, sources.md, DAY1_4_AUDIT_REPORT.md
+docs/              # architecture.md, query_plans.md, reproducibility.md, sources.md, RELEASE_ROADMAP.md
 ```

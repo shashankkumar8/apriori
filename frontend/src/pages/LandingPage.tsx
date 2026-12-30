@@ -1,3 +1,4 @@
+import { ForecastSample } from "../components/ForecastSample";
 import React,{useState} from "react";
 import {createPlan,DEFAULT_CONSTRAINTS,formatInr,formatViews} from "../lib/api";
 import {handoff} from "../lib/handoff";
@@ -17,6 +18,7 @@ export const LandingPage: React.FC<{onNavigate:(path:string)=>void}> = ({onNavig
  const active=React.useRef<AbortController|null>(null);
  React.useEffect(()=>()=>active.current?.abort(),[]);
  const p=result?.plan;
+ const [saved]=useState(()=>{try{return !!sessionStorage.getItem("apriori.recovery")}catch{return false}});
  const submit=async(e:React.FormEvent)=>{
    e.preventDefault(); if(busy)return;
    if(brief.trim().length<3){warn("Describe your product and audience first.");return}
@@ -41,25 +43,18 @@ export const LandingPage: React.FC<{onNavigate:(path:string)=>void}> = ({onNavig
  };
  const open=()=>{if(result){handoff.pending=result;onNavigate("/plan")}};
  return <div className="launch">
-  <header><b><i aria-hidden="true">◩</i> Apriori</b><nav>
-    <button onClick={()=>onNavigate("/lab")}>Evidence Lab ↗</button>
+  <header><b><i aria-hidden="true"/>Apriori</b><nav>
+    <button onClick={()=>onNavigate("/lab")}>Evidence Lab</button>
     <button onClick={()=>onNavigate("/trust")}>Trust Center</button>
-    <a href="#brief">Plan a campaign ↓</a></nav></header>
+    <button onClick={()=>onNavigate("/account")}>My plans</button>
+    {(handoff.active||saved)&&<button onClick={()=>onNavigate("/plan")}>{handoff.active?"Resume plan":"Saved inputs"} →</button>}
+  </nav></header>
   <main>
-   <article>
-    <small><em/> YOUTUBE CAMPAIGN PLANNER</small>
-    <h1>Who gets<br/>your <i>budget?</i></h1>
-    <p>Turn a campaign brief into a shortlist of creators, a post count and a price for each deal.</p>
-    <div className="dial">
-      <svg viewBox="0 0 118 118" aria-label="Maximum share per creator, 30 percent" role="img">
-       {Array.from({length:60},(_,i)=><path key={i} transform={'rotate('+i*6+' 59 59)'} d="M59 3V16" strokeWidth="2.8" stroke={i<18?"#c0fa84":"#45665d"}/>)}
-       <text x="59" y="66" textAnchor="middle" fill="white" fontSize="23">30%</text>
-      </svg>
-      <div><small>PER CREATOR LIMIT</small><strong>{formatInr(Math.floor(Number(budget)*0.3))}</strong><span>Spread spend across the shortlist.</span></div>
-    </div>
-   </article>
+    <article>
+      <small>YouTube / Campaign planning</small>
+      <h1>Plan your creator mix.</h1>
+      <p>Compare fees, expected views and uncertainty before committing your budget.</p>
    <section id="brief">
-    <div className="ticket"><small>{p?"02 / SHORTLIST":"01 / CAMPAIGN BRIEF"}</small><span>INR · ₹</span></div>
     {p?<div className="slate">
       <h2 role="status">{formatInr(p.allocated_inr)} allocated</h2>
       <p>{p.allocations.length} creators · {p.allocations.reduce((s,a)=>s+a.posts,0)} posts · {formatViews(p.total_views_q50)} median views</p>
@@ -68,14 +63,15 @@ export const LandingPage: React.FC<{onNavigate:(path:string)=>void}> = ({onNavig
       <button className="build" onClick={open}>Open plan &amp; edit quotes <span>→</span></button>
       <button onClick={()=>show(undefined)}>← Edit brief</button>
     </div>:<form onSubmit={submit}>
-     <h2>Plan your spend</h2>
+
      <fieldset disabled={busy}>
       <label htmlFor="lp-brief">Product and audience</label>
       <textarea rows={3} id="lp-brief" maxLength={2000} required value={brief} onChange={e=>write(e.target.value)}/>
       <div className="samples">{briefs.map(([label,value])=><button key={label} type="button" aria-pressed={brief===value} onClick={()=>write(value)}>{label}</button>)}</div>
-      <label htmlFor="money">Campaign budget in rupees</label>
+      <label htmlFor="money">Campaign budget <span>INR</span></label>
       <div className="money">₹ <input required type="number" min="1000" max="500000000" id="money" value={budget} onChange={e=>setBudget(e.target.value)}/></div>
       <div className="samples">{[3,6,10].map(n=><button type="button" key={n} aria-pressed={Number(budget)===n*100000} onClick={()=>setBudget(String(n*100000))}>₹{n} lakh</button>)}</div>
+      <div className="cap">30% limit per creator <b>{formatInr(Math.floor(Number(budget)*.3))}</b></div>
       <button className="build" type="submit">{busy?"Checking forecasts and fees…":"Build my plan"} <span>→</span></button>
      </fieldset>
      {busy&&<div className="waiting">
@@ -88,8 +84,16 @@ export const LandingPage: React.FC<{onNavigate:(path:string)=>void}> = ({onNavig
      <p>Use fictional briefs. Gemini may process your text. Starting fees are simulated. Add your own quotes in the plan.</p>
     </form>}
    </section>
+   </article>
+   <ForecastSample inspect={()=>onNavigate("/lab")}/>
   </main>
-  <footer><div><small>MODEL CHECK / 01</small><h2>How reliable are the forecasts?</h2></div><div><strong>11,760</strong>held-out uploads</div><div><strong>83.7%</strong>inside the 80% interval</div><button onClick={()=>onNavigate("/lab")}>Inspect results ↗</button></footer>
-  <aside>Shared demo · Plans reset on restart. <a href="https://apriori-campaign-desk.onrender.com/?portable=1">Open portable planner ↗</a></aside>
+  <footer>
+    <div><strong>26,557</strong>observed uploads</div>
+    <div><strong>178</strong>anonymous creators</div>
+    <div><strong>11,760</strong>held-out uploads</div>
+    <div><strong>83.7%</strong>inside the 80% interval</div>
+    <button onClick={()=>onNavigate("/lab")}>Explore evaluation ↗</button>
+  </footer>
+  <aside className="bottom-note">Shared demo · Plans reset on restart. <a href="https://apriori-campaign-desk.onrender.com/?portable=1">Open portable planner ↗</a></aside>
  </div>
 };

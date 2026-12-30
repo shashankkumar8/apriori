@@ -1,3 +1,4 @@
+import {PlanBreakdown} from "../components/PlanBreakdown";
 import {handoff} from "../lib/handoff";
 import React, { useEffect, useRef, useState } from "react";
 import { ActionLoopPanel } from "../components/ActionLoopPanel";
@@ -77,6 +78,14 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
   const [backup, setBackup] = useState<PlanConstraints | null>(() => {
     try { return JSON.parse(sessionStorage.getItem("apriori.recovery") || "null"); } catch { return null; }
   });
+  useEffect(()=>{
+    if(plan)handoff.active={plan,cacheHeader:cacheTag,modeHeader:plan.mode};
+  },[plan,cacheTag]);
+  useEffect(()=>{
+    if(prior && plan && prior.plan_id!==plan.plan_id){
+      document.querySelector(".allocation, #analysis[open]")?.scrollIntoView({block:"start"});
+    }
+  },[plan?.plan_id,prior]);
   const startedRef = useRef(false);
 
   const refreshMemory = () => {
@@ -120,7 +129,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
   const applyReoptimization = async (
     payload: { command_text?: string; constraints_override?: PlanConstraints }
   ) => {
-    if (!plan) return;
+    if (!plan || loading) return;
     setLoading(true);
     setError(null);
     setInlineCounterfactual(null);
@@ -183,7 +192,9 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
       })
       .catch(() => {});
     refreshMemory();
-    const typed = sessionStorage.getItem("apriori.brief");
+    let typed: string|null=null;
+    try { typed = sessionStorage.getItem("apriori.brief"); } catch { /* storage disabled */ }
+    if (!typed && !handoff.pending && handoff.active) handoff.pending=handoff.active;
     if (typed) {
       sessionStorage.removeItem("apriori.brief");
       runInitialOrNewPlan({
@@ -192,8 +203,10 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
         vertical: null,
         verticals: [],
       });
-    } else {
+    } else if (handoff.pending) {
       runInitialOrNewPlan(DEFAULT_CONSTRAINTS);
+    } else {
+      setLoading(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -309,6 +322,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
   return (
     <div className="workspace-shell">
       <main className="memo-column">
+        {!plan&&!loading&&!backup&&<h1>Start a campaign</h1>}
         {backup && <details className="brief-editor"><summary>Saved campaign inputs · {formatInr(backup.budget_inr)}</summary>
           <p>{backup.brief_text}</p>
           <p>Rebuild after a server restart. Creates a new plan without previous approvals or history.</p>
@@ -317,34 +331,46 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
         </details>}
         {loading && <div role="status" className="planning-note">Comparing creator forecasts and checking what fits your budget...</div>}
         {plan && !plan.infeasible_reason && plan.allocations.length > 0 && (
-          <section className="campaign-summary" aria-live="polite">
-            <small>YOUR YOUTUBE PLAN / REVISION {plan.version}</small>
-            <h1>Book {plan.allocations.reduce((n,a)=>n+a.posts,0)} posts with {plan.allocations.length} creators</h1>
-            <p>Spend <b>{formatInr(plan.allocated_inr)}</b> of {formatInr(plan.constraints.budget_inr)} for a median forecast of <b>{formatViews(plan.total_views_q50)} views</b>.</p>
-            <small>Estimated range {formatViews(plan.total_views_q10)} to {formatViews(plan.total_views_q90)} views. These estimates reflect views at varying post ages, not a 14-day target.</small>
-            {prior && plan.version > prior.version && <p className="change-note">
-              Previous spend {formatInr(prior.allocated_inr)}. Median views changed from {formatViews(prior.total_views_q50)} to {formatViews(plan.total_views_q50)}.
-            </p>}
-            <p>Entered fees cover <b>{formatInr(plan.allocations.reduce((sum,a)=>sum+(plan.constraints.price_overrides_inr[a.creator_alias_id] ? a.total_fee_inr : 0),0))}</b> of spend. {plan.constraints.quotes_only ? "Quotes only" : "Remaining fees are simulated"}.</p>
-            <div className="picks">
-              {plan.allocations.map(a=><div key={a.creator_alias_id}>
-                <b>{a.creator_alias_id}</b>
-                <span>{a.posts} {a.format_type} {a.posts===1?"post":"posts"}</span>
-                <strong>{formatInr(a.total_fee_inr)}</strong>
-                <small>{plan.constraints.price_overrides_inr[a.creator_alias_id] ? "Entered" : "Simulated"} · {formatInr(a.unit_fee_inr)}/post</small>
-                <progress value={a.total_fee_inr} max={plan.constraints.budget_inr}/>
-                <small>{formatViews(a.pred_views_q50)} views per post</small>
-              </div>)}
-            </div>
+          <PlanBreakdown plan={plan} prior={prior}>
             <div className="campaign-actions">
-              <button disabled={loading} onClick={()=>document.querySelector(".ledger-table")?.scrollIntoView({block:"center"})}>Compare fees and forecasts</button>
+              <button disabled={loading} onClick={()=>{const el=document.querySelector<HTMLDetailsElement>("#analysis");if(el)el.open=true;document.querySelector(".ledger-table")?.scrollIntoView({block:"center"})}}>Edit creator selection</button>
               {plan.constraints.budget_inr>600000 && <button disabled={loading} onClick={()=>applyReoptimization({command_text:"Cut budget to 6 lakh"})}>Try a 6 lakh budget</button>}
               <button disabled={loading} onClick={()=>{const el=document.querySelector<HTMLDetailsElement>("#deal-desk"); if(el){el.open=true;el.scrollIntoView({block:"start"})}}}>Use agency quotes</button>
               <button disabled={loading} onClick={()=>{try{sessionStorage.setItem("apriori.recovery",JSON.stringify(plan.constraints));setBackup(plan.constraints)}catch{setError("Browser storage unavailable. Download a CSV instead.")}}}>Save inputs in this tab</button>
               <button disabled={loading} onClick={()=>setBriefModalOpen(true)}>Review for approval</button>
             </div>
-          </section>
+          </PlanBreakdown>
         )}
+                {/* Deal Desk & Action Loop above page footer */}
+                {plan && plan.allocations.length > 0 && (
+                  <details id="deal-desk" className="card tools" style={{ marginTop: 16 }}>
+                    <summary className="section-label" style={{ cursor: "pointer", marginBottom: 0 }}>
+                      Agency quotes, exports and campaign history
+                    </summary>
+                    <div style={{ marginTop: 12 }}>
+                      <DealDesk
+                        loading={loading}
+                        key={plan.plan_id}
+                        plan={plan}
+                        onRates={(rates, strict) =>
+                          applyReoptimization({
+                            constraints_override: {
+                              ...plan.constraints,
+                              quotes_only: strict,
+                              price_overrides_inr: strict ? rates : {
+                                ...plan.constraints.price_overrides_inr,
+                                ...rates,
+                              },
+                            },
+                          })
+                        }
+                      />
+                      <div style={{ marginTop: 16, borderTop: "1px solid var(--border-hairline)", paddingTop: 14 }}>
+                        <ActionLoopPanel key={`act-${plan.plan_id}`} plan={plan} />
+                      </div>
+                    </div>
+                  </details>
+                )}
         <details key={plan?.plan_id || "empty"} open={!plan || !!plan.infeasible_reason} className="brief-editor">
           <summary>Edit campaign brief and budget</summary>
         <BriefIntake
@@ -355,9 +381,9 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
         />
 
         </details>
-        {plan?.understanding && (
+        {plan?.understanding && (plan.understanding.assumptions.length>0 || plan.understanding.avoid.length>0 || plan.understanding.question) && (
           <section className="card understood" aria-live="polite">
-            <div className="section-label">How I read your brief ({plan.understanding.source})</div>
+            <div className="section-label">Brief assumptions</div>
             <ul>
               {plan.understanding.assumptions.map((a) => (
                 <li key={a}>{a}</li>
@@ -437,7 +463,8 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
               )}
             </div>}
 
-            {/* Executive Verdict Card */}
+            <details id="analysis" className="analysis-panel" open={lens==="math"||!!plan.infeasible_reason}>
+              <summary>Allocation details, risk settings and model evidence</summary>
             <section className="card">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap" }}>
                 <div style={{ maxWidth: 680 }}>
@@ -618,7 +645,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                       onDrawerOpenChange(true);
                     }}
                   >
-                    Review in Drawer
+                    Review conflicts
                   </button>
                 </div>
               );
@@ -663,7 +690,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                 {/* Two-Column Opportunity Cost & Falsification Ledger */}
                 <div className="two-col">
                   <section className="card" style={{ marginBottom: 0 }}>
-                    <div className="section-label">What We Gave Up (Opportunity Cost)</div>
+                    <div className="section-label">Trade-offs</div>
                     <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: "var(--ink-secondary)" }}>
                       {plan.opportunity_cost.map((item, idx) => (
                         <li key={idx} style={{ marginBottom: 6 }}>{item}</li>
@@ -672,7 +699,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                   </section>
 
                   <section className="card" style={{ marginBottom: 0 }}>
-                    <div className="section-label">What Could Prove This Wrong (Falsification)</div>
+                    <div className="section-label">When to reconsider</div>
                     <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: "var(--ink-secondary)" }}>
                       {plan.falsification_triggers.map((item, idx) => (
                         <li key={idx} style={{ marginBottom: 6 }}>{item}</li>
@@ -703,43 +730,15 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                       Sec. 393 / GST Ledger
                     </button>
                     <button className="btn" onClick={handleRevealOutcomes}>
-                      Fast-Forward 30 Days: Reveal Actuals
+                      Reveal historical outcomes
                     </button>
                   </div>
                   <button className="btn btn-ok" onClick={() => setBriefModalOpen(true)}>
-                    Approve & Boardroom Sign-Off Brief
+                    Review approval brief
                   </button>
                 </div>
 
-                {/* Deal Desk & Action Loop above page footer */}
-                {plan.allocations.length > 0 && (
-                  <details id="deal-desk" className="card tools" style={{ marginTop: 16 }}>
-                    <summary className="section-label" style={{ cursor: "pointer", marginBottom: 0 }}>
-                      Negotiate, export and track (Deal Desk &amp; Action Loop)
-                    </summary>
-                    <div style={{ marginTop: 12 }}>
-                      <DealDesk
-                        key={plan.plan_id}
-                        plan={plan}
-                        onRates={(rates, strict) =>
-                          applyReoptimization({
-                            constraints_override: {
-                              ...plan.constraints,
-                              quotes_only: strict,
-                              price_overrides_inr: strict ? rates : {
-                                ...plan.constraints.price_overrides_inr,
-                                ...rates,
-                              },
-                            },
-                          })
-                        }
-                      />
-                      <div style={{ marginTop: 16, borderTop: "1px solid var(--border-hairline)", paddingTop: 14 }}>
-                        <ActionLoopPanel key={`act-${plan.plan_id}`} plan={plan} />
-                      </div>
-                    </div>
-                  </details>
-                )}
+
               </div>
 
               {/* Sticky Right Rail: Quant Frontier vs Governance & Tax */}
@@ -851,6 +850,7 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
                 )}
               </aside>
             </div>
+            </details>
           </>
         )}
 
@@ -891,11 +891,11 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
             className="text-input"
             value={pushbackText}
             onChange={(e) => setPushbackText(e.target.value)}
-            placeholder='Challenge this plan: "Cut budget to ₹6,00,000", "Why not CR-019?", "Cap any creator at 20%", "Protect floor"'
+            aria-label="Revise your campaign" placeholder="Try: Cut budget to 6 lakh"
             disabled={loading || !plan}
           />
           <button className="btn btn-primary" type="submit" disabled={loading || !plan}>
-            Re-Solve
+            Update plan
           </button>
           {plan?.parent_revision_id && (
             <button type="button" className="btn" onClick={handleUndo} disabled={loading}>

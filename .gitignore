@@ -15,3 +15,8 @@ ml/artifacts/*.pkl
 frontend/node_modules/
 frontend/dist/
 deliverables/*.zip
+
+# Local development notes
+*PROMPT.md
+PROMPTS/
+deliverables/Apriori_report.pdf

@@ -1,3 +1,4 @@
+import {handoff} from "../lib/handoff";
 import React, { useCallback, useEffect, useState } from "react";
 import { formatInr } from "../lib/api";
 
@@ -59,6 +60,7 @@ export const AccountPage: React.FC<{ onNavigate: (p: string) => void }> = ({ onN
     setError("");
     try {
       await apiCall(path, form);
+      handoff.active=undefined;
       await refresh();
     } catch (e) {
       setError((e as Error).message);
@@ -75,7 +77,7 @@ export const AccountPage: React.FC<{ onNavigate: (p: string) => void }> = ({ onN
             <div className="section-label">Optional Workspace Accounts</div>
             <h1>My saved plans</h1>
             <p className="lab-lead">
-              Sign in with an optional HttpOnly session cookie to keep plans private and revisit them later.
+              Use a demo account to revisit plans during this server session. The shared database resets on restart.
               Guest planning always stays open without signup.
             </p>
           </div>
@@ -169,6 +171,9 @@ export const AccountPage: React.FC<{ onNavigate: (p: string) => void }> = ({ onN
                 className="btn btn-sm"
                 onClick={async () => {
                   await apiCall("/api/auth/logout", {});
+                  handoff.active=undefined;
+                  handoff.pending=undefined;
+                  try { sessionStorage.removeItem("apriori.recovery"); } catch { /* disabled */ }
                   refresh();
                 }}
               >

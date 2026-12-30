@@ -22,7 +22,7 @@ Try a budget cut, edit a quote, cancel a creator, undo and approve. Reload and r
 
 A manager has INR 10 lakh for a college sunscreen launch. Which creators deserve a trial, and who stays if the budget falls to six lakh?
 
-[Repository](https://github.com/shashankkumar8/apriori) | [Report](deliverables/Apriori_EnCode2027_Technical_Report.pdf) | [Two-minute walkthrough](docs/DEMO_VIDEO_SCRIPT_2MIN_WINNING.md)
+[Repository](https://github.com/shashankkumar8/apriori) | [Report](deliverables/Apriori_EnCode2027_Technical_Report.pdf) | [Two-minute walkthrough](docs/DEMO_VIDEO_SCRIPT_2MIN.md)
 
 ## Try the evidence
 

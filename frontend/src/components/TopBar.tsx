@@ -31,7 +31,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       <div className="topbar-left">
         <button className="wordmark" onClick={() => onNavigate("/")}>
           <span className="wordmark-main">Apriori</span>
-          <span className="wordmark-sub">Capital Allocator</span>
+          <span className="wordmark-sub">Campaign planner</span>
         </button>
         <div className="topbar-divider" />
         <div className="budget-summary-chip tabular">
@@ -58,18 +58,18 @@ export const TopBar: React.FC<TopBarProps> = ({
                 className={lens === "executive" ? "active" : ""}
                 onClick={() => onLensChange("executive")}
               >
-                Executive
+                Overview
               </button>
               <button
                 className={lens === "math" ? "active" : ""}
                 onClick={() => onLensChange("math")}
               >
-                Math Proof
+                Analysis
               </button>
             </div>
 
             <button className="btn" onClick={onToggleDrawer}>
-              {drawerOpen ? "Close Inspector" : "Inspector & Tax"}
+              {drawerOpen ? "Close Inspector" : "Checks & tax"}
               {conflictCount > 0 && !drawerOpen && (
                 <span className="tag tag-override">{conflictCount}</span>
               )}
@@ -95,7 +95,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           className={`btn btn-ghost ${route === "/trust" ? "mono" : ""}`}
           onClick={() => onNavigate(route === "/trust" ? "/plan" : "/trust")}
         >
-          {route === "/trust" ? "Back to Memo" : "Trust Center"}
+          {route === "/trust" ? "Back to plan" : "Trust Center"}
         </button>
       </div>
     </header>

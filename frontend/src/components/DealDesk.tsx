@@ -12,9 +12,9 @@ const load = (): Saved[] => {
   try { return JSON.parse(localStorage.getItem(KEY) || "[]") as Saved[]; } catch { return []; }
 };
 
-type Props = { plan: PlanArtifact; onRates: (rates: Record<string, number>, strict: boolean) => void };
+type Props = { loading: boolean; plan: PlanArtifact; onRates: (rates: Record<string, number>, strict: boolean) => void };
 
-export const DealDesk: React.FC<Props> = ({ plan, onRates }) => {
+export const DealDesk: React.FC<Props> = ({ plan, onRates, loading }) => {
   const [card, setCard] = useState("");
   const [strict, setStrict] = useState(true);
   const [quotes, setQuotes] = useState<Record<string, string>>({});
@@ -86,16 +86,16 @@ export const DealDesk: React.FC<Props> = ({ plan, onRates }) => {
         return (
           <div className="desk-row" key={a.creator_alias_id}>
             <label>
-              {a.creator_alias_id}
-              <input type="number" min={0} inputMode="numeric" placeholder="Quoted ₹ per post"
+              <span>{a.creator_alias_id}<small>{rupees(a.unit_fee_inr)} / post</small></span>
+              <input aria-label={"Quote for "+a.creator_alias_id} type="number" min={1000} max={100000000} inputMode="numeric" placeholder="Quoted ₹ per post"
                 value={quotes[a.creator_alias_id] || ""}
                 onChange={(e) => setQuotes({ ...quotes, [a.creator_alias_id]: e.target.value })} />
             </label>
-            {Number.isInteger(quote) && quote >= 1000 && quote <= 100000000 && (top <= 0 ? <p className="bad">Skip at any price under this budget.</p> : quote <= top ? (
-              <p className="good">Accept. {rupees(top - quote)} below your ceiling of {rupees(top)}.</p>
+            {Number.isInteger(quote) && quote >= 1000 && quote <= 100000000 && (top <= 0 ? <p className="bad">No feasible counteroffer under this budget.</p> : quote <= top ? (
+              <p className="good">{rupees(top - quote)} below the estimated ceiling of {rupees(top)}.</p>
             ) : (
               <p className="bad">
-                {rupees(quote - top)} above your ceiling of {rupees(top)}.{" "}
+                {rupees(quote - top)} above the estimated ceiling of {rupees(top)}.{" "}
                 <button className="btn btn-sm" onClick={() => {
                   navigator.clipboard?.writeText(message).then(() => setCopied(a.creator_alias_id), () => setCopied(""));
                 }}>{copied === a.creator_alias_id ? "Copied" : "Copy counter-offer"}</button>{" "}
@@ -106,16 +106,16 @@ export const DealDesk: React.FC<Props> = ({ plan, onRates }) => {
         );
       })}
 
-      <h2>Use your own rate card</h2>
+      <h2>Paste a rate card</h2>
       <label>
-        One creator per line, for example CR-001, 45000
+        One creator per line. Example: CR-001, 45000
         <textarea rows={3} value={card} onChange={(e) => setCard(e.target.value)} style={{ width: "100%" }} />
       </label>
       <p>
         <label><input type="checkbox" checked={strict} onChange={e=>setStrict(e.target.checked)} /> Only consider quotes entered here. Replace earlier fees and exclude all other creators.</label>
         {issues.length>0 && <span role="alert">{issues[0]}</span>}
-        <button className="btn" disabled={!!issues.length || !Object.keys(rates).length} onClick={() => onRates(rates, strict)}>
-          Re-plan with {Object.keys(rates).length} entered price(s)
+        <button className="btn" disabled={loading || !!issues.length || !Object.keys(rates).length} onClick={() => onRates(rates, strict)}>
+          {loading?"Updating…":"Apply"} {Object.keys(rates).length} {Object.keys(rates).length===1?"quote":"quotes"}
         </button>{" "}
         <button className="btn" onClick={exportRequest}>Download purchase request (CSV)</button>
       </p>

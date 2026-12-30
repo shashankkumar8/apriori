@@ -543,6 +543,7 @@ def test_quotes_only_enforces_eligibility_and_exact_fee():
 def test_invalid_fee_rejected_instead_of_clamped():
     import pytest
     from pydantic import ValidationError
+
     from backend.app.schemas import PlanConstraints
     for fee in (0, -1, 999, 1000.5, True, 100000001):
         with pytest.raises(ValidationError):
